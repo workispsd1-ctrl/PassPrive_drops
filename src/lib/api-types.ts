@@ -4,8 +4,8 @@
 
 export type DropMode = 'claim' | 'list';
 
-/** POST /api/drops/otp/request */
-export interface OtpRequestBody {
+/** POST /api/drops/claim: number + consent -> promo code (or a place on the list when sold out). No SMS code. */
+export interface ClaimBody {
   /** 8 digits, Mauritius mobile, without +230 (e.g. "52512345"). */
   phone: string;
   /** The consent box was ticked; the server records the exact wording version shown. */
@@ -14,21 +14,10 @@ export interface OtpRequestBody {
   /** claim = redeem the live drop; list = sold out / ended, join for the next drop. */
   mode: DropMode;
 }
-export type OtpRequestResponse =
-  | { ok: true; resendAfterSec: number; expiresInSec: number }
-  | { ok: false; error: 'invalid_phone' | 'consent_required' | 'rate_limited' | 'send_failed'; retryAfterSec?: number };
-
-/** POST /api/drops/otp/verify */
-export interface OtpVerifyBody {
-  phone: string;
-  otp: string;
-  mode: DropMode;
-}
-export type OtpVerifyResponse =
+export type ClaimResponse =
   | { ok: true; outcome: 'code'; code: string; validUntil: string | null; memberNo: number | null }
   | { ok: true; outcome: 'listed' }
-  | { ok: false; error: 'wrong_code'; triesLeft: number }
-  | { ok: false; error: 'expired' | 'locked' | 'server_error' };
+  | { ok: false; error: 'invalid_phone' | 'consent_required' | 'server_error' };
 
 /** POST /api/merchant/codes/check  (staff screen; protect with venue auth in production) */
 export interface CodeCheckBody {
@@ -44,6 +33,16 @@ export interface CodeRedeemBody {
 }
 export type CodeRedeemResponse = { ok: true; at: string } | { ok: false; error: 'not_valid' };
 
+/** GET /api/merchant/stats (staff screen) */
+export type MerchantStats = {
+  today: number;
+  total: number;
+  codesTotal: number | null;
+  endDate: string | null;
+  /** Today's latest redemptions, newest first; `end` is the code's last 3 digits. */
+  recent: { at: string; end: string }[];
+};
+
 /** POST /api/merchant/interest */
 export interface MerchantInterestBody {
   business: string;
@@ -54,12 +53,54 @@ export interface MerchantInterestBody {
 }
 export type MerchantInterestResponse = { ok: true } | { ok: false; error: 'invalid' | 'server_error' };
 
-/** POST /api/membership/checkout */
-export type Tier = 'starter' | 'plus' | 'black';
-export interface CheckoutBody {
-  tier: Tier;
-  method: '1' | '2' | '3';
+/** GET /api/drops/info: live drop facts from the Drop tab of the Google Sheet. Null = not set, hide it. */
+export interface DropInfo {
+  codesTotal: number | null;
+  codesLeft: number | null;
+  /** Display date, e.g. "31 December". */
+  endDate: string | null;
+  nextDropDate: string | null;
+  maxPerTable: string | null;
+  launchWindow: string | null;
+  callbackSla: string | null;
+  partners: string | null;
+  members: number | null;
+  dropsLive: string | null;
+  /** All codes issued, or the end date has passed: the tile opens on "sold out". */
+  closed: boolean;
 }
+
+// ---------------- Founding membership (paid through iVeri, as on the app and passprive.com) ----------------
+
+export type Tier = 'starter' | 'plus' | 'black';
+
+/** GET /api/membership/plans: prices from the app's subscription table. Null = not sold online. */
+export type PlansResponse = { ok: true; tiers: Record<Tier, { now: number; was: number | null } | null> } | { ok: false };
+
+/** GET /api/membership/me */
+export type MeResponse = { signedIn: boolean; masked: string | null };
+
+/** POST /api/membership/otp/request */
+export interface MemberOtpRequestBody { phone: string }
+export type MemberOtpRequestResponse = { ok: true } | { ok: false; error: string; retryAfterSec?: number };
+
+/** POST /api/membership/otp/verify. A new number has no account yet: it needs name and email first. */
+export interface MemberOtpVerifyBody { phone: string; otp: string }
+export type MemberOtpVerifyResponse = { ok: true; needsDetails: false } | { ok: true; needsDetails: true; signupToken: string } | { ok: false; error: string };
+
+/** POST /api/membership/register */
+export interface RegisterBody { signupToken: string; fullName: string; email: string }
+export type RegisterResponse = { ok: true } | { ok: false; error: string };
+
+/** POST /api/membership/checkout: starts the iVeri payment. */
+export interface CheckoutBody { tier: Tier }
 export type CheckoutResponse =
-  | { ok: true; orderId: string; redirectUrl: string | null }
-  | { ok: false; error: 'invalid' | 'payment_failed' };
+  | { ok: true; orderId: string; merchantTrace: string; redirectUrl: string | null; gateway: { url: string; fields: Record<string, string> } | null }
+  | { ok: false; error: string; signIn?: boolean };
+
+/** POST /api/membership/confirm: after iVeri returns, verify the payment and activate the membership. */
+export interface ConfirmBody { sessionId: string; merchantTrace: string; status: string }
+export type ConfirmResponse =
+  | { ok: true; outcome: 'success'; tier: Tier | null; orderId: string; masked: string | null }
+  | { ok: true; outcome: 'pending' | 'failure'; message: string }
+  | { ok: false; error: string };

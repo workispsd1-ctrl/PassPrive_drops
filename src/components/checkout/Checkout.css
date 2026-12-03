@@ -318,3 +318,24 @@
   .co-gift-r{animation:coIn .6s var(--pp-ease) .1s both}
   @keyframes coIn{from{transform:translateY(14px)}to{transform:none}}
 }
+
+/* Account step (sign in with the SMS code) and the iVeri card method */
+.co-acct{display:flex;flex-direction:column;gap:10px;min-width:0}
+.co-acct .co-legend{float:none;margin:0}
+.co-legend--pay{margin-top:8px!important}
+.co-acct-help{margin:0;font:500 14px/1.45 var(--pp-sans);color:var(--pp-muted)}
+.co-acct-help b,.co-acct-on b{color:var(--pp-navy);font-weight:700}
+.co-acct-on{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;min-height:52px;padding:8px 16px;border-radius:16px;background:var(--pp-warm);font:500 14.5px/1.35 var(--pp-sans);color:var(--pp-ink)}
+.co-acct-link{padding:0;border:0;background:none;font:600 14px/1.3 var(--pp-sans);cursor:pointer}
+.co-acct-link:disabled{opacity:.5;cursor:default}
+.co-field{display:flex;flex-direction:column;gap:6px}
+.co-field-l{font:600 13px/1 var(--pp-sans);color:var(--pp-ink)}
+.co-field-box{display:flex;align-items:center;min-height:52px;padding:0 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px #e9dfd9;transition:box-shadow .2s ease}
+.co-field-box:focus-within{box-shadow:inset 0 0 0 2px var(--pp-orange)}
+.co-field-pre{flex:none;margin-right:10px;padding-right:10px;border-right:1.5px solid var(--pp-line);font:700 15.5px/1 var(--pp-sans);color:var(--pp-navy)}
+.co-input{flex:1;min-width:0;height:48px;padding:0;border:0;outline:0;background:none;font:600 16px/1 var(--pp-sans);color:var(--pp-navy)}
+.co-input--code{letter-spacing:.4em}
+.co-acct-row{display:flex;align-items:center;gap:16px}
+.co-acct-btn{min-height:46px;padding:0 22px}
+.co-method-sub{display:block;margin-top:3px;font:500 13px/1.2 var(--pp-sans);color:var(--pp-muted)}
+.co-tier:has(.co-in:disabled){opacity:.55;cursor:not-allowed}

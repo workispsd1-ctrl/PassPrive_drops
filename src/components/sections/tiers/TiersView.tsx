@@ -589,10 +589,7 @@ export function TiersView({ m, rootRef }: { m: TiersModel; rootRef: Ref<HTMLElem
             Your 12 months start the day the app launches, not today.
           </p>
           <p className="tier-pay">
-            {"Pay with "}
-            <span className="pp-ph">[PAYMENT METHODS]</span>
-            {" · Prices include VAT "}
-            <span className="pp-ph">[CONFIRM]</span>
+            {"Pay by Visa or Mastercard · Secured by iVeri, 3D Secure"}
           </p>
         </div>
       </div>

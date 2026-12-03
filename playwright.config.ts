@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// End-to-end smoke tests for the page and its flows (against the MOCK backend).
+// End-to-end smoke tests for the page and its flows. Run them against the MOCK backend: DROPS_MOCK=1 npx playwright test
 // First run: npx playwright install chromium
 const PORT = Number(process.env.E2E_PORT ?? 3100);
 

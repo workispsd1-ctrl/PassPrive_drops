@@ -1,8 +1,8 @@
 'use client';
 
-import { useId, useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent, type KeyboardEvent, type MouseEvent } from 'react';
 import { api } from '@/lib/api';
-import type { CodeStatus } from '@/lib/api-types';
+import type { CodeStatus, MerchantStats } from '@/lib/api-types';
 import { ValidateView, type ValidateModel } from './ValidateView';
 import './Validate.css';
 
@@ -21,7 +21,7 @@ const fmtDay = (d: Date) =>
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => ({ d }));
 const RESULT = { ok: 'Validated', used: 'Already used', bad: 'No such code' } as const;
-// Sample history rows (minutes ago). Replace with the venue's real redemptions from the API.
+// Sample history rows (minutes ago), only on the preview board. The live screen shows real redemptions.
 const SAMPLE_ROWS = [
   { m: 9, end: '204', k: 'ok' }, { m: 21, end: '655', k: 'ok' }, { m: 33, end: '380', k: 'used' },
   { m: 47, end: '111', k: 'ok' }, { m: 58, end: '129', k: 'bad' },
@@ -41,6 +41,13 @@ export function Validate({ initialState = 'idle' }: { initialState?: InitialStat
   const [doneAt, setDoneAt] = useState('');
   const [usedAt, setUsedAt] = useState('');
   const now = useSyncExternalStore(noSubscribe, getNow, () => null);
+  // Live screen only (the preview board starts on another state): counts and history from the Google Sheet.
+  const live = initialState === 'idle';
+  const [stats, setStats] = useState<MerchantStats | null>(null);
+  const loadStats = () => {
+    if (live) api.merchantStats().then(setStats).catch(() => {});
+  };
+  useEffect(loadStats, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const inputRef = useRef<HTMLInputElement>(null);
   const latest = useRef(code);
@@ -85,7 +92,9 @@ export function Validate({ initialState = 'idle' }: { initialState?: InitialStat
   const cell = (i: number) => ({ v: code[i] || '', cls: (code[i] ? 'is-filled' : '') + (i === active ? ' is-active' : '') });
   const fieldClass = { idle: '', valid: 'is-valid', done: 'is-done', used: 'is-used', notfound: 'is-bad' }[status];
 
-  const samples = now
+  const samples = live
+    ? (stats?.recent ?? []).map((x) => ({ time: fmtTime(new Date(x.at)), end: x.end, label: RESULT.ok, cls: 'is-ok' }))
+    : now
     ? SAMPLE_ROWS.map((r) => ({ time: fmtTime(new Date(now.getTime() - r.m * 60000)), end: r.end, label: RESULT[r.k], cls: `is-${r.k}` }))
     : [];
   // Preview states only: give the sample "done" and "used" states a believable time.
@@ -148,12 +157,19 @@ export function Validate({ initialState = 'idle' }: { initialState?: InitialStat
     },
     undo: async () => {
       await api.undoRedeem({ digits: latest.current });
+      loadStats();
       setStatus('valid');
       setRedeemed(false);
       setDoneAt('');
       focus();
     },
+    countToday: stats ? String(stats.today) : '–',
+    countTotal: stats ? String(stats.total) : '–',
+    codesTotal: stats?.codesTotal ? String(stats.codesTotal) : '',
+    endDate: stats?.endDate ?? '',
+    showSample: !live,
     reset: () => {
+      loadStats();
       void apply('');
       focus();
     },

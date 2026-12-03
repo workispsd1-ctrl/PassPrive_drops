@@ -1,9 +1,11 @@
-import { checkout } from '@/server/mock-backend';
-import type { CheckoutBody } from '@/lib/api-types';
+import { startCheckout } from '@/server/membership';
+import type { CheckoutBody, Tier } from '@/lib/api-types';
 
-// Founding membership: create the order and the payment session.
+// Founding membership: start the iVeri payment (same MEMBERSHIP flow as the app and passprive.com).
 export async function POST(req: Request) {
-  const body = (await req.json()) as CheckoutBody;
-  const res = await checkout(body);
-  return Response.json(res, { status: res.ok ? 200 : 400 });
+  const b = (await req.json().catch(() => ({}))) as Partial<CheckoutBody>;
+  const tier = (['starter', 'plus', 'black'] as Tier[]).find((t) => t === b.tier);
+  if (!tier) return Response.json({ ok: false, error: 'Choose a membership.' }, { status: 400 });
+  const res = await startCheckout(tier);
+  return Response.json(res, { status: res.ok ? 200 : res.signIn ? 401 : 400 });
 }

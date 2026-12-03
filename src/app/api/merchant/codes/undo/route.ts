@@ -1,4 +1,4 @@
-import { undoRedeem } from '@/server/mock-backend';
+import { undoRedeem } from '@/server/backend';
 import type { CodeRedeemBody } from '@/lib/api-types';
 
 // Staff screen: undo a redemption (allow within 60 seconds). TODO: require the venue's session.

@@ -1,4 +1,4 @@
-import { checkCode } from '@/server/mock-backend';
+import { checkCode } from '@/server/backend';
 import type { CodeCheckBody } from '@/lib/api-types';
 
 // Staff screen: look a code up. TODO: require the venue's session before answering.

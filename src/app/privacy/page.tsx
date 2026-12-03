@@ -1,18 +1,7 @@
-import type { Metadata } from 'next';
-import { LegalPlaceholder } from '@/components/legal/LegalPlaceholder';
+import { redirect } from 'next/navigation';
+import { MAIN_SITE_URL } from '@/lib/drop';
 
-export const metadata: Metadata = { title: 'Privacy Notice · PassPrivé', robots: { index: false } };
-
-export default function PrivacyPage() {
-  return (
-    <LegalPlaceholder
-      title="Privacy Notice"
-      needs={[
-        'Controller identity and privacy contact (Data Protection Act 2017, s.23).',
-        'Why the mobile number is collected, who receives it (SMS and WhatsApp providers, countries), retention period.',
-        'Rights: access, correction, deletion, objecting to marketing, withdrawing consent, complaint to the Data Protection Commissioner.',
-        'Opt-out method used in every message.',
-      ]}
-    />
-  );
+// The PassPrivé privacy page on passprive.com covers the app, memberships and Drops.
+export default function Page() {
+  redirect(`${MAIN_SITE_URL}/privacy`);
 }

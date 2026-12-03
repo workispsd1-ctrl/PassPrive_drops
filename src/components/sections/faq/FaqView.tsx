@@ -1,9 +1,12 @@
 // Markup for <Faq>, converted from design/canvas/project/Faq.dc.html.
 // Pure view: all state and handlers come in through `m` (see Faq.tsx).
+import type { DropInfo } from '@/lib/api-types';
 import { type CSSProperties, type Ref } from 'react';
 import { img } from '@/lib/images';
 
 export interface FaqModel {
+  /** Live drop facts from the Google Sheet; null until loaded or when not set. */
+  info: DropInfo | null;
   c0: string;
   o0: boolean;
   t0: () => void;
@@ -63,9 +66,8 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
                 {m.o0 && (
                   <div className="faq-a">
                     <p>
-                      {"Mauritius' everyday savings app. Find outlets, book tables, pay your bill in the app, redeem deals and earn cashback as Privé Credits. The app launches "}
-                      <span className="pp-ph">[LAUNCH WINDOW]</span>
-                      .
+                      {"Mauritius' everyday savings app. Find outlets, book tables, pay your bill in the app, redeem deals and earn cashback as Privé Credits."}
+                      {m.info?.launchWindow ? ` The app launches ${m.info.launchWindow}.` : ''}
                     </p>
                   </div>
                 )}
@@ -95,10 +97,10 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
                 {m.o2 && (
                   <div className="faq-a">
                     <p>
-                      {"Order your plates, show your code, and your server enters it. One free mocktail per plate, up to "}
-                      <span className="pp-ph">[MAX PER TABLE]</span>
-                      {" per table. Dine-in only, until "}
-                      <span className="pp-ph">[END DATE]</span>
+                      {"Order your plates, show your code, and your server enters it. One free mocktail per plate"}
+                      {m.info?.maxPerTable ? `, up to ${m.info.maxPerTable} per table` : ''}
+                      {". Dine-in only"}
+                      {m.info?.endDate ? `, until ${m.info.endDate}` : ''}
                       .
                     </p>
                   </div>
@@ -144,7 +146,7 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
                 {m.o5 && (
                   <div className="faq-a">
                     <p>
-                      <span className="pp-ph">[POLICY NEEDED: refund terms if the launch slips]</span>
+                      {"Your 12 months only start on launch day, so a later launch never shortens your membership. If you'd rather not wait, contact PassPrivé support for a refund, processed back to the card you paid with."}
                     </p>
                   </div>
                 )}

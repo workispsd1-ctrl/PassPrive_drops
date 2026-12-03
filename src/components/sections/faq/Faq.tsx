@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useReveal } from '@/lib/useReveal';
+import { useDropInfo } from '@/lib/useDropInfo';
 import { FaqView, type FaqModel } from './FaqView';
 import './Faq.css';
 
@@ -15,7 +16,9 @@ export function Faq() {
     toggle: () => setOpen(open === i ? -1 : i),
   });
   const [q0, q1, q2, q3, q4, q5] = [0, 1, 2, 3, 4, 5].map(item);
+  const info = useDropInfo();
   const m: FaqModel = {
+    info,
     o0: q0.open, c0: q0.cls, t0: q0.toggle,
     o1: q1.open, c1: q1.cls, t1: q1.toggle,
     o2: q2.open, c2: q2.cls, t2: q2.toggle,

@@ -1,10 +1,13 @@
 // Markup for <Hero>, converted from design/canvas/project/Hero.dc.html.
 // Pure view: all state and handlers come in through `m` (see Hero.tsx).
+import type { DropInfo } from '@/lib/api-types';
 import { Fragment, type CSSProperties, type Ref } from 'react';
 import { img } from '@/lib/images';
 import { DropTile } from '@/components/drop-tile/DropTile';
 
 export interface HeroModel {
+  /** Live drop facts from the Google Sheet; null until loaded or when not set. */
+  info: DropInfo | null;
   backSwags: readonly unknown[];
   frontSwags: Array<{
     c1: string;
@@ -267,8 +270,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                         </svg>
                       </span>
                       <span className="hero-door-cap">
-                        {"Lands "}
-                        <span className="pp-ph">[DATE]</span>
+                        {m.info?.nextDropDate ? `Lands ${m.info.nextDropDate}` : 'Coming soon'}
                       </span>
                     </div>
                   </li>

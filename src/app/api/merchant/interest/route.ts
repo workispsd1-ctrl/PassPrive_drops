@@ -1,4 +1,4 @@
-import { merchantInterest } from '@/server/mock-backend';
+import { merchantInterest } from '@/server/backend';
 import type { MerchantInterestBody } from '@/lib/api-types';
 
 // "Want to be the next drop?" form.

@@ -4,6 +4,7 @@ import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { api } from '@/lib/api';
 import { formatMuMobile, muMobileError, normaliseMuMobile } from '@/lib/phone';
 import { useReveal } from '@/lib/useReveal';
+import { useDropInfo } from '@/lib/useDropInfo';
 import { MerchantsView, type MerchantsModel } from './MerchantsView';
 import './Merchants.css';
 
@@ -33,7 +34,9 @@ export function Merchants() {
   });
   const t = [0, 1, 2, 3, 4].map(typeProps);
 
+  const info = useDropInfo();
   const m: MerchantsModel = {
+    info,
     fxSwags: GARLAND_SWAGS,
     biz, person, town,
     phone: formatMuMobile(digits),

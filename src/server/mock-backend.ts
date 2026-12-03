@@ -3,8 +3,8 @@
 // State lives in memory: it resets on every server restart and is not shared between serverless instances.
 import 'server-only';
 import type {
-  CheckoutBody, CheckoutResponse, CodeCheckResponse, CodeRedeemResponse, MerchantInterestBody, MerchantInterestResponse,
-  OtpRequestBody, OtpRequestResponse, OtpVerifyBody, OtpVerifyResponse,
+  CodeCheckResponse, CodeRedeemResponse, MerchantInterestBody, MerchantInterestResponse,
+  ClaimBody, ClaimResponse,
 } from '@/lib/api-types';
 import { DROP } from '@/lib/drop';
 import { muMobileError } from '@/lib/phone';
@@ -15,27 +15,11 @@ const redeemed = new Map<string, string>(); // digits -> ISO time
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/**
- * Real version: rate-limit (3 sends per number per 15 min, 5 per day), store the consent record
- * (number, wording version, timestamp), generate a 6-digit OTP valid 5 minutes, send it by SMS:
- * "482917 is your PassPrive code. Valid for 5 minutes. Never share it.\n\n@<domain> #482917"
- */
-export async function requestOtp(b: OtpRequestBody): Promise<OtpRequestResponse> {
-  await wait(350);
+/** Number + consent -> the sample promo code (or the list in "list" mode). */
+export async function claim(b: ClaimBody): Promise<ClaimResponse> {
+  await wait(450);
   if (muMobileError(b.phone)) return { ok: false, error: 'invalid_phone' };
   if (!b.consent) return { ok: false, error: 'consent_required' };
-  return { ok: true, resendAfterSec: 30, expiresInSec: 300 };
-}
-
-/**
- * Real version: check the OTP (5 tries, then a 15-minute lock), create or find the early member,
- * then for mode "claim" issue (or return the existing) promo code for this number, while stock lasts,
- * and text it: "PassPrive: your CocoChill code is COCO 482 917. Free mocktail with every plate. Valid to <date>. Show it to staff."
- * Codes: prefix + 6 digits, the last one a check digit (Luhn), digits only.
- */
-export async function verifyOtp(b: OtpVerifyBody): Promise<OtpVerifyResponse> {
-  await wait(550);
-  if (!/^\d{6}$/.test(b.otp)) return { ok: false, error: 'wrong_code', triesLeft: 4 };
   if (b.mode === 'list') return { ok: true, outcome: 'listed' };
   return { ok: true, outcome: 'code', code: `${DROP.codePrefix} 482 917`, validUntil: null, memberNo: null };
 }
@@ -72,14 +56,4 @@ export async function merchantInterest(b: MerchantInterestBody): Promise<Merchan
   await wait(400);
   if (b.business.length < 2 || b.name.length < 2 || muMobileError(b.phone)) return { ok: false, error: 'invalid' };
   return { ok: true };
-}
-
-/**
- * Real version: create the order and a payment session with the provider (MCB Juice, my.t money,
- * cards...) and return its redirect URL; confirm the payment by webhook before issuing the membership.
- */
-export async function checkout(b: CheckoutBody): Promise<CheckoutResponse> {
-  await wait(900);
-  if (!['starter', 'plus', 'black'].includes(b.tier)) return { ok: false, error: 'invalid' };
-  return { ok: true, orderId: `MOCK-${Date.now().toString(36).toUpperCase()}`, redirectUrl: null };
 }

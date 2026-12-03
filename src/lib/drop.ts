@@ -1,5 +1,5 @@
 // Facts about the live drop that code (not just copy) depends on.
-// Visible copy, including every [PLACEHOLDER], lives in the view files: search the code for "pp-ph".
+// Visible copy lives in the view files. Live facts (stock, dates, counts) come from the Drop tab of the Google Sheet.
 
 export const DROP = {
   number: '01',
@@ -24,3 +24,6 @@ export function whatsappShareUrl(): string {
 export function codeGroups(code: string): string[] {
   return code.trim().split(/\s+/);
 }
+
+/** passprive.com: its Terms and Privacy Notice cover the app, memberships and this page. */
+export const MAIN_SITE_URL = (process.env.NEXT_PUBLIC_MAIN_SITE_URL ?? 'https://www.passprive.com').replace(/\/+$/, '');

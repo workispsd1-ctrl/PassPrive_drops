@@ -35,6 +35,11 @@ export interface ValidateModel {
   isUsed: boolean;
   usedAt: ReactNode;
   isBad: boolean;
+  countToday: string;
+  countTotal: string;
+  codesTotal: string;
+  endDate: string;
+  showSample: boolean;
   rows: Array<{
     cls: string;
     time: ReactNode;
@@ -118,7 +123,7 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
           <div className="val-counters">
             <div className="val-count">
               <p className="val-count-n">
-                <span>[N]</span>
+                <span>{m.countToday}</span>
                 {m.redeemed && (
                   <span className="val-plus">+1</span>
                 )}
@@ -127,11 +132,11 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
             </div>
             <div className="val-count">
               <p className="val-count-n">
-                <span>[N]</span>
+                <span>{m.countTotal}</span>
                 {m.redeemed && (
                   <span className="val-plus">+1</span>
                 )}
-                <span className="val-count-of">of [CODES TOTAL]</span>
+                {m.codesTotal && <span className="val-count-of">of {m.codesTotal}</span>}
               </p>
               <p className="val-count-l">Total redeemed</p>
             </div>
@@ -246,7 +251,7 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
                     <rect x="3.5" y="5" width="17" height="15" rx="3" />
                     <path d="M3.5 10h17M8 3v4M16 3v4" />
                   </svg>
-                  Valid until [END DATE]
+                  {m.endDate ? `Valid until ${m.endDate}` : 'One use per code'}
                 </li>
               </ul>
               <div className="val-actions">
@@ -426,7 +431,7 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
           <section className="val-log" aria-label="Last 5 today">
             <div className="val-log-top">
               <h2 className="val-log-title">Last 5 today</h2>
-              <span className="val-sample">Sample rows</span>
+              {m.showSample && <span className="val-sample">Sample rows</span>}
             </div>
             <ol className="val-rows">
               {m.rows.map((r, $index) => (

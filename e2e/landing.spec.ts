@@ -8,14 +8,14 @@ test('first fold shows the offer and the primary action', async ({ page }) => {
   await expect(tile.getByRole('button', { name: /Redeem deal/ }).first()).toBeVisible();
 });
 
-test('redeem flow: number, consent, SMS code, promo code, venue view', async ({ page }) => {
+test('redeem flow: number, consent, promo code, venue view (no SMS code)', async ({ page }) => {
   await page.goto('/');
   const tile = page.locator('#drop');
   await tile.getByRole('button', { name: /Redeem deal/ }).first().click();
   await expect(tile).toContainText('Your number is your membership');
 
   // Empty form: both errors.
-  await tile.getByRole('button', { name: /Send my code/ }).click();
+  await tile.getByRole('button', { name: /Get my code/ }).click();
   await expect(tile).toContainText('Mobile numbers have 8 digits.');
   await expect(tile).toContainText('Tick the box to become an early member');
 
@@ -23,18 +23,13 @@ test('redeem flow: number, consent, SMS code, promo code, venue view', async ({ 
   await tile.getByLabel('Mobile number').fill('62512345');
   await tile.locator('.dt-check-box').click();
   await expect(tile.getByRole('checkbox')).toBeChecked();
-  await tile.getByRole('button', { name: /Send my code/ }).click();
+  await tile.getByRole('button', { name: /Get my code/ }).click();
   await expect(tile).toContainText('Mauritius mobiles start with 5.');
 
   // Valid number, pasted with the country code.
   await tile.getByLabel('Mobile number').fill('+230 5251 2345');
   await expect(tile.getByLabel('Mobile number')).toHaveValue('5251 2345');
-  await tile.getByRole('button', { name: /Send my code/ }).click();
-  await expect(tile).toContainText('Enter the 6-digit code');
-  await expect(tile).toContainText('+230 5XXX XX45');
-
-  // Six digits submit by themselves.
-  await tile.getByLabel('6-digit code from the SMS').fill('482917');
+  await tile.getByRole('button', { name: /Get my code/ }).click();
   await expect(tile).toContainText("Here's your mocktail code.");
   await expect(tile.locator('.dt-code[data-code="1"]')).toHaveText('COCO 482 917');
 
@@ -67,16 +62,15 @@ test('merchant interest form validates and confirms', async ({ page }) => {
   await expect(form).toContainText("You're on our list.");
 });
 
-test('tier cards open the checkout, which takes a mock payment', async ({ page }) => {
+test('tier cards open the checkout, which asks for the member number before paying', async ({ page }) => {
   await page.goto('/');
   await page.locator('#membership').getByRole('link', { name: /Get Plus/ }).click();
   await expect(page).toHaveURL(/\/membership\/checkout#plus$/);
   await expect(page.getByRole('button', { name: /Pay MUR 4,000/ })).toBeVisible();
-  await page.getByRole('button', { name: /Pay MUR 4,000/ }).click();
-  await expect(page.getByText("Choose how you'd like to pay.")).toBeVisible();
-  await page.locator('[data-method="1"]').click();
-  await page.getByRole('button', { name: /Pay MUR 4,000/ }).click();
-  await expect(page.getByRole('heading', { name: 'Welcome, founding member.' })).toBeVisible();
+  await expect(page.getByText('Visa or Mastercard')).toBeVisible();
+  await page.getByRole('button', { name: 'Send code' }).click();
+  await expect(page.getByText('Enter your 8-digit mobile number, starting with 5.')).toBeVisible();
+  await expect(page.locator('.pp-ph')).toHaveCount(0);
 });
 
 test('merchant screen: valid, redeemed, already used, not found', async ({ page }) => {

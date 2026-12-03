@@ -30,21 +30,28 @@ export interface CheckoutModel {
   hasWas: boolean;
   noWas: boolean;
   pay: FormEventHandler<HTMLFormElement>;
-  methodsCls: string;
-  clsM1: string;
-  m1: boolean;
-  pickM1: ChangeEventHandler<HTMLInputElement>;
-  clsM2: string;
-  m2: boolean;
-  pickM2: ChangeEventHandler<HTMLInputElement>;
-  clsM3: string;
-  m3: boolean;
-  pickM3: ChangeEventHandler<HTMLInputElement>;
-  errMethod: boolean;
+  /** Starter has no plan in the app yet, so it cannot be bought online. */
+  starterOk: boolean;
+  /** Account step before paying: the membership is attached to the member's PassPrivé account. */
+  acct: 'phone' | 'otp' | 'details' | 'ready';
+  masked: string;
+  phone: string;
+  setPhone: ChangeEventHandler<HTMLInputElement>;
+  otp: string;
+  setOtp: ChangeEventHandler<HTMLInputElement>;
+  fullName: string;
+  setFullName: ChangeEventHandler<HTMLInputElement>;
+  email: string;
+  setEmail: ChangeEventHandler<HTMLInputElement>;
+  acctBusy: boolean;
+  acctNext: () => void;
+  resendCode: () => void;
+  changeAcct: () => void;
+  err: string;
   paying: boolean;
   notPaying: boolean;
   restart: () => void;
-  methodNo: ReactNode;
+  orderNo: string;
 }
 
 export function CheckoutView({ m, doneRef }: { m: CheckoutModel; doneRef: Ref<HTMLHeadingElement> }) {
@@ -234,7 +241,7 @@ export function CheckoutView({ m, doneRef }: { m: CheckoutModel; doneRef: Ref<HT
                     <legend className="pp-sr">Founding membership tier</legend>
                     <label className={`co-tier ${m.clsStarter}`} htmlFor="co-t-starter" data-tier="starter">
                       {' '}
-                      <input className="co-in" type="radio" name="co-tier" id="co-t-starter" value="starter" checked={m.isStarter} onChange={m.pickStarter} />
+                      <input className="co-in" type="radio" name="co-tier" id="co-t-starter" value="starter" checked={m.isStarter} onChange={m.pickStarter} disabled={!m.starterOk} />
                       {' '}
                       <span className="co-pill co-pill--starter">
                         <i>Privé</i>
@@ -243,7 +250,7 @@ export function CheckoutView({ m, doneRef }: { m: CheckoutModel; doneRef: Ref<HT
                       {' '}
                       <span className="co-tier-txt">
                         <span className="co-tier-t">10 deal reveals a month</span>
-                        <span className="co-tier-s">0.5% cashback</span>
+                        <span className="co-tier-s">{m.starterOk ? '0.5% cashback' : '0.5% cashback · not sold online yet'}</span>
                       </span>
                       {' '}
                       <span className="co-price">
@@ -383,54 +390,89 @@ export function CheckoutView({ m, doneRef }: { m: CheckoutModel; doneRef: Ref<HT
                     <h2 className="co-card-title" id="co-h-pay">Pay</h2>
                   </div>
                   <form className="co-payform" onSubmit={m.pay} noValidate>
-                    <fieldset className={`co-methods ${m.methodsCls}`}>
-                      <legend className="co-legend">Pay with</legend>
-                      <label className={`co-method ${m.clsM1}`} htmlFor="co-m-1" data-method="1">
-                        {' '}
-                        <input className="co-in" type="radio" name="co-method" id="co-m-1" value="1" checked={m.m1} onChange={m.pickM1} />
-                        {' '}
-                        <span className="co-slot" aria-hidden="true">Logo</span>
+                    <div className="co-acct">
+                      <p className="co-legend">Your PassPrivé account</p>
+                      {m.acct === 'ready' ? (
+                        <p className="co-acct-on">
+                          <span>
+                            {'Signed in as '}
+                            <b>{m.masked}</b>
+                          </span>
+                          <button type="button" className="co-a co-acct-link" onClick={m.changeAcct}>Change</button>
+                        </p>
+                      ) : (
+                        <>
+                          <p className="co-acct-help">
+                            {m.acct === 'phone' && 'Your membership is added to the PassPrivé account on this number. New here? We create it for you.'}
+                            {m.acct === 'otp' && (
+                              <>
+                                {'We texted a 6-digit code to '}
+                                <b>+230 {m.phone}</b>
+                                {'. '}
+                                <button type="button" className="co-a co-acct-link" onClick={m.changeAcct}>Change number</button>
+                              </>
+                            )}
+                            {m.acct === 'details' && 'New to PassPrivé: tell us who you are to create your account.'}
+                          </p>
+                          {m.acct === 'phone' && (
+                            <label className="co-field">
+                              <span className="co-field-l">Mobile number</span>
+                              <span className="co-field-box">
+                                <span className="co-field-pre">+230</span>
+                                <input className="co-input" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="5XXX XXXX" value={m.phone} onChange={m.setPhone} />
+                              </span>
+                            </label>
+                          )}
+                          {m.acct === 'otp' && (
+                            <label className="co-field">
+                              <span className="co-field-l">6-digit code</span>
+                              <span className="co-field-box">
+                                <input className="co-input co-input--code" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={m.otp} onChange={m.setOtp} />
+                              </span>
+                            </label>
+                          )}
+                          {m.acct === 'details' && (
+                            <>
+                              <label className="co-field">
+                                <span className="co-field-l">Full name</span>
+                                <span className="co-field-box">
+                                  <input className="co-input" type="text" autoComplete="name" value={m.fullName} onChange={m.setFullName} />
+                                </span>
+                              </label>
+                              <label className="co-field">
+                                <span className="co-field-l">Email</span>
+                                <span className="co-field-box">
+                                  <input className="co-input" type="email" autoComplete="email" value={m.email} onChange={m.setEmail} />
+                                </span>
+                              </label>
+                            </>
+                          )}
+                          <div className="co-acct-row">
+                            <button type="button" className="pp-btn pp-btn--line co-acct-btn" onClick={m.acctNext} disabled={m.acctBusy} aria-busy={m.acctBusy}>
+                              {m.acctBusy ? 'Please wait…' : m.acct === 'phone' ? 'Send code' : m.acct === 'otp' ? 'Verify' : 'Create account'}
+                            </button>
+                            {m.acct === 'otp' && (
+                              <button type="button" className="co-a co-acct-link" onClick={m.resendCode} disabled={m.acctBusy}>Resend code</button>
+                            )}
+                          </div>
+                        </>
+                      )}
+                      <p className="co-legend co-legend--pay">Pay with</p>
+                      <div className="co-method is-on">
+                        <span className="co-slot" aria-hidden="true">Card</span>
                         <span className="co-method-name">
-                          <span className="pp-ph">[PAYMENT METHOD 1]</span>
+                          Visa or Mastercard
+                          <span className="co-method-sub">Secured by iVeri · 3D Secure</span>
                         </span>
-                        {' '}
-                        <span className="co-radio" aria-hidden="true" />
-                        {' '}
-                      </label>
-                      {' '}
-                      <label className={`co-method ${m.clsM2}`} htmlFor="co-m-2" data-method="2">
-                        {' '}
-                        <input className="co-in" type="radio" name="co-method" id="co-m-2" value="2" checked={m.m2} onChange={m.pickM2} />
-                        {' '}
-                        <span className="co-slot" aria-hidden="true">Logo</span>
-                        <span className="co-method-name">
-                          <span className="pp-ph">[PAYMENT METHOD 2]</span>
-                        </span>
-                        {' '}
-                        <span className="co-radio" aria-hidden="true" />
-                        {' '}
-                      </label>
-                      {' '}
-                      <label className={`co-method ${m.clsM3}`} htmlFor="co-m-3" data-method="3">
-                        {' '}
-                        <input className="co-in" type="radio" name="co-method" id="co-m-3" value="3" checked={m.m3} onChange={m.pickM3} />
-                        {' '}
-                        <span className="co-slot" aria-hidden="true">Logo</span>
-                        <span className="co-method-name">
-                          <span className="pp-ph">[PAYMENT METHOD 3]</span>
-                        </span>
-                        {' '}
-                        <span className="co-radio" aria-hidden="true" />
-                        {' '}
-                      </label>
-                    </fieldset>
-                    {m.errMethod && (
+                      </div>
+                    </div>
+                    {m.err && (
                       <p className="co-err" role="alert">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
                           <circle cx="12" cy="12" r="9" />
                           <path d="M12 7.5v5.5M12 16.5v.2" />
                         </svg>
-                        <span data-co="err">Choose how you'd like to pay.</span>
+                        <span data-co="err">{m.err}</span>
                       </p>
                     )}
                     <ul className="co-know" aria-label="Good to know">
@@ -446,17 +488,14 @@ export function CheckoutView({ m, doneRef }: { m: CheckoutModel; doneRef: Ref<HT
                           <path d="M4.2 12a7.8 7.8 0 1 0 2.5-5.7" />
                           <path d="M4 4.6v4.2h4.2" />
                         </svg>
-                        <span className="pp-ph">[REFUND POLICY]</span>
+                        Added to your PassPrivé account, ready in the app
                       </li>
                       <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M6 3.5h12v17l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5L6 19z" />
                           <path d="M9.3 8.5h5.4M9.3 12.5h5.4" />
                         </svg>
-                        <span>
-                          {"Prices include VAT "}
-                          <span className="pp-ph">[CONFIRM]</span>
-                        </span>
+                        <span>Paid in MUR. Your bank sends the receipt.</span>
                       </li>
                     </ul>
                     <p className="co-total">
@@ -487,7 +526,7 @@ export function CheckoutView({ m, doneRef }: { m: CheckoutModel; doneRef: Ref<HT
                       </p>
                     )}
                     {m.paying && (
-                      <p className="co-after" role="status">Don't close this window.</p>
+                      <p className="co-after" role="status">Taking you to the secure payment page…</p>
                     )}
                     <p className="co-fine">
                       {"By paying you agree to the "}
@@ -500,18 +539,10 @@ export function CheckoutView({ m, doneRef }: { m: CheckoutModel; doneRef: Ref<HT
                 </section>
                 <footer className="co-foot" id="co-legal">
                   <p>
-                    {"Sold by "}
-                    <span className="pp-ph">[LEGAL NAME]</span>
-                    {" · BRN "}
-                    <span className="pp-ph">[BRN]</span>
+                    {"Sold by PassPrivé · "}
+                    <Link className="co-a" href="/terms">Terms</Link>
                     {" · "}
-                    <span className="pp-ph">[TERMS]</span>
-                    {" · "}
-                    <span className="pp-ph">[PRIVACY NOTICE]</span>
-                  </p>
-                  <p className="co-proto">
-                    <b>Prototype</b>
-                    <span>No payment is taken. Pick any method.</span>
+                    <Link className="co-a" href="/privacy">Privacy Notice</Link>
                   </p>
                 </footer>
               </div>
@@ -675,36 +706,26 @@ export function CheckoutView({ m, doneRef }: { m: CheckoutModel; doneRef: Ref<HT
                 <div className="co-rc">
                   <dt>Paid with</dt>
                   <dd>
-                    <span className="pp-ph">[PAYMENT METHOD {m.methodNo}]</span>
+                    Card, through iVeri
                   </dd>
                 </div>
                 <div className="co-rc">
                   <dt>
                     {"Order "}
-                    <span className="pp-ph">[ORDER NO.]</span>
+                    {m.orderNo}
                   </dt>
                   <dd>
-                    <span className="co-rc-s">Receipt texted to</span>
-                    +230 5XXX XX45
+                    <span className="co-rc-s">Added to the account on</span>
+                    {m.masked}
                   </dd>
                 </div>
               </dl>
               <footer className="co-foot co-foot--done">
                 <p>
-                  {"Sold by "}
-                  <span className="pp-ph">[LEGAL NAME]</span>
-                  {" · BRN "}
-                  <span className="pp-ph">[BRN]</span>
+                  {"Sold by PassPrivé · "}
+                  <Link className="co-a" href="/terms">Terms</Link>
                   {" · "}
-                  <span className="pp-ph">[TERMS]</span>
-                  {" · "}
-                  <span className="pp-ph">[REFUND POLICY]</span>
-                  {" · "}
-                  <span className="pp-ph">[PRIVACY NOTICE]</span>
-                </p>
-                <p className="co-proto">
-                  <b>Prototype</b>
-                  <span>No payment was taken.</span>
+                  <Link className="co-a" href="/privacy">Privacy Notice</Link>
                 </p>
               </footer>
             </>

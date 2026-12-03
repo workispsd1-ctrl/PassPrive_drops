@@ -1,17 +1,7 @@
-import type { Metadata } from 'next';
-import { LegalPlaceholder } from '@/components/legal/LegalPlaceholder';
+import { redirect } from 'next/navigation';
+import { MAIN_SITE_URL } from '@/lib/drop';
 
-export const metadata: Metadata = { title: 'Terms · PassPrivé', robots: { index: false } };
-
-export default function TermsPage() {
-  return (
-    <LegalPlaceholder
-      title="Terms"
-      needs={[
-        'Early member terms: who can redeem, one code per mobile number, minimum age.',
-        'Founding membership terms: what is paid, when the 12 months start, credits issue and expiry, refunds if the launch slips, renewal.',
-        'Seller details: legal name, BRN, address, VAT status.',
-      ]}
-    />
-  );
+// The PassPrivé terms page on passprive.com covers the app, memberships and Drops.
+export default function Page() {
+  redirect(`${MAIN_SITE_URL}/terms`);
 }

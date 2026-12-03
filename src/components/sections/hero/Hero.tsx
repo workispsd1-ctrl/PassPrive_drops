@@ -1,6 +1,7 @@
 'use client';
 
 import { useReveal } from '@/lib/useReveal';
+import { useDropInfo } from '@/lib/useDropInfo';
 import { HeroView } from './HeroView';
 import './Hero.css';
 
@@ -13,5 +14,6 @@ const BACK_SWAGS = [1, 2, 3, 4, 5];
 /** First fold: announcement ribbon, header, hero copy, the deal tile, the Privé Drops strip and the 1-2-3 band. */
 export function Hero() {
   const rootRef = useReveal();
-  return <HeroView rootRef={rootRef} m={{ frontSwags: FRONT_SWAGS, backSwags: BACK_SWAGS }} />;
+  const info = useDropInfo();
+  return <HeroView rootRef={rootRef} m={{ frontSwags: FRONT_SWAGS, backSwags: BACK_SWAGS, info }} />;
 }

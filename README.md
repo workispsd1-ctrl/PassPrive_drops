@@ -15,7 +15,13 @@ cp .env.example .env.local
 npm run dev        # http://localhost:3000
 ```
 
-Everything works out of the box against a **mock backend**: any 8-digit number starting with 5, tick the box, then any 6 digits. The promo code is always `COCO 482 917`.
+**Live services** (fill `.env.local`, see `.env.example`):
+
+- **Redeeming needs no SMS code**: number + consent tick -> promo code straight away (`/api/drops/claim`), one code per number.
+- **Data** lives in one **Google Sheet**, through the PassPrivé Apps Script web app (`NEXT_PUBLIC_LAUNCH_SHEET_URL` + `DROPS_SHEET_TOKEN`; install the upgraded script from `docs/launch-sheet.gs`): tabs `Drop` (settings the team edits: stock, end date, next drop date, counts), `Members` (consent record + promo code + redemption), `Merchant leads`, `Orders`. Tabs are created on first use. Empty `Drop` values are simply not shown on the page.
+- **Founding membership payment** uses **iVeri**, exactly like the app and passprive.com: the member verifies their number (PassPrivé account), then pays; `/membership/checkout/return` verifies and activates. Prices come from the app's `subscription` plans.
+
+`DROPS_MOCK=1` runs everything against the in-memory mock instead (any 8-digit number starting with 5; the promo code is `COCO 482 917`). The e2e tests use it: `DROPS_MOCK=1 E2E_PORT=3200 npx playwright test`.
 
 | Script | What it does |
 |---|---|
@@ -30,9 +36,11 @@ Everything works out of the box against a **mock backend**: any 8-digit number s
 | Route | What it is |
 |---|---|
 | `/` | The landing page |
-| `/membership/checkout#starter`, `#plus`, `#black` | Founding-membership checkout (payment mocked) |
+| `/membership/checkout#plus`, `#black` | Founding-membership checkout: sign in by SMS, pay by card through iVeri |
+| `/membership/checkout/return` | Where iVeri sends the member back: verifies the payment, activates the membership |
 | `/merchant/validate` | Staff screen at the venue: type a code, mark it redeemed (protect before launch) |
-| `/terms`, `/privacy`, `/drop-terms` | Placeholders until counsel supplies the text |
+| `/terms`, `/privacy` | Redirect to passprive.com's Terms and Privacy Notice |
+| `/drop-terms` | Drop 01 terms (dates and stock from the Sheet) |
 | `/preview/redeem-flow` | Internal QA board: every state of the redeem flow side by side (noindex) |
 
 ## Where things are
@@ -41,13 +49,16 @@ Everything works out of the box against a **mock backend**: any 8-digit number s
 src/
   app/                    routes, layout (fonts, metadata), share image, API route handlers
   components/
-    drop-tile/            the deal tile = the whole redeem flow (deal, phone, OTP, code, venue, used, sold out)
+    drop-tile/            the deal tile = the whole redeem flow (deal, phone, code, venue, used, sold out)
     sections/             hero, tiers, statement, app-show, partners, faq, merchants (+ footer)
     checkout/             founding-membership checkout
     merchant-validate/    staff validation screen
     redeem-flow/          internal preview board
   lib/                    API client and types, phone helpers, drop config, images, scroll reveal
-  server/mock-backend.ts  THE MOCK: replace with real SMS, database and payments
+  server/backend.ts       route logic: members, promo codes and redemptions in the Google Sheet
+  server/membership.ts    member sign-in + iVeri payment
+  server/store.ts         the Google Sheet tabs; google-sheets.ts calls the Apps Script web app
+  server/mock-backend.ts  in-memory mock (DROPS_MOCK=1)
   styles/base.css         design tokens and shared primitives
   assets/images/          every image used (credits: docs/IMAGE-CREDITS.md)
 design/                   design source: briefs, research, the design-canvas files, kit, screenshots

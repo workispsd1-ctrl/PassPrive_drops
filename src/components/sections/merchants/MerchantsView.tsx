@@ -1,10 +1,13 @@
 // Markup for <Merchants>, converted from design/canvas/project/Merchants.dc.html.
 // Pure view: all state and handlers come in through `m` (see Merchants.tsx).
+import type { DropInfo } from '@/lib/api-types';
 import { Fragment, type CSSProperties, type ChangeEventHandler, type FormEventHandler, type Ref } from 'react';
 import Link from 'next/link';
 import { img } from '@/lib/images';
 
 export interface MerchantsModel {
+  /** Live drop facts from the Google Sheet; null until loaded or when not set. */
+  info: DropInfo | null;
   fxSwags: readonly unknown[];
   showForm: boolean;
   submit: FormEventHandler<HTMLFormElement>;
@@ -87,8 +90,8 @@ export function MerchantsView({ m, rootRef }: { m: MerchantsModel; rootRef: Ref<
                 <span className="pp-serif pp-tg pp-tg--dawn">the next drop?</span>
               </h2>
               <p className="pp-lead pp-lead--dark" style={{ marginTop: "14px" } as CSSProperties}>
-                {"Fill your quiet tables with new regulars. Tell us about your place and we'll call you within "}
-                <span className="pp-ph">[SLA]</span>
+                {"Fill your quiet tables with new regulars. Tell us about your place and we'll call you"}
+                {m.info?.callbackSla ? ` within ${m.info.callbackSla}` : ' back'}
                 .
               </p>
               <figure className="mer-fig">
@@ -96,20 +99,11 @@ export function MerchantsView({ m, rootRef }: { m: MerchantsModel; rootRef: Ref<
                   <img src={img.gardenTable.src} alt="A garden restaurant table with prawns served in a pineapple, salads and two iced teas" loading="lazy" decoding="async" />
                 </div>
                 <div className="mer-stats">
-                  <span className="pp-stat">
-                    <span className="pp-ph">[N]</span>
-                    {" partners"}
-                  </span>
+                  {m.info?.partners && <span className="pp-stat">{`${m.info.partners} partners`}</span>}
                   {' '}
-                  <span className="pp-stat">
-                    <span className="pp-ph">[N]</span>
-                    {" early members"}
-                  </span>
+                  {m.info?.members && <span className="pp-stat">{`${m.info.members} early members`}</span>}
                   {' '}
-                  <span className="pp-stat">
-                    <span className="pp-ph">[N]</span>
-                    {" drops live"}
-                  </span>
+                  {m.info?.dropsLive && <span className="pp-stat">{`${m.info.dropsLive} ${m.info.dropsLive === '1' ? 'drop' : 'drops'} live`}</span>}
                 </div>
               </figure>
             </div>
@@ -199,9 +193,7 @@ export function MerchantsView({ m, rootRef }: { m: MerchantsModel; rootRef: Ref<
                     <span className="pp-serif">You're on our list.</span>
                   </p>
                   <p className="mer-done-s">
-                    {"We'll call you within "}
-                    <span className="pp-ph">[SLA]</span>
-                    .
+                    {m.info?.callbackSla ? `We'll call you within ${m.info.callbackSla}.` : "We'll call you soon."}
                   </p>
                   <button type="button" className="mer-again" onClick={m.again}>Send another</button>
                 </div>
