@@ -1,0 +1,49 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-26T22:38:26Z" },
+  "title": "PassPrivé Drops: soft launch landing page",
+  "launch": { "view": "canvas", "page": "page" },
+  "pages": [
+    { "id": "page", "name": "Landing page" },
+    { "id": "flow", "name": "Redeem flow and screens" },
+    { "id": "parts", "name": "Sections" }
+  ],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 7923, "expand": "fill", "is_interactive": true, "title": "Landing page · desktop", "page": "page" },
+    "Mobile.dc.html": { "x": 1520, "y": 0, "w": 390, "h": 10617, "is_interactive": true, "title": "Landing page · phone", "page": "page" },
+    "Flow.dc.html": { "x": 0, "y": 0, "w": 3640, "h": 1717, "is_interactive": true, "title": "The redeem journey · seven states", "page": "flow" },
+    "DropTile.dc.html": { "x": 0, "y": 1840, "w": 480, "h": 830, "is_interactive": true, "title": "Deal tile · redeem flow", "page": "flow" },
+    "Validate.dc.html": { "x": 560, "y": 1840, "w": 834, "h": 1112, "is_interactive": true, "title": "Merchant side · validate a code", "page": "flow" },
+    "Checkout.dc.html": { "x": 1474, "y": 1840, "w": 1440, "h": 1000, "expand": "fill", "is_interactive": true, "title": "Founding membership · checkout", "page": "flow" },
+    "Hero.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1288, "expand": "fill", "is_interactive": true, "title": "1 · First fold", "page": "parts" },
+    "Tiers.dc.html": { "x": 0, "y": 1408, "w": 1440, "h": 1426, "expand": "fill", "is_interactive": true, "title": "2 · Founding membership", "page": "parts" },
+    "Statement.dc.html": { "x": 0, "y": 2954, "w": 1440, "h": 626, "expand": "fill", "title": "3 · Statement", "page": "parts" },
+    "AppShow.dc.html": { "x": 0, "y": 3700, "w": 1440, "h": 1332, "expand": "fill", "title": "4 · The app", "page": "parts" },
+    "Partners.dc.html": { "x": 0, "y": 5152, "w": 1440, "h": 990, "expand": "fill", "title": "5 · Partners", "page": "parts" },
+    "Faq.dc.html": { "x": 0, "y": 6262, "w": 1440, "h": 958, "expand": "fill", "is_interactive": true, "title": "6 · FAQ", "page": "parts" },
+    "Merchants.dc.html": { "x": 0, "y": 7340, "w": 1440, "h": 1306, "expand": "fill", "is_interactive": true, "title": "7 · Merchants and footer", "page": "parts" }
+  },
+  "order": [
+    "Main.dc.html",
+    "Mobile.dc.html",
+    "Flow.dc.html",
+    "DropTile.dc.html",
+    "Validate.dc.html",
+    "Checkout.dc.html",
+    "Hero.dc.html",
+    "Tiers.dc.html",
+    "Statement.dc.html",
+    "AppShow.dc.html",
+    "Partners.dc.html",
+    "Faq.dc.html",
+    "Merchants.dc.html"
+  ],
+  "notes": {
+    "t-page": { "x": 0, "y": -300, "text": "PassPrivé Drops · soft-launch landing page", "kind": "title1", "maxW": 1910, "page": "page" },
+    "howto": { "x": 1990, "y": 0, "w": 380, "text": "How to try it: press Play on the desktop or phone page, tap Redeem deal, enter any 8-digit number starting with 5, tick the box, then type any 6 digits. Yellow-tinted [BRACKETS] are facts still to confirm (dates, code counts, policies). Photos are stand-ins until CocoChill's own arrive.", "fill": "orange", "page": "page" },
+    "t-flow": { "x": 0, "y": -300, "text": "Redeem flow and supporting screens", "kind": "title1", "maxW": 3640, "page": "flow" },
+    "codes": { "x": 3000, "y": 1840, "w": 380, "text": "Merchant screen test codes: 482 917 is valid (then Mark as redeemed), 111 111 is already used, anything else is not found. Checkout: pick a tier and a payment tile, then Pay.", "fill": "orange", "page": "flow" },
+    "t-parts": { "x": 0, "y": -300, "text": "Sections of the landing page", "kind": "title1", "maxW": 1440, "page": "parts" }
+  },
+  "designSystems": []
+}

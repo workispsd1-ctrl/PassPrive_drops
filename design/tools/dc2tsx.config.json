@@ -1,0 +1,47 @@
+{
+ "images": {
+  "5339564ee3e5e5fa1c7a797c406c5ce7": "coin",
+  "d203949e0b2f2280476d6eaa8155c4c7": "flagMauritius",
+  "25ee60e909b6b6f55a66f6071609aad7": "logo",
+  "670fe2990f39162a84cd923d6f0125f1": "logoWhite",
+  "6640bcf701fd95091ccd61a8e639f149": "appBillSummary",
+  "f738e6d83d8aec5d627da39b84fd4bab": "appBookingDetails",
+  "c845787cfa85397d520d90b8016cf672": "appDealsMode",
+  "b97af7aa57b995f4704d16a40b8d8da4": "appHome",
+  "55afa35a0411ce6df37b9bdccc6251ad": "appUseCashback",
+  "e75570acac2a23f1551f4640ebdb9da3": "eventSunsetGathering",
+  "ae6a25170e36bf27d935eb0f25920761": "leMorneAerial",
+  "1d6c5f38d0c715fe0d30ae30cc11a058": "stringLightsSunset",
+  "dc19ef8ab67b9ff2e9738fa143181614": "watermelonCoconut",
+  "bda752970218154b28e53c53e7cca317": "sharedTable",
+  "5457e99a114ba3e298ec509fbda8da49": "dealLemonCooler",
+  "01d699931bf961e274a1413fa4b88878": "burgerMocktail",
+  "19ec7f198f22ca7a629b5b49f936f5e0": "gardenTable"
+ },
+ "files": {
+  "coin.png": "coin",
+  "flag-mu.png": "flagMauritius",
+  "pp-logo-orange.svg": "logo",
+  "pp-logo-white.svg": "logoWhite",
+  "app-bill-summary-coin.webp": "appBillSummary",
+  "app-booking-details.webp": "appBookingDetails",
+  "app-deals-mode.webp": "appDealsMode",
+  "app-home-wellness.webp": "appHome",
+  "app-use-cashback.webp": "appUseCashback",
+  "lf-event-sunset-beach-gathering-palms-string-lights.jpg": "eventSunsetGathering",
+  "lf-mauritius-le-morne-aerial-lagoon.jpg": "leMorneAerial",
+  "ph-alt-ambiance-string-lights-sunset-beach-portrait.jpg": "stringLightsSunset",
+  "ph-alt-hero-watermelon-juice-coconut-frangipani-sea-portrait.jpg": "watermelonCoconut",
+  "ph-friends-topdown-shared-lunch-round-table.jpg": "sharedTable",
+  "ph-plate-club-sandwich-strawberry-salad-lemon-cooler.jpg": "dealLemonCooler",
+  "ph-plate-grilled-burger-fries-orange-mocktail.jpg": "burgerMocktail",
+  "ph-plate-pineapple-prawns-thai-iced-tea.jpg": "gardenTable"
+ },
+ "links": {
+  "Checkout.dc.html": "/membership/checkout",
+  "Main.dc.html": "/"
+ },
+ "components": {
+  "DropTile": "@/components/drop-tile/DropTile"
+ }
+}

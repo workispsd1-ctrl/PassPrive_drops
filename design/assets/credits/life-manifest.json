@@ -1,0 +1,2015 @@
+{
+  "title": "PassPrive soft launch: lifestyle, Christmas-in-the-tropics, events and Mauritius scenery photography",
+  "generated": "2026-11-26",
+  "count": 36,
+  "main_count": 26,
+  "alternate_count": 10,
+  "directory": "<scratch>/assets/photos/life",
+  "contact_sheet": "<scratch>/assets/photos/life/contact-sheet.jpg",
+  "processing": "Each file: downloaded at 2600 px or larger, colour-managed to sRGB, resized so the long side is 2000 px (Lanczos), saved as progressive JPEG quality 82 with 4:2:0 chroma, no EXIF / ICC / XMP.",
+  "licence_summary": {
+    "Unsplash": "Free library only (asset keys start with \"photo-\" on images.unsplash.com; Unsplash+ assets use \"premium_photo-\" on plus.unsplash.com and none are included). No attribution required; credit is a courtesy.",
+    "Pexels": "Pexels License. No attribution required; credit is a courtesy. Photographer names read from each photo page on 2026-11-26.",
+    "Wikimedia Commons": "Three files need a visible credit: two CC BY 2.0 and one CC BY-SA 4.0 (alternate, share-alike). Use the attribution_text field verbatim, for example in a footer \"Photo credits\" line."
+  },
+  "attribution_required_files": [
+    "flamboyant-mauritius-cap-malheureux-branch-blue-sky.jpg",
+    "mauritius-port-louis-night-lights-from-above.jpg",
+    "mauritius-port-louis-caudan-umbrellas-canopy.jpg"
+  ],
+  "field_notes": {
+    "suggested_use": "xmas / event / retail / wellness / pay / scenery / texture",
+    "alternate": "true = extra option beyond the requested keep counts",
+    "dominant_colours": "three largest distinct colour areas (6-colour median cut with k-means on the final file), most area first",
+    "accent_colours": "two most saturated colours that still cover a visible area (same method as the food manifest): use for badges and strips",
+    "overlay_space": "my reading of the main calm zone for text; overlay_notes has the detail",
+    "text_colour_on_photo": "light or dark type for that zone",
+    "calmest_cells_auto": "machine check: the three calmest cells of a 3x3 grid by luminance standard deviation (lower = flatter), with mean luminance 0-255",
+    "quality_score": "1-10 editorial judgement: light, sharpness, composition, fit to brief"
+  },
+  "rejected_after_full_size_review": [
+    {
+      "candidate": "Unsplash jMYvuqEkCEY (tip screen at an outdoor table)",
+      "reason": "USD amounts on the device screen and venue lettering on the table"
+    },
+    {
+      "candidate": "Unsplash TRY69Sky9IQ (festival field at golden hour)",
+      "reason": "Northern-climate clothing, weak composition; replaced by the amber stage shot"
+    },
+    {
+      "candidate": "Unsplash R1Dfnqiajqo (Port Louis by day)",
+      "reason": "Harsh midday light, below the quality bar"
+    },
+    {
+      "candidate": "Pexels 6612717 (phone on a terminal at a cafe counter)",
+      "reason": "Card-scheme logos on the terminal"
+    },
+    {
+      "candidate": "Pexels 10604223 (Christmas tree and gifts on a beach)",
+      "reason": "Staged stock look; fir tree and tartan read as a northern Christmas"
+    },
+    {
+      "candidate": "Wikimedia Commons Grand Baie beach and bay frames (for example https://commons.wikimedia.org/wiki/File:Strand_grand-Baie_2019-09-27_2.jpg)",
+      "reason": "Phone snapshots, CC BY-SA 4.0: usable as a factual Grand Baie reference, below the editorial bar"
+    }
+  ],
+  "top_picks": {
+    "flamboyant": [
+      "flamboyant-branch-over-calm-sea-islet.jpg",
+      "flamboyant-crown-against-slate-sky.jpg",
+      "flamboyant-mauritius-cap-malheureux-branch-blue-sky.jpg"
+    ],
+    "christmas_lights_and_baubles": [
+      "xmas-palms-gold-woven-lanterns-dusk-portrait.jpg",
+      "xmas-baubles-on-leaning-palm-turquoise-lagoon-portrait.jpg",
+      "xmas-gold-baubles-on-beach-sand.jpg"
+    ],
+    "festive_table": [
+      "festive-long-table-lanterns-by-ocean-portrait.jpg",
+      "festive-long-table-candles-string-lights.jpg"
+    ],
+    "lychees": [
+      "lychees-closeup-red.jpg"
+    ],
+    "bokeh_texture": [
+      "texture-fairy-lights-bokeh-navy.jpg",
+      "texture-gold-bokeh-on-black.jpg"
+    ],
+    "events": [
+      "event-sunset-beach-gathering-palms-string-lights.jpg",
+      "event-chefs-table-saucing-plate-dark.jpg",
+      "event-live-music-crowd-amber-stage-lights.jpg",
+      "event-long-table-dinner-under-palms-night-portrait.jpg",
+      "event-rooftop-dance-floor-disco-fairy-lights.jpg"
+    ],
+    "retail": [
+      "retail-boutique-rail-neutral-dresses-portrait.jpg",
+      "retail-shopping-bags-in-hand-on-beach-portrait.jpg"
+    ],
+    "wellness": [
+      "spa-facial-massage-warm-glow.jpg",
+      "spa-hot-stone-massage-white-orchids.jpg"
+    ],
+    "pay": [
+      "pay-phone-tap-card-reader-cafe-table.jpg",
+      "pay-receipt-from-terminal-cafe-counter.jpg"
+    ],
+    "mauritius_scenery": [
+      "mauritius-le-morne-aerial-lagoon.jpg",
+      "mauritius-turquoise-lagoon-boats-from-above-portrait.jpg",
+      "mauritius-palm-beach-golden-hour-parasol-portrait.jpg",
+      "mauritius-port-louis-night-lights-from-above.jpg"
+    ]
+  },
+  "report": "<scratch>/research/photos-life.md",
+  "photos": [
+    {
+      "id": 1,
+      "file": "flamboyant-mauritius-cap-malheureux-branch-blue-sky.jpg",
+      "path": "<scratch>/assets/photos/life/flamboyant-mauritius-cap-malheureux-branch-blue-sky.jpg",
+      "width": 2000,
+      "height": 1667,
+      "bytes": 645933,
+      "orientation": "landscape",
+      "suggested_use": "xmas",
+      "alternate": false,
+      "quality_score": 7,
+      "description": "Flamboyant (Delonix regia) branch in full vermilion bloom against a deep blue December sky, shot at Cap Malheureux, Mauritius",
+      "source": "Wikimedia Commons",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Poinciana_tree._Delonix_regia_-_Flickr_-_gailhampshire_(1).jpg",
+      "photographer": "gailhampshire",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "attribution_required": true,
+      "attribution_text": "Photo: gailhampshire, \"Poinciana tree. Delonix regia\", CC BY 2.0, via Wikimedia Commons (resized)",
+      "courtesy_credit": null,
+      "dominant_colours": [
+        "#22160d",
+        "#5184c7",
+        "#643b19"
+      ],
+      "accent_colours": [
+        "#66a0e2",
+        "#631f15"
+      ],
+      "overlay_space": "right",
+      "overlay_notes": "Flawless blue sky in the top-right corner, continuing down the right edge to the bottom-right; flowers hold the left and centre",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-right",
+          "luma_sd": 2.9,
+          "mean_luma": 123
+        },
+        {
+          "cell": "right",
+          "luma_sd": 35.6,
+          "mean_luma": 119
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 38.5,
+          "mean_luma": 49
+        }
+      ],
+      "suggested_placement": "Hero teaser corner art or a \"Banane pe coste\" section header; the only flamboyant confirmed as shot in Mauritius",
+      "caveats": "Compact-camera rendering, slightly hard midday contrast; fine up to about 1200 px wide. Attribution is mandatory (CC BY).",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 2,
+      "file": "flamboyant-branch-over-calm-sea-islet.jpg",
+      "path": "<scratch>/assets/photos/life/flamboyant-branch-over-calm-sea-islet.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 484922,
+      "orientation": "landscape",
+      "suggested_use": "xmas",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Flamboyant branches heavy with red blossom reaching over a calm pale sea, small islet and two boats below",
+      "source": "Pexels",
+      "source_page_url": "https://www.pexels.com/photo/tree-in-red-blossom-over-the-sea-25324687/",
+      "photographer": "thAnh nguyễn",
+      "licence": "Pexels License: free for commercial use, no attribution required",
+      "licence_url": "https://www.pexels.com/license/",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by thAnh nguyễn on Pexels",
+      "dominant_colours": [
+        "#a6aeb3",
+        "#e1e3f2",
+        "#752b1a"
+      ],
+      "accent_colours": [
+        "#7f2415",
+        "#d4daeb"
+      ],
+      "overlay_space": "right",
+      "overlay_notes": "Soft overcast sky top-right and flat grey-green sea bottom-left and far right are both calm",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-left",
+          "luma_sd": 19.4,
+          "mean_luma": 168
+        },
+        {
+          "cell": "right",
+          "luma_sd": 23.2,
+          "mean_luma": 205
+        },
+        {
+          "cell": "bottom-right",
+          "luma_sd": 27.4,
+          "mean_luma": 159
+        }
+      ],
+      "suggested_placement": "Best editorial flamboyant-by-the-sea image: hero left column background, or full-bleed divider between folds",
+      "caveats": "Location is not stated on Pexels and the islet is not Mauritian (looks like Southeast Asia). Do not caption it as Mauritius; crop to the branch and open sea if that matters.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 3,
+      "file": "flamboyant-crown-against-slate-sky.jpg",
+      "path": "<scratch>/assets/photos/life/flamboyant-crown-against-slate-sky.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 348751,
+      "orientation": "landscape",
+      "suggested_use": "xmas",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Crown of a flamboyant tree, dense scarlet flowers and feathery leaves, low in frame under an empty slate-blue sky",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/N7D595K8lkY",
+      "photographer": "Josiah Holdcroft",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Josiah Holdcroft on Unsplash",
+      "dominant_colours": [
+        "#7da6bf",
+        "#531608",
+        "#9b2612"
+      ],
+      "accent_colours": [
+        "#590b06",
+        "#a12010"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Top 40 percent is flat slate-blue sky with a faint gradient: the largest clean text zone of the three",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top",
+          "luma_sd": 2.1,
+          "mean_luma": 158
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 4.0,
+          "mean_luma": 170
+        },
+        {
+          "cell": "top-right",
+          "luma_sd": 4.2,
+          "mean_luma": 149
+        }
+      ],
+      "suggested_placement": "Background for a headline block (hero left, pre-sale header): type sits in the sky, flowers trim the bottom edge",
+      "caveats": "Location unknown; reads as generic tropics.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 4,
+      "file": "flamboyant-red-bloom-with-coconut-palms.jpg",
+      "path": "<scratch>/assets/photos/life/flamboyant-red-bloom-with-coconut-palms.jpg",
+      "width": 2000,
+      "height": 1866,
+      "bytes": 1038009,
+      "orientation": "square",
+      "suggested_use": "xmas",
+      "alternate": true,
+      "quality_score": 7,
+      "description": "Flamboyant in red bloom tangled with tall coconut palms under a soft morning sky",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/DWtsfwWQFpo",
+      "photographer": "Deepavali Gaind",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Deepavali Gaind on Unsplash",
+      "dominant_colours": [
+        "#9cc3e2",
+        "#322819",
+        "#6d5b3f"
+      ],
+      "accent_colours": [
+        "#9bc4e6",
+        "#84130d"
+      ],
+      "overlay_space": "top-left",
+      "overlay_notes": "Pale sky in the top-left quarter only; the rest is busy foliage",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "centre",
+          "luma_sd": 41.0,
+          "mean_luma": 65
+        },
+        {
+          "cell": "bottom-right",
+          "luma_sd": 47.2,
+          "mean_luma": 73
+        },
+        {
+          "cell": "bottom-left",
+          "luma_sd": 50.9,
+          "mean_luma": 146
+        }
+      ],
+      "suggested_placement": "Supporting card or parallax layer where \"palms plus flamboyant\" must read at a glance",
+      "caveats": "Phone HDR look with boosted saturation; cropped to the top 70 percent to remove Thai-style resort roofs. Not Mauritius. Use small.",
+      "edits": "cropped, resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 5,
+      "file": "xmas-palms-gold-woven-lanterns-dusk-portrait.jpg",
+      "path": "<scratch>/assets/photos/life/xmas-palms-gold-woven-lanterns-dusk-portrait.jpg",
+      "width": 1500,
+      "height": 2000,
+      "bytes": 393778,
+      "orientation": "portrait",
+      "suggested_use": "xmas",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Looking up at coconut palm silhouettes at blue hour with two woven gold lanterns threaded with warm fairy lights",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/USI-oWxmhZM",
+      "photographer": "Ankita Khante",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Ankita Khante on Unsplash",
+      "dominant_colours": [
+        "#1a2948",
+        "#53699f",
+        "#0a0b0b"
+      ],
+      "accent_colours": [
+        "#192948",
+        "#a4843d"
+      ],
+      "overlay_space": "centre-right",
+      "overlay_notes": "Deep navy sky through the centre-right and lower-left; lanterns sit top-left and bottom-right",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "right",
+          "luma_sd": 8.2,
+          "mean_luma": 55
+        },
+        {
+          "cell": "top-right",
+          "luma_sd": 9.3,
+          "mean_luma": 30
+        },
+        {
+          "cell": "bottom-left",
+          "luma_sd": 13.0,
+          "mean_luma": 96
+        }
+      ],
+      "suggested_placement": "Hero or pre-sale background: navy and gold match the corporate navy, and it says Christmas without snow or fir",
+      "caveats": "Phone capture: slight softness in the palm fronds at 100 percent.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 6,
+      "file": "xmas-baubles-on-leaning-palm-turquoise-lagoon-portrait.jpg",
+      "path": "<scratch>/assets/photos/life/xmas-baubles-on-leaning-palm-turquoise-lagoon-portrait.jpg",
+      "width": 1259,
+      "height": 2000,
+      "bytes": 248155,
+      "orientation": "portrait",
+      "suggested_use": "xmas",
+      "alternate": false,
+      "quality_score": 8,
+      "description": "Leaning coconut palm over a turquoise lagoon with two glass balls hanging from the trunk like Christmas baubles, hard noon shadow on white sand",
+      "source": "Pexels",
+      "source_page_url": "https://www.pexels.com/photo/tropical-beach-with-palm-and-christmas-ornament-39633377/",
+      "photographer": "ablho prro",
+      "licence": "Pexels License: free for commercial use, no attribution required",
+      "licence_url": "https://www.pexels.com/license/",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by ablho prro on Pexels",
+      "dominant_colours": [
+        "#e9e4d4",
+        "#1860b0",
+        "#41a0e9"
+      ],
+      "accent_colours": [
+        "#1a53a2",
+        "#57adef"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Top 40 percent is clean saturated blue sky; lower-left sand is also calm",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top",
+          "luma_sd": 12.8,
+          "mean_luma": 85
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 13.0,
+          "mean_luma": 87
+        },
+        {
+          "cell": "top-right",
+          "luma_sd": 22.1,
+          "mean_luma": 86
+        }
+      ],
+      "suggested_placement": "The literal \"Christmas in midsummer\" image: hero teaser, social card, or drop countdown tile",
+      "caveats": "The \"baubles\" are glass fishing floats. Phone photo with strong saturation; location not stated (not Mauritius). A sliver of a second trunk on the right edge can be cropped.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 7,
+      "file": "xmas-gold-baubles-on-beach-sand.jpg",
+      "path": "<scratch>/assets/photos/life/xmas-gold-baubles-on-beach-sand.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 250331,
+      "orientation": "landscape",
+      "suggested_use": "xmas",
+      "alternate": false,
+      "quality_score": 8,
+      "description": "Three glittered gold filigree baubles resting on beach sand, high-key sea and sky blown out behind",
+      "source": "Pexels",
+      "source_page_url": "https://www.pexels.com/photo/christmas-gold-ornaments-on-the-sand-9523833/",
+      "photographer": "Karen Laårk Boshoff",
+      "licence": "Pexels License: free for commercial use, no attribution required",
+      "licence_url": "https://www.pexels.com/license/",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Karen Laårk Boshoff on Pexels",
+      "dominant_colours": [
+        "#fefefd",
+        "#e2cfb8",
+        "#b79475"
+      ],
+      "accent_colours": [
+        "#e6d5bf",
+        "#875430"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Top half is near-white: dark text or a logo sits there with no scrim",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-right",
+          "luma_sd": 0.0,
+          "mean_luma": 255
+        },
+        {
+          "cell": "top",
+          "luma_sd": 1.0,
+          "mean_luma": 254
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 3.3,
+          "mean_luma": 253
+        }
+      ],
+      "suggested_placement": "Light-ground sections (pre-sale cards, merchant form header); pairs with warm white corporate backgrounds",
+      "caveats": "High-key by design; the green strip on the left horizon can be cropped out.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 8,
+      "file": "xmas-palm-trunk-fairy-lights-colour-block-wall.jpg",
+      "path": "<scratch>/assets/photos/life/xmas-palm-trunk-fairy-lights-colour-block-wall.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 553107,
+      "orientation": "landscape",
+      "suggested_use": "xmas",
+      "alternate": true,
+      "quality_score": 8,
+      "description": "Palm trunk wrapped in a string of fairy lights in front of a wall painted in yellow, orange and blue bands",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/kskE9JBlX-0",
+      "photographer": "Dane Deaner",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Dane Deaner on Unsplash",
+      "dominant_colours": [
+        "#353a32",
+        "#ea6b05",
+        "#3e8996"
+      ],
+      "accent_colours": [
+        "#b9ae05",
+        "#f37204"
+      ],
+      "overlay_space": "left",
+      "overlay_notes": "Flat colour bands on both sides of the trunk; left side is the wider one",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "right",
+          "luma_sd": 20.3,
+          "mean_luma": 113
+        },
+        {
+          "cell": "bottom-left",
+          "luma_sd": 21.2,
+          "mean_luma": 99
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 21.3,
+          "mean_luma": 175
+        }
+      ],
+      "suggested_placement": "Graphic accent: the orange and blue bands echo the corporate orange and blue. Good for a Drops teaser tile",
+      "caveats": "Daylight shot, lights are unlit; reads festive through the wrap, not the glow.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 9,
+      "file": "xmas-palms-string-lights-blue-hour-portrait.jpg",
+      "path": "<scratch>/assets/photos/life/xmas-palms-string-lights-blue-hour-portrait.jpg",
+      "width": 1451,
+      "height": 2000,
+      "bytes": 524800,
+      "orientation": "portrait",
+      "suggested_use": "xmas",
+      "alternate": true,
+      "quality_score": 7,
+      "description": "Date palms with trunks wrapped in warm fairy lights and festoon strings crossing a deep teal dusk sky",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/IhTGSqV8Rt0",
+      "photographer": "Frames For Your Heart",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Frames For Your Heart on Unsplash",
+      "dominant_colours": [
+        "#0a0e09",
+        "#123846",
+        "#385d65"
+      ],
+      "accent_colours": [
+        "#1e4a57",
+        "#637b7c"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Top third and the left side below the strings are clean dark teal",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-left",
+          "luma_sd": 5.7,
+          "mean_luma": 16
+        },
+        {
+          "cell": "top",
+          "luma_sd": 6.9,
+          "mean_luma": 14
+        },
+        {
+          "cell": "top-right",
+          "luma_sd": 11.5,
+          "mean_luma": 14
+        }
+      ],
+      "suggested_placement": "Dark-section background (footer, merchant close) or mobile hero",
+      "caveats": "Visible film-like grain; cropped 8 percent at the bottom to remove a road sign. Date palms, not coconut palms.",
+      "edits": "cropped, resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 10,
+      "file": "festive-long-table-candles-string-lights.jpg",
+      "path": "<scratch>/assets/photos/life/festive-long-table-candles-string-lights.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 221318,
+      "orientation": "landscape",
+      "suggested_use": "xmas",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Long outdoor wooden table set with taper candles, tinted glassware and gypsophila under a pergola of warm string lights and paper stars",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/1tCM_oBKja0",
+      "photographer": "Brittney Weng",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Brittney Weng on Unsplash",
+      "dominant_colours": [
+        "#1d1b0d",
+        "#ae997e",
+        "#5b5234"
+      ],
+      "accent_colours": [
+        "#e9d8c1",
+        "#4f4426"
+      ],
+      "overlay_space": "top-left",
+      "overlay_notes": "Top-left is dark pergola with warm bokeh; bottom-right is dark out-of-focus foreground. The lower-left bench has hard sun stripes, so avoid it",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-right",
+          "luma_sd": 30.4,
+          "mean_luma": 60
+        },
+        {
+          "cell": "right",
+          "luma_sd": 41.3,
+          "mean_luma": 124
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 41.9,
+          "mean_luma": 52
+        }
+      ],
+      "suggested_placement": "Black tier \"curated members-only events\" card or the festive table slot; star decorations give a quiet Christmas cue",
+      "caveats": "Daylight scene with shallow focus; no people.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 11,
+      "file": "festive-long-table-lanterns-by-ocean-portrait.jpg",
+      "path": "<scratch>/assets/photos/life/festive-long-table-lanterns-by-ocean-portrait.jpg",
+      "width": 1127,
+      "height": 2000,
+      "bytes": 325648,
+      "orientation": "portrait",
+      "suggested_use": "xmas",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Long teak table with a line of glowing lanterns under a thatched roof, palm trunk and the ocean at dusk beyond",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/kIXNJ5PETyM",
+      "photographer": "Tomi Saputra",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Tomi Saputra on Unsplash",
+      "dominant_colours": [
+        "#3a1a08",
+        "#c16928",
+        "#bbb6b1"
+      ],
+      "accent_colours": [
+        "#8e3f0f",
+        "#d37729"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Pale dusk sky band in the upper third; table surface in the lower third is calm but warm-toned",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-right",
+          "luma_sd": 39.3,
+          "mean_luma": 101
+        },
+        {
+          "cell": "left",
+          "luma_sd": 48.9,
+          "mean_luma": 126
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 49.9,
+          "mean_luma": 187
+        }
+      ],
+      "suggested_placement": "Portrait card for dining or events; works as the mobile hero background behind the deal tile",
+      "caveats": "Location not stated (not Mauritius-specific); no people.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 12,
+      "file": "lychees-closeup-red.jpg",
+      "path": "<scratch>/assets/photos/life/lychees-closeup-red.jpg",
+      "width": 2000,
+      "height": 1215,
+      "bytes": 342406,
+      "orientation": "landscape",
+      "suggested_use": "xmas",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Macro of fresh lychees, deep red-pink textured skins on a near-black ground",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/vWHNZHewETg",
+      "photographer": "Consuelo Borroni",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Consuelo Borroni on Unsplash",
+      "dominant_colours": [
+        "#140a08",
+        "#d05057",
+        "#761f26"
+      ],
+      "accent_colours": [
+        "#e97174",
+        "#6c0e19"
+      ],
+      "overlay_space": "none",
+      "overlay_notes": "Full-bleed texture with no empty zone: use a navy scrim or keep text off it",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-left",
+          "luma_sd": 28.3,
+          "mean_luma": 38
+        },
+        {
+          "cell": "bottom-left",
+          "luma_sd": 30.0,
+          "mean_luma": 37
+        },
+        {
+          "cell": "left",
+          "luma_sd": 36.5,
+          "mean_luma": 40
+        }
+      ],
+      "suggested_placement": "Seasonal texture tile (lychees are the Mauritian Christmas fruit); pattern band or drop-card background",
+      "caveats": "Dark, moody grade; brighten slightly if used small.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 13,
+      "file": "lychees-on-tree-soft-green.jpg",
+      "path": "<scratch>/assets/photos/life/lychees-on-tree-soft-green.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 170971,
+      "orientation": "landscape",
+      "suggested_use": "xmas",
+      "alternate": true,
+      "quality_score": 8,
+      "description": "Lychees ripening on the branch, soft blurred green orchard behind",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/nbNoZWB-PEU",
+      "photographer": "Arwin Neil Baichoo",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Arwin Neil Baichoo on Unsplash",
+      "dominant_colours": [
+        "#46581d",
+        "#7c9148",
+        "#964f29"
+      ],
+      "accent_colours": [
+        "#3d4d15",
+        "#884923"
+      ],
+      "overlay_space": "right",
+      "overlay_notes": "Right 55 percent is smooth green blur",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-right",
+          "luma_sd": 23.1,
+          "mean_luma": 64
+        },
+        {
+          "cell": "bottom-right",
+          "luma_sd": 24.3,
+          "mean_luma": 86
+        },
+        {
+          "cell": "bottom",
+          "luma_sd": 25.2,
+          "mean_luma": 99
+        }
+      ],
+      "suggested_placement": "Lighter, fresher alternative to the macro; good behind a short line of copy",
+      "caveats": "Fruit is orange-red, not fully ripe red.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 14,
+      "file": "texture-gold-bokeh-on-black.jpg",
+      "path": "<scratch>/assets/photos/life/texture-gold-bokeh-on-black.jpg",
+      "width": 2000,
+      "height": 1334,
+      "bytes": 286228,
+      "orientation": "landscape",
+      "suggested_use": "texture",
+      "alternate": false,
+      "quality_score": 8,
+      "description": "Curtain of large warm gold bokeh discs on black",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/WoViiJWKLik",
+      "photographer": "Benjamin Wong",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Benjamin Wong on Unsplash",
+      "dominant_colours": [
+        "#080801",
+        "#f1bc58",
+        "#b6832d"
+      ],
+      "accent_colours": [
+        "#fac660",
+        "#fcf1b2"
+      ],
+      "overlay_space": "none",
+      "overlay_notes": "Even texture edge to edge; put it under a navy overlay at 60 to 80 percent",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-right",
+          "luma_sd": 49.5,
+          "mean_luma": 34
+        },
+        {
+          "cell": "left",
+          "luma_sd": 77.0,
+          "mean_luma": 96
+        },
+        {
+          "cell": "bottom",
+          "luma_sd": 77.5,
+          "mean_luma": 123
+        }
+      ],
+      "suggested_placement": "Background texture for the promo-code reveal, OTP step or pre-sale band",
+      "caveats": "Discs show onion-ring bokeh at 100 percent; fine as a background.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 15,
+      "file": "texture-fairy-lights-bokeh-navy.jpg",
+      "path": "<scratch>/assets/photos/life/texture-fairy-lights-bokeh-navy.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 205255,
+      "orientation": "landscape",
+      "suggested_use": "texture",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Scattered small amber and gold fairy-light bokeh on a dark navy ground, denser toward the bottom",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/7HTv7cNf4CU",
+      "photographer": "Zyanya BMO",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Zyanya BMO on Unsplash",
+      "dominant_colours": [
+        "#121217",
+        "#5d3e28",
+        "#a5663b"
+      ],
+      "accent_colours": [
+        "#fcfabe",
+        "#f2a15c"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Top 30 percent is almost empty navy; lights gather in the lower two thirds",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-right",
+          "luma_sd": 30.9,
+          "mean_luma": 32
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 35.1,
+          "mean_luma": 29
+        },
+        {
+          "cell": "top",
+          "luma_sd": 49.1,
+          "mean_luma": 39
+        }
+      ],
+      "suggested_placement": "Section background on navy: sits directly on the corporate navy with no colour shift",
+      "caveats": "A pale out-of-focus edge sits in the bottom-right corner; crop or cover it.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 16,
+      "file": "event-sunset-beach-gathering-palms-string-lights.jpg",
+      "path": "<scratch>/assets/photos/life/event-sunset-beach-gathering-palms-string-lights.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 155854,
+      "orientation": "landscape",
+      "suggested_use": "event",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Friends in silhouette under palms and a string of festoon lights against a red-orange sunset over the sea",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/DeGHXT1Q6qk",
+      "photographer": "Marvin Meyer",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Marvin Meyer on Unsplash",
+      "dominant_colours": [
+        "#2c2b2b",
+        "#795a56",
+        "#af7d72"
+      ],
+      "accent_colours": [
+        "#e36b37",
+        "#924d39"
+      ],
+      "overlay_space": "bottom",
+      "overlay_notes": "Bottom third is solid dark; top-left sky is a smooth gradient",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-right",
+          "luma_sd": 0.4,
+          "mean_luma": 42
+        },
+        {
+          "cell": "bottom",
+          "luma_sd": 4.2,
+          "mean_luma": 43
+        },
+        {
+          "cell": "bottom-left",
+          "luma_sd": 5.1,
+          "mean_luma": 44
+        }
+      ],
+      "suggested_placement": "Lead image for curated members-only events; faces are fully silhouetted",
+      "caveats": "Low-key exposure: lift shadows slightly if it sits on navy.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 17,
+      "file": "event-rooftop-dance-floor-disco-fairy-lights.jpg",
+      "path": "<scratch>/assets/photos/life/event-rooftop-dance-floor-disco-fairy-lights.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 362975,
+      "orientation": "landscape",
+      "suggested_use": "event",
+      "alternate": false,
+      "quality_score": 8,
+      "description": "Rooftop terrace party at night: motion-blurred dancers, mirror ball, bunting and a canopy edged with fairy lights",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/T5VGMbeYYUE",
+      "photographer": "Vladyslav Tobolenko",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Vladyslav Tobolenko on Unsplash",
+      "dominant_colours": [
+        "#2a1116",
+        "#6e3637",
+        "#754799"
+      ],
+      "accent_colours": [
+        "#ab87ee",
+        "#f386bf"
+      ],
+      "overlay_space": "top-left",
+      "overlay_notes": "Dark sky top-left; the rest is busy",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom",
+          "luma_sd": 32.6,
+          "mean_luma": 46
+        },
+        {
+          "cell": "centre",
+          "luma_sd": 37.1,
+          "mean_luma": 81
+        },
+        {
+          "cell": "right",
+          "luma_sd": 37.6,
+          "mean_luma": 112
+        }
+      ],
+      "suggested_placement": "Energy shot for events; motion blur keeps people anonymous",
+      "caveats": "European rooftop, not tropical; magenta and violet light is outside the brand palette, so use as a small card.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 18,
+      "file": "event-live-music-crowd-amber-stage-lights.jpg",
+      "path": "<scratch>/assets/photos/life/event-live-music-crowd-amber-stage-lights.jpg",
+      "width": 2000,
+      "height": 1405,
+      "bytes": 374938,
+      "orientation": "landscape",
+      "suggested_use": "event",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Concert crowd seen from behind with hands raised toward a stage washed in amber and red light",
+      "source": "Pexels",
+      "source_page_url": "https://www.pexels.com/photo/people-enjoying-the-concert-1047442/",
+      "photographer": "anna-m. w.",
+      "licence": "Pexels License: free for commercial use, no attribution required",
+      "licence_url": "https://www.pexels.com/license/",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by anna-m. w. on Pexels",
+      "dominant_colours": [
+        "#fb9b04",
+        "#ee6008",
+        "#4a2216"
+      ],
+      "accent_colours": [
+        "#fb9702",
+        "#fc4a3d"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Top 25 percent is smooth amber haze",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top",
+          "luma_sd": 15.8,
+          "mean_luma": 167
+        },
+        {
+          "cell": "left",
+          "luma_sd": 17.2,
+          "mean_luma": 142
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 19.1,
+          "mean_luma": 173
+        }
+      ],
+      "suggested_placement": "Live-music slot in the events row; amber and red sit close to the corporate orange",
+      "caveats": "Indoor arena (London); crowd from behind, no faces. A phone screen is visible in the crowd.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 19,
+      "file": "event-chefs-table-saucing-plate-dark.jpg",
+      "path": "<scratch>/assets/photos/life/event-chefs-table-saucing-plate-dark.jpg",
+      "width": 2000,
+      "height": 2000,
+      "bytes": 166063,
+      "orientation": "square",
+      "suggested_use": "event",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Chef spooning jus over a plated course from a copper pan, plate lit on a dark steel pass",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/MaWMfm-HCqQ",
+      "photographer": "Urban Gyllström",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Urban Gyllström on Unsplash",
+      "dominant_colours": [
+        "#050301",
+        "#2c2621",
+        "#7f827f"
+      ],
+      "accent_colours": [
+        "#5a2e17",
+        "#9b753e"
+      ],
+      "overlay_space": "bottom",
+      "overlay_notes": "Bottom 40 percent is dark brushed steel; top centre is black",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-right",
+          "luma_sd": 17.3,
+          "mean_luma": 45
+        },
+        {
+          "cell": "top-right",
+          "luma_sd": 19.0,
+          "mean_luma": 11
+        },
+        {
+          "cell": "bottom-left",
+          "luma_sd": 19.4,
+          "mean_luma": 55
+        }
+      ],
+      "suggested_placement": "Chef's table or tasting-evening card; square crop is native",
+      "caveats": "Hands only, no face.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 20,
+      "file": "event-long-table-dinner-under-palms-night-portrait.jpg",
+      "path": "<scratch>/assets/photos/life/event-long-table-dinner-under-palms-night-portrait.jpg",
+      "width": 1474,
+      "height": 2000,
+      "bytes": 424976,
+      "orientation": "portrait",
+      "suggested_use": "event",
+      "alternate": false,
+      "quality_score": 8,
+      "description": "Long banquet table dressed with terracotta vases and tropical leaves under floodlit palms at night",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/nBq1rdToEXY",
+      "photographer": "Vidit Goswami",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Vidit Goswami on Unsplash",
+      "dominant_colours": [
+        "#060603",
+        "#483b29",
+        "#a0836a"
+      ],
+      "accent_colours": [
+        "#4d3b27",
+        "#bfa48e"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Top quarter is black sky with palm fronds entering from the right",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-left",
+          "luma_sd": 11.1,
+          "mean_luma": 6
+        },
+        {
+          "cell": "top",
+          "luma_sd": 14.0,
+          "mean_luma": 14
+        },
+        {
+          "cell": "top-right",
+          "luma_sd": 16.5,
+          "mean_luma": 20
+        }
+      ],
+      "suggested_placement": "Long-table dinner card; tropical resort setting fits Mauritius",
+      "caveats": "A waiter is small in frame, back turned. Slight flash-lit look.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 21,
+      "file": "event-rooftop-gathering-canopy-warm-night.jpg",
+      "path": "<scratch>/assets/photos/life/event-rooftop-gathering-canopy-warm-night.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 336370,
+      "orientation": "landscape",
+      "suggested_use": "event",
+      "alternate": true,
+      "quality_score": 7,
+      "description": "Guests with drinks under a pale canopy on a rooftop at night, bunting, fairy lights and a mirror ball behind",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/PF4Y7N86EzI",
+      "photographer": "Vladyslav Tobolenko",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Vladyslav Tobolenko on Unsplash",
+      "dominant_colours": [
+        "#191008",
+        "#51280f",
+        "#e79b47"
+      ],
+      "accent_colours": [
+        "#fcbd6d",
+        "#5a2b0e"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "The canopy fills the top 45 percent as a warm, even surface",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-left",
+          "luma_sd": 33.9,
+          "mean_luma": 49
+        },
+        {
+          "cell": "bottom",
+          "luma_sd": 39.4,
+          "mean_luma": 44
+        },
+        {
+          "cell": "left",
+          "luma_sd": 44.3,
+          "mean_luma": 62
+        }
+      ],
+      "suggested_placement": "Alternate rooftop frame when a big clean text area is needed",
+      "caveats": "Candid flash photo; several faces are visible in profile, so keep it small or cropped to the canopy.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 22,
+      "file": "event-sunset-crowd-hands-silhouette.jpg",
+      "path": "<scratch>/assets/photos/life/event-sunset-crowd-hands-silhouette.jpg",
+      "width": 2000,
+      "height": 1335,
+      "bytes": 157069,
+      "orientation": "landscape",
+      "suggested_use": "event",
+      "alternate": true,
+      "quality_score": 8,
+      "description": "Crowd silhouettes with hands in the air against a magenta and orange sunset sky",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/kvBOc0nxNlk",
+      "photographer": "Luca Iaconelli",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Luca Iaconelli on Unsplash",
+      "dominant_colours": [
+        "#050101",
+        "#fda701",
+        "#f24f5b"
+      ],
+      "accent_colours": [
+        "#fdba01",
+        "#f14a4a"
+      ],
+      "overlay_space": "bottom",
+      "overlay_notes": "Bottom 30 percent is solid black",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-right",
+          "luma_sd": 4.4,
+          "mean_luma": 2
+        },
+        {
+          "cell": "bottom",
+          "luma_sd": 17.2,
+          "mean_luma": 3
+        },
+        {
+          "cell": "bottom-left",
+          "luma_sd": 19.0,
+          "mean_luma": 5
+        }
+      ],
+      "suggested_placement": "Alternate for the sunset party or live-music slot",
+      "caveats": "Very saturated magenta sky: check against the orange and blue palette before using large.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 23,
+      "file": "retail-shopping-bags-in-hand-on-beach-portrait.jpg",
+      "path": "<scratch>/assets/photos/life/retail-shopping-bags-in-hand-on-beach-portrait.jpg",
+      "width": 1125,
+      "height": 2000,
+      "bytes": 157789,
+      "orientation": "portrait",
+      "suggested_use": "retail",
+      "alternate": false,
+      "quality_score": 8,
+      "description": "Hand holding two silver paper shopping bags out over a beach, blue sea and sky behind",
+      "source": "Pexels",
+      "source_page_url": "https://www.pexels.com/photo/27323162/",
+      "photographer": "SU JI",
+      "licence": "Pexels License: free for commercial use, no attribution required",
+      "licence_url": "https://www.pexels.com/license/",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by SU JI on Pexels",
+      "dominant_colours": [
+        "#add3e8",
+        "#867c69",
+        "#567c9a"
+      ],
+      "accent_colours": [
+        "#a0ccea",
+        "#396887"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Top 30 percent is clear blue sky; sand at the bottom is soft blur",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "top",
+          "luma_sd": 11.1,
+          "mean_luma": 195
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 11.7,
+          "mean_luma": 191
+        },
+        {
+          "cell": "top-right",
+          "luma_sd": 13.5,
+          "mean_luma": 198
+        }
+      ],
+      "suggested_placement": "Shopping category tile: retail plus beach in one frame, on brand for an island savings app",
+      "caveats": "Bags are unbranded; could carry a small PassPrive tag in the comp.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 24,
+      "file": "retail-boutique-rail-neutral-dresses-portrait.jpg",
+      "path": "<scratch>/assets/photos/life/retail-boutique-rail-neutral-dresses-portrait.jpg",
+      "width": 1333,
+      "height": 2000,
+      "bytes": 318266,
+      "orientation": "portrait",
+      "suggested_use": "retail",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Bright boutique interior with a rail of white and linen dresses, concrete column, cactus and glass shelving",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/Apw4z0D9xVE",
+      "photographer": "Caroline Badran",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Caroline Badran on Unsplash",
+      "dominant_colours": [
+        "#c8b7a6",
+        "#846b53",
+        "#f8f8f4"
+      ],
+      "accent_colours": [
+        "#edddc9",
+        "#bb9b7a"
+      ],
+      "overlay_space": "top-right",
+      "overlay_notes": "White wall and window in the top-right; busy below",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-right",
+          "luma_sd": 27.4,
+          "mean_luma": 199
+        },
+        {
+          "cell": "top",
+          "luma_sd": 30.3,
+          "mean_luma": 222
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 39.9,
+          "mean_luma": 159
+        }
+      ],
+      "suggested_placement": "Fashion or boutique category tile; neutral palette lets orange badges pop",
+      "caveats": "No people, no visible brand names.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 25,
+      "file": "retail-red-white-gift-bags-on-ledge.jpg",
+      "path": "<scratch>/assets/photos/life/retail-red-white-gift-bags-on-ledge.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 230865,
+      "orientation": "landscape",
+      "suggested_use": "retail",
+      "alternate": true,
+      "quality_score": 8,
+      "description": "Row of red and white paper gift bags with rope handles on a terracotta ledge, pale curtain behind",
+      "source": "Pexels",
+      "source_page_url": "https://www.pexels.com/photo/similar-white-and-red-shopping-bags-on-brick-counter-7319110/",
+      "photographer": "Angela Roma",
+      "licence": "Pexels License: free for commercial use, no attribution required",
+      "licence_url": "https://www.pexels.com/license/",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Angela Roma on Pexels",
+      "dominant_colours": [
+        "#f83f32",
+        "#cab3a8",
+        "#e8e9ee"
+      ],
+      "accent_colours": [
+        "#fd5542",
+        "#e6a886"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Top 30 percent is a soft neutral curtain",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-left",
+          "luma_sd": 18.3,
+          "mean_luma": 116
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 26.2,
+          "mean_luma": 165
+        },
+        {
+          "cell": "bottom-right",
+          "luma_sd": 26.4,
+          "mean_luma": 182
+        }
+      ],
+      "suggested_placement": "Gifting or Christmas shopping tile; red and white reads festive without props",
+      "caveats": "Studio-clean look.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 26,
+      "file": "spa-hot-stone-massage-white-orchids.jpg",
+      "path": "<scratch>/assets/photos/life/spa-hot-stone-massage-white-orchids.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 196856,
+      "orientation": "landscape",
+      "suggested_use": "wellness",
+      "alternate": false,
+      "quality_score": 8,
+      "description": "Hot-stone massage: therapist placing basalt stones along a bare back, white orchids in the foreground",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/SMwCQZWayj0",
+      "photographer": "engin akyurt",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by engin akyurt on Unsplash",
+      "dominant_colours": [
+        "#dc9c6e",
+        "#a67f66",
+        "#624330"
+      ],
+      "accent_colours": [
+        "#e2a373",
+        "#f3e2cb"
+      ],
+      "overlay_space": "none",
+      "overlay_notes": "Little empty space: a narrow strip of pale wall top-left",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom",
+          "luma_sd": 23.3,
+          "mean_luma": 184
+        },
+        {
+          "cell": "bottom-left",
+          "luma_sd": 26.1,
+          "mean_luma": 180
+        },
+        {
+          "cell": "right",
+          "luma_sd": 35.6,
+          "mean_luma": 161
+        }
+      ],
+      "suggested_placement": "Spa and wellness category tile",
+      "caveats": "Classic spa composition, close to stock; no face shown.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 27,
+      "file": "spa-facial-massage-warm-glow.jpg",
+      "path": "<scratch>/assets/photos/life/spa-facial-massage-warm-glow.jpg",
+      "width": 2000,
+      "height": 1294,
+      "bytes": 80355,
+      "orientation": "landscape",
+      "suggested_use": "wellness",
+      "alternate": false,
+      "quality_score": 8,
+      "description": "Facial massage in a dim treatment room, hands and profile rim-lit by an amber lamp",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/WAm_HaI4W2E",
+      "photographer": "Katherine Hanlon",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Katherine Hanlon on Unsplash",
+      "dominant_colours": [
+        "#200a03",
+        "#65240f",
+        "#b43f03"
+      ],
+      "accent_colours": [
+        "#ca4701",
+        "#6e210a"
+      ],
+      "overlay_space": "right",
+      "overlay_notes": "Top-right and the whole bottom band are near-black",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-left",
+          "luma_sd": 4.7,
+          "mean_luma": 5
+        },
+        {
+          "cell": "bottom",
+          "luma_sd": 5.5,
+          "mean_luma": 5
+        },
+        {
+          "cell": "top-right",
+          "luma_sd": 8.8,
+          "mean_luma": 15
+        }
+      ],
+      "suggested_placement": "Moody wellness tile for dark sections; amber glow matches the bokeh textures",
+      "caveats": "Profile is in deep shadow, not identifiable. Compresses to a very small file.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 28,
+      "file": "pay-phone-tap-card-reader-cafe-table.jpg",
+      "path": "<scratch>/assets/photos/life/pay-phone-tap-card-reader-cafe-table.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 228466,
+      "orientation": "landscape",
+      "suggested_use": "pay",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Customer tapping a phone on a card reader held over a terrazzo cafe table, coffee cup above",
+      "source": "Pexels",
+      "source_page_url": "https://www.pexels.com/photo/person-holding-white-iphone-5-c-5054539/",
+      "photographer": "cottonbro studio",
+      "licence": "Pexels License: free for commercial use, no attribution required",
+      "licence_url": "https://www.pexels.com/license/",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by cottonbro studio on Pexels",
+      "dominant_colours": [
+        "#e0e1e8",
+        "#18100f",
+        "#463931"
+      ],
+      "accent_colours": [
+        "#412e24",
+        "#dcdee7"
+      ],
+      "overlay_space": "bottom-left",
+      "overlay_notes": "Speckled terrazzo bottom-left and top-right is calm enough for a short label",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom",
+          "luma_sd": 49.0,
+          "mean_luma": 71
+        },
+        {
+          "cell": "top-right",
+          "luma_sd": 54.8,
+          "mean_luma": 201
+        },
+        {
+          "cell": "bottom-left",
+          "luma_sd": 55.3,
+          "mean_luma": 107
+        }
+      ],
+      "suggested_placement": "Pay-through-the-app visual; the phone screen is blank, so an app pay screen can be comped in",
+      "caveats": "No payment-brand logos; a small embossed maker's mark sits on the reader body (about 40 px wide at full size), easy to retouch.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 29,
+      "file": "pay-receipt-from-terminal-cafe-counter.jpg",
+      "path": "<scratch>/assets/photos/life/pay-receipt-from-terminal-cafe-counter.jpg",
+      "width": 2000,
+      "height": 1335,
+      "bytes": 156386,
+      "orientation": "landscape",
+      "suggested_use": "pay",
+      "alternate": false,
+      "quality_score": 7,
+      "description": "Barista tearing a printed receipt from a payment terminal on a white cafe counter, pastries under glass",
+      "source": "Pexels",
+      "source_page_url": "https://www.pexels.com/photo/an-employee-using-a-payment-terminal-6684788/",
+      "photographer": "Kampus Production",
+      "licence": "Pexels License: free for commercial use, no attribution required",
+      "licence_url": "https://www.pexels.com/license/",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Kampus Production on Pexels",
+      "dominant_colours": [
+        "#e7e6e3",
+        "#b6b0ad",
+        "#191b21"
+      ],
+      "accent_colours": [
+        "#e5b8a2",
+        "#9c7151"
+      ],
+      "overlay_space": "bottom-left",
+      "overlay_notes": "White counter across the lower-left; bright and low contrast",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-left",
+          "luma_sd": 20.9,
+          "mean_luma": 214
+        },
+        {
+          "cell": "bottom",
+          "luma_sd": 28.5,
+          "mean_luma": 218
+        },
+        {
+          "cell": "bottom-right",
+          "luma_sd": 37.6,
+          "mean_luma": 174
+        }
+      ],
+      "suggested_placement": "Receipt-upload cashback visual: the receipt is the subject",
+      "caveats": "Shot in Portugal; terminal is unbranded. Cool, bright grade: warm it slightly to sit with the other images.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 30,
+      "file": "pay-hands-holding-printed-receipt.jpg",
+      "path": "<scratch>/assets/photos/life/pay-hands-holding-printed-receipt.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 123032,
+      "orientation": "landscape",
+      "suggested_use": "pay",
+      "alternate": true,
+      "quality_score": 7,
+      "description": "Hands holding a printed slip, soft grey and green background blur",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/G771MJLxPaw",
+      "photographer": "thapanee srisawat",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by thapanee srisawat on Unsplash",
+      "dominant_colours": [
+        "#4d4239",
+        "#999577",
+        "#b2afae"
+      ],
+      "accent_colours": [
+        "#452717",
+        "#d4a78e"
+      ],
+      "overlay_space": "left",
+      "overlay_notes": "Left 45 percent and top-right are smooth blur",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-right",
+          "luma_sd": 5.9,
+          "mean_luma": 179
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 13.4,
+          "mean_luma": 143
+        },
+        {
+          "cell": "bottom-left",
+          "luma_sd": 23.4,
+          "mean_luma": 76
+        }
+      ],
+      "suggested_placement": "Alternate for \"upload any receipt\"",
+      "caveats": "The print on the slip is mirrored (image was flipped by the author) and looks like a bank slip; use small or blurred.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 31,
+      "file": "mauritius-le-morne-aerial-lagoon.jpg",
+      "path": "<scratch>/assets/photos/life/mauritius-le-morne-aerial-lagoon.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 571252,
+      "orientation": "landscape",
+      "suggested_use": "scenery",
+      "alternate": false,
+      "quality_score": 10,
+      "description": "Aerial view of Le Morne Brabant rising over the turquoise lagoon and reef, boats leaving wakes below",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/ByAHlRiTQjo",
+      "photographer": "Xavier Coiffic",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Xavier Coiffic on Unsplash",
+      "dominant_colours": [
+        "#0b8a99",
+        "#304d48",
+        "#79abae"
+      ],
+      "accent_colours": [
+        "#068386",
+        "#1391d4"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Sky band across the top; open lagoon bottom-right",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-right",
+          "luma_sd": 14.6,
+          "mean_luma": 94
+        },
+        {
+          "cell": "right",
+          "luma_sd": 26.5,
+          "mean_luma": 92
+        },
+        {
+          "cell": "bottom",
+          "luma_sd": 26.7,
+          "mean_luma": 84
+        }
+      ],
+      "suggested_placement": "The signature Mauritius image: fold 3 parallax backdrop or the corporate-partners fold",
+      "caveats": "None.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 32,
+      "file": "mauritius-turquoise-lagoon-boats-from-above-portrait.jpg",
+      "path": "<scratch>/assets/photos/life/mauritius-turquoise-lagoon-boats-from-above-portrait.jpg",
+      "width": 1530,
+      "height": 2000,
+      "bytes": 811237,
+      "orientation": "portrait",
+      "suggested_use": "scenery",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Drone view of dozens of small boats moored in a clear turquoise lagoon beside a white beach and filao trees",
+      "source": "Pexels",
+      "source_page_url": "https://www.pexels.com/photo/scenic-aerial-view-of-boats-on-mauritius-coast-38639350/",
+      "photographer": "Jose Deguelle",
+      "licence": "Pexels License: free for commercial use, no attribution required",
+      "licence_url": "https://www.pexels.com/license/",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Jose Deguelle on Pexels",
+      "dominant_colours": [
+        "#2c8289",
+        "#77713b",
+        "#2a3327"
+      ],
+      "accent_colours": [
+        "#267c83",
+        "#eddcc9"
+      ],
+      "overlay_space": "bottom-left",
+      "overlay_notes": "Open lagoon in the bottom-left corner; busy elsewhere",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "bottom-left",
+          "luma_sd": 25.3,
+          "mean_luma": 90
+        },
+        {
+          "cell": "bottom-right",
+          "luma_sd": 32.0,
+          "mean_luma": 94
+        },
+        {
+          "cell": "bottom",
+          "luma_sd": 32.8,
+          "mean_luma": 98
+        }
+      ],
+      "suggested_placement": "Lagoon-from-above slot; strong portrait card for mobile",
+      "caveats": "Pexels gives the location only as \"Maurice\". A telecom mast stands in the trees upper centre.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 33,
+      "file": "mauritius-port-louis-night-lights-from-above.jpg",
+      "path": "<scratch>/assets/photos/life/mauritius-port-louis-night-lights-from-above.jpg",
+      "width": 2000,
+      "height": 1333,
+      "bytes": 457011,
+      "orientation": "landscape",
+      "suggested_use": "scenery",
+      "alternate": false,
+      "quality_score": 8,
+      "description": "Port Louis and its harbour at night from the hills above, streets and docks in amber light",
+      "source": "Wikimedia Commons",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Port_Louis,_Mauritius_2.jpg",
+      "photographer": "carrotmadman6",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "attribution_required": true,
+      "attribution_text": "Photo: carrotmadman6, \"Port Louis, Mauritius 2\", CC BY 2.0, via Wikimedia Commons (resized)",
+      "courtesy_credit": null,
+      "dominant_colours": [
+        "#090809",
+        "#452f1f",
+        "#795129"
+      ],
+      "accent_colours": [
+        "#87521b",
+        "#d79f30"
+      ],
+      "overlay_space": "top",
+      "overlay_notes": "Top 35 percent is black sky: a ready-made text panel",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-right",
+          "luma_sd": 2.5,
+          "mean_luma": 7
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 3.0,
+          "mean_luma": 8
+        },
+        {
+          "cell": "top",
+          "luma_sd": 3.3,
+          "mean_luma": 9
+        }
+      ],
+      "suggested_placement": "Port Louis slot; dark footer or partner-logo fold background",
+      "caveats": "Attribution is mandatory (CC BY). Sodium-lamp amber cast is natural to the scene.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 34,
+      "file": "mauritius-palm-beach-golden-hour-parasol-portrait.jpg",
+      "path": "<scratch>/assets/photos/life/mauritius-palm-beach-golden-hour-parasol-portrait.jpg",
+      "width": 1503,
+      "height": 2000,
+      "bytes": 584662,
+      "orientation": "portrait",
+      "suggested_use": "scenery",
+      "alternate": false,
+      "quality_score": 9,
+      "description": "Sunset through coconut palms over a thatched parasol and loungers, small boat crossing the sun path",
+      "source": "Unsplash",
+      "source_page_url": "https://unsplash.com/photos/yFSDYHAfhrI",
+      "photographer": "Xavier Coiffic",
+      "licence": "Unsplash License (free photo, not Unsplash+): free for commercial use, no attribution required",
+      "licence_url": "https://unsplash.com/license",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Xavier Coiffic on Unsplash",
+      "dominant_colours": [
+        "#0b0a09",
+        "#c5bea2",
+        "#f4e8c5"
+      ],
+      "accent_colours": [
+        "#eec995",
+        "#654d42"
+      ],
+      "overlay_space": "centre",
+      "overlay_notes": "Pale sky in the centre between the fronds",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "centre",
+          "luma_sd": 46.6,
+          "mean_luma": 208
+        },
+        {
+          "cell": "right",
+          "luma_sd": 46.7,
+          "mean_luma": 200
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 53.9,
+          "mean_luma": 49
+        }
+      ],
+      "suggested_placement": "Golden-hour beach slot; portrait hero for mobile",
+      "caveats": "Location taken from the photographer's Mauritius set, not independently verified.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 35,
+      "file": "mauritius-trou-aux-biches-palm-lined-beach.jpg",
+      "path": "<scratch>/assets/photos/life/mauritius-trou-aux-biches-palm-lined-beach.jpg",
+      "width": 2000,
+      "height": 1125,
+      "bytes": 415335,
+      "orientation": "landscape",
+      "suggested_use": "scenery",
+      "alternate": true,
+      "quality_score": 8,
+      "description": "Trou-aux-Biches beach: curve of white sand lined with coconut palms and thatched parasols under dramatic clouds",
+      "source": "Pexels",
+      "source_page_url": "https://www.pexels.com/photo/palm-trees-on-sandy-beach-of-exotic-island-18069587/",
+      "photographer": "Michał Sołowiej",
+      "licence": "Pexels License: free for commercial use, no attribution required",
+      "licence_url": "https://www.pexels.com/license/",
+      "attribution_required": false,
+      "attribution_text": null,
+      "courtesy_credit": "Photo by Michał Sołowiej on Pexels",
+      "dominant_colours": [
+        "#bdd2da",
+        "#7db3cf",
+        "#4b4920"
+      ],
+      "accent_colours": [
+        "#f8e4ce",
+        "#9dc9e1"
+      ],
+      "overlay_space": "top-right",
+      "overlay_notes": "Cloud and sky top-right; sand bottom-left",
+      "text_colour_on_photo": "dark",
+      "calmest_cells_auto": [
+        {
+          "cell": "top-right",
+          "luma_sd": 26.5,
+          "mean_luma": 210
+        },
+        {
+          "cell": "right",
+          "luma_sd": 29.4,
+          "mean_luma": 181
+        },
+        {
+          "cell": "top",
+          "luma_sd": 32.4,
+          "mean_luma": 199
+        }
+      ],
+      "suggested_placement": "Daytime palm-lined beach alternate",
+      "caveats": "Teal-leaning grade and a storm cloud: less \"golden hour\" than the brief asked for.",
+      "edits": "resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    },
+    {
+      "id": 36,
+      "file": "mauritius-port-louis-caudan-umbrellas-canopy.jpg",
+      "path": "<scratch>/assets/photos/life/mauritius-port-louis-caudan-umbrellas-canopy.jpg",
+      "width": 2000,
+      "height": 570,
+      "bytes": 257879,
+      "orientation": "landscape",
+      "suggested_use": "scenery",
+      "alternate": true,
+      "quality_score": 8,
+      "description": "Canopy of coloured umbrellas over the Caudan Waterfront arcade, Port Louis",
+      "source": "Wikimedia Commons",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Umbrellas_at_Caudan_Waterfront_Mall.JPG",
+      "photographer": "Martin Falbisoner",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution_required": true,
+      "attribution_text": "Photo: Martin Falbisoner, \"Umbrellas at Caudan Waterfront Mall\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)",
+      "courtesy_credit": null,
+      "dominant_colours": [
+        "#1ca1e4",
+        "#8d734a",
+        "#b9c5e7"
+      ],
+      "accent_colours": [
+        "#16b6f7",
+        "#a9caf7"
+      ],
+      "overlay_space": "none",
+      "overlay_notes": "Busy pattern: use as a banner strip without text, or put text on a solid chip",
+      "text_colour_on_photo": "light",
+      "calmest_cells_auto": [
+        {
+          "cell": "centre",
+          "luma_sd": 26.8,
+          "mean_luma": 183
+        },
+        {
+          "cell": "top",
+          "luma_sd": 29.6,
+          "mean_luma": 156
+        },
+        {
+          "cell": "top-left",
+          "luma_sd": 36.8,
+          "mean_luma": 123
+        }
+      ],
+      "suggested_placement": "Shopping or city banner strip (3.5:1), for example above the merchant-interest form",
+      "caveats": "CC BY-SA 4.0: attribution is mandatory and this cropped version must stay under the same licence. Cropped to the top 45 percent, which removes the passers-by, statues and shop signs of the full frame.",
+      "edits": "cropped, resized to 2000 px long side, converted to sRGB JPEG q82, metadata stripped"
+    }
+  ]
+}

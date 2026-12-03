@@ -1,0 +1,293 @@
+/* Styles for <DropTile>, from design/canvas/project/DropTile.dc.html. Shared tokens and primitives live in src/styles/base.css. */
+.dt{container:dt / inline-size;position:relative;width:100%}
+.dt-defs{position:absolute;width:0;height:0;overflow:hidden}
+.dt-card{position:relative;display:flex;flex-direction:column;padding:10px 10px 16px;border-radius:32px;background:#fff;box-shadow:0 0 0 1px rgba(240,228,222,.95),0 24px 70px rgba(14,25,45,.14)}
+
+/* gold ribbon tab */
+.dt-tabwrap{position:absolute;right:30px;top:-9px;z-index:6;filter:drop-shadow(0 8px 9px rgba(14,25,45,.32))}
+.dt-tabwrap::before,.dt-tabwrap::after{content:"";position:absolute;top:0;width:7px;height:9px;background:#8a6400}
+.dt-tabwrap::before{left:-7px;clip-path:polygon(100% 0,0 100%,100% 100%)}
+.dt-tabwrap::after{right:-7px;clip-path:polygon(0 0,0 100%,100% 100%)}
+.dt-tab{display:flex;flex-direction:column;align-items:center;gap:4px;width:60px;padding:13px 0 25px;color:var(--pp-navy);background:linear-gradient(180deg,#f7df95,#f9d25a 45%,#d9a93a);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 14px),0 100%);font:700 9.5px/1 var(--pp-sans);letter-spacing:.18em;text-transform:uppercase}
+.dt-tab b{font:italic 700 25px/1 var(--pp-serif);letter-spacing:0}
+
+/* media: the app's notched photo with the orange lip */
+.dt-media{position:relative;aspect-ratio:460/262;border-radius:22px;background:#d9d2c8;box-shadow:0 7px 0 var(--pp-lip)}
+.dt-media--compact{aspect-ratio:auto;height:128px}
+.dt-photo-wrap{position:absolute;inset:0;border-radius:22px;overflow:hidden}
+.dt-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scaleX(-1)}
+.dt-media--compact .dt-photo{object-position:50% 14%}
+.dt-media--out .dt-photo{filter:grayscale(.85) brightness(.92)}
+.dt-notch{position:absolute;z-index:2;background:#fff}
+.dt-notch::before,.dt-notch::after{content:"";position:absolute;width:20px;height:20px}
+.dt-notch--cta{right:0;bottom:0;padding:9px 0 7px 9px;border-top-left-radius:35px}
+.dt-notch--cta::before{right:0;top:-20px;background:radial-gradient(circle at 0 0,rgba(255,255,255,0) 19.4px,#fff 20px)}
+.dt-notch--cta::after{left:-20px;bottom:0;background:radial-gradient(circle at 0 0,rgba(255,255,255,0) 19.4px,#fff 20px)}
+.dt-notch--badges{left:0;top:0;display:flex;gap:6px;padding:2px 10px 9px 2px;border-bottom-right-radius:22px}
+.dt-notch--badges::before{right:-20px;top:0;background:radial-gradient(circle at 100% 100%,rgba(255,255,255,0) 19.4px,#fff 20px)}
+.dt-notch--badges::after{left:0;bottom:-20px;background:radial-gradient(circle at 100% 100%,rgba(255,255,255,0) 19.4px,#fff 20px)}
+.dt-badge{position:relative;display:inline-flex;align-items:center;height:29px;padding:0 12px 0 33px;border-radius:15px;font:600 13px/1 var(--pp-sans);color:#134526;background:linear-gradient(180deg,#e9fbef,#d6f6d7);box-shadow:1px 2px 3px rgba(0,0,0,.16);white-space:nowrap}
+.dt-badge--aqua{color:#0f4552;background:linear-gradient(180deg,#e6f9fb,#cdeff5)}
+.dt-badge-coin{position:absolute;left:3px;top:1px;width:28px;height:27px;object-fit:contain}
+/* notch pill: the app-card echo. Quiet (white) on a wide tile where the full-width pill is in view, gradient on a phone-width tile */
+.dt-cta{height:52px;padding:0 15px 0 24px;font-size:17.5px;background:#fff;color:var(--pp-orange-t);box-shadow:inset 0 0 0 1.5px var(--pp-orange)}
+.dt-cta:hover{background:#fff1ec;box-shadow:inset 0 0 0 1.5px var(--pp-orange),0 8px 20px rgba(255,78,8,.2)}
+.dt-cta .dt-arrow circle{fill:var(--pp-orange)}
+.dt-cta .dt-arrow path{stroke:#fff}
+.dt-arrow{flex:none;width:24px;height:24px}
+.dt-stamp{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%) rotate(-7deg);padding:12px 20px;border:3px double #c4260d;border-radius:14px;background:rgba(255,255,255,.94);color:#c4260d;font:800 17px/1.15 var(--pp-sans);letter-spacing:.06em;text-transform:uppercase;text-align:center;white-space:nowrap;box-shadow:0 10px 30px rgba(14,25,45,.25)}
+
+/* blue merchant strip */
+.dt-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-top:15px;padding:8px 18px;border-radius:16px;color:#fff;background:linear-gradient(90deg,#1d68ff 0%,#2639de 40%,#2e0fc2 72%,#3100b7 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.dt-strip-name{font:800 26px/1 var(--pp-sans);letter-spacing:-.01em}
+.dt-strip-meta{display:inline-flex;align-items:center;gap:6px;font:500 13.5px/1.25 var(--pp-sans);color:rgba(255,255,255,.92);text-align:right}
+.dt-strip-meta svg{flex:none;width:14px;height:14px}
+.dt-strip-meta i{font-style:normal}
+.dt-strip-meta b{font-weight:inherit}
+.dt-strip--compact{min-height:46px;padding:8px 16px;border-radius:14px}
+.dt-strip--compact .dt-strip-name{font-size:20px}
+
+/* deal headline */
+.dt-headwrap{position:relative;margin:16px 0 0;padding:0 12px}
+.dt-head{display:flex;flex-direction:column;margin:0}
+.dt-head-1{font:800 clamp(34px,12cqi,60px)/1 var(--pp-sans);letter-spacing:-.028em;color:var(--pp-navy)}
+.dt-head-2{margin-top:3px;font:italic 700 clamp(26px,9.2cqi,45px)/1.2 var(--pp-serif);color:var(--pp-orange)}
+.dt-head--compact{margin-top:13px}
+.dt-head--compact .dt-head{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.dt-head--compact .dt-head-1{font-size:23px;letter-spacing:-.015em;line-height:1.25}
+.dt-head--compact .dt-head-2{margin:0;font-size:20px;line-height:1.25}
+.dt-body{padding:0 12px}
+.dt-support{margin:9px 0 0;font:400 15.5px/1.42 var(--pp-sans);color:var(--pp-ink);text-wrap:balance}
+/* deal state: proof chip at the top of the body, the 1+1 chip rides on the photo (in the row on a phone-width tile) */
+.dt-facts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 12px -6px}
+.dt-plus{position:absolute;z-index:3;left:22px;top:calc((100cqi - 20px) * .5696 - 34px);box-shadow:0 6px 16px rgba(14,25,45,.24)}
+.dt-plus b{margin:0 -1px}
+.dt-proof{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:4px 12px 4px 10px;border-radius:100px;background:var(--pp-warm);box-shadow:inset 0 0 0 1px var(--pp-line);font:600 13px/1.35 var(--pp-sans);color:var(--pp-ink);white-space:nowrap}
+.dt-pill-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#217c00;box-shadow:0 0 0 3px rgba(33,124,0,.16)}
+.dt-micro{margin:10px 0 0;font:500 13px/1.35 var(--pp-sans);color:var(--pp-muted);text-align:center}
+.dt-terms{margin:13px 0 0;padding-top:11px;border-top:1px solid var(--pp-line);font:400 13px/1.45 var(--pp-sans);color:var(--pp-muted);text-align:center;text-wrap:balance}
+.dt-a{color:var(--pp-orange-t);font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+/* 1-2-3 rail */
+.dt-rail{display:flex;align-items:center;gap:8px;margin:0;padding:0;list-style:none}
+.dt-rs{display:flex;align-items:center;gap:7px;font:600 13px/1.2 var(--pp-sans);color:var(--pp-muted);white-space:nowrap}
+.dt-rs-n{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--pp-hair);font:800 12px/1 var(--pp-sans);color:var(--pp-orange-d)}
+.dt-rs-n svg{display:none;width:13px;height:13px}
+.dt-rs.is-on{color:var(--pp-navy)}
+.dt-rs.is-on .dt-rs-n{background:var(--pp-orange);color:#fff;box-shadow:0 4px 10px rgba(255,78,8,.35)}
+.dt-rs.is-done{color:var(--pp-ink)}
+.dt-rs.is-done .dt-rs-n{background:#ffefe9;box-shadow:inset 0 0 0 1.5px var(--pp-orange)}
+.dt-rs.is-done .dt-rs-n svg{display:block}
+.dt-rs.is-done .dt-rs-n span{display:none}
+.dt-rs-line{flex:1;min-width:8px;border-top:1.5px dashed var(--pp-hair)}
+.dt-rail--flow{margin:15px 12px 0}
+.dt-rail--deal{margin-top:13px}
+
+/* step panels */
+.dt-panel{margin-top:16px;padding:0 12px}
+.dt-title{margin:0;font:800 22px/1.2 var(--pp-sans);letter-spacing:-.012em;color:var(--pp-navy)}
+.dt-sub{margin:6px 0 0;font:400 14px/1.45 var(--pp-sans);color:var(--pp-muted)}
+.dt-label{display:block;margin:15px 0 8px;font:600 13px/1 var(--pp-sans);color:var(--pp-ink)}
+.dt-field{display:flex;align-items:center;height:56px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #d6cbc5;transition:box-shadow .2s ease}
+.dt-field:focus-within{box-shadow:inset 0 0 0 2px var(--pp-orange),0 0 0 4px rgba(255,78,8,.14)}
+.dt-field.is-err{background:#fef2f2;box-shadow:inset 0 0 0 2px #dc2626}
+.dt-prefix{flex:none;margin-left:8px;padding:0 12px;border-radius:10px;background:#fff1ec;font:700 16px/40px var(--pp-sans);color:var(--pp-ink)}
+.dt-input{flex:1;min-width:0;height:100%;padding:0 14px;border:0;border-radius:14px;background:transparent;font:700 20px/1 var(--pp-sans);letter-spacing:.05em;font-variant-numeric:tabular-nums;color:var(--pp-navy)}
+.pp .dt-input:focus-visible{outline:none}
+.dt-input::placeholder{color:#b4adbd;font-weight:600}
+.dt-help{margin:8px 0 0;font:400 13px/1.45 var(--pp-sans);color:var(--pp-muted)}
+.dt-err{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;font:600 13px/1.4 var(--pp-sans);color:#b91c1c}
+.dt-err svg{flex:none;width:16px;height:16px;margin-top:1px}
+.dt-consent{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:10px 12px 10px 8px;border-radius:14px;background:#fff7f3;cursor:pointer}
+.dt-consent.is-err{background:#fef2f2;box-shadow:inset 0 0 0 1.5px #dc2626}
+.dt-check{position:relative;flex:none;display:grid;place-items:center;width:32px;height:44px;margin-top:-10px;margin-bottom:-10px}
+.dt-check-in{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.dt-check-box{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1.5px #b9aaa2;color:#fff;transition:background .2s ease,box-shadow .2s ease}
+.dt-check-box svg{width:15px;height:15px;opacity:0}
+.dt-check-in:checked + .dt-check-box{background:var(--pp-orange);box-shadow:none}
+.dt-check-in:checked + .dt-check-box svg{opacity:1}
+.dt-check-in:focus-visible + .dt-check-box{outline:3px solid var(--pp-ring);outline-offset:2px}
+.dt-consent-text{font:400 13px/1.5 var(--pp-sans);color:var(--pp-ink)}
+.dt-linkbtn{display:inline-flex;align-items:center;gap:5px;min-height:32px;margin:6px 0 0;padding:0;border:0;background:none;font:600 13px/1 var(--pp-sans);color:var(--pp-orange-t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dt-linkbtn svg{width:14px;height:14px}
+.dt-how{margin:4px 0 0;padding:0 0 0 18px;font:400 13px/1.5 var(--pp-sans);color:var(--pp-muted)}
+.dt-btn-full{width:100%;margin-top:14px}
+.dt-safe{display:flex;align-items:center;justify-content:center;gap:6px;margin:11px 0 0;font:500 13px/1.3 var(--pp-sans);color:var(--pp-muted)}
+.dt-safe svg{flex:none;width:14px;height:14px}
+
+/* OTP: one real input drawn as six cells */
+.dt-otp{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+.dt-otp-input{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:text}
+.dt-otp-cell{position:relative;display:grid;place-items:center;height:60px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #d6cbc5;font:800 26px/1 var(--pp-sans);font-variant-numeric:tabular-nums;color:var(--pp-navy)}
+.dt-otp-cell.is-filled{box-shadow:inset 0 0 0 1.5px var(--pp-hair),inset 0 -3px 0 var(--pp-orange)}
+.dt-otp-cell.is-active{box-shadow:inset 0 0 0 1.5px var(--pp-orange)}
+.dt-otp:focus-within .dt-otp-cell.is-active{box-shadow:inset 0 0 0 2px var(--pp-orange),0 0 0 4px rgba(255,78,8,.14)}
+.dt-otp:focus-within .dt-otp-cell.is-active::after{content:"";width:2px;height:26px;border-radius:2px;background:var(--pp-orange)}
+.dt-otp.is-err .dt-otp-cell{background:#fef2f2;box-shadow:inset 0 0 0 2px #dc2626}
+.dt-resend{margin:12px 0 0;font:500 13px/1.4 var(--pp-sans);color:var(--pp-muted)}
+
+/* the reward: gift panel */
+.dt-gift{position:relative;overflow:hidden;padding:22px 18px 32px;border-radius:22px;background:radial-gradient(64% 46% at 50% 70%,rgba(249,210,90,.24),rgba(249,210,90,0) 70%),radial-gradient(70% 60% at 88% -12%,rgba(255,78,8,.24),rgba(255,78,8,0) 70%),linear-gradient(165deg,#12402e 0%,#0c2a20 54%,#12402e 100%);box-shadow:0 7px 0 var(--pp-lip);color:#fff;text-align:center}
+.dt-gift-paper{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
+.dt-gift > *{position:relative}
+.dt-gift > .dt-gift-paper,.dt-gift > .dt-burst,.dt-gift > .dt-petal,.dt-gift > .dt-wrapc{position:absolute}
+.dt-burst{width:108px;height:108px;fill:none;stroke-linecap:round;pointer-events:none}
+.dt-burst--a{left:-26px;top:-22px;opacity:.5}
+.dt-burst--b{right:-44px;top:30%;width:108px;height:108px;opacity:.36}
+.dt-petal{width:20px;height:28px;pointer-events:none}
+.dt-petal svg{display:block;width:100%;height:100%}
+.dt-petal--1{left:9%;top:31%}.dt-petal--1 svg{transform:rotate(-38deg)}
+.dt-petal--2{right:21%;top:9%;width:15px;height:21px}.dt-petal--2 svg{transform:rotate(52deg)}
+.dt-petal--3{left:26%;bottom:4px;width:14px;height:20px}.dt-petal--3 svg{transform:rotate(118deg)}
+.dt-petal--4{right:12%;bottom:3px;width:17px;height:24px}.dt-petal--4 svg{transform:rotate(-112deg)}
+.dt-petal--5{left:17%;top:6%;width:12px;height:17px;opacity:.9}.dt-petal--5 svg{transform:rotate(24deg)}
+.dt-eyebrow{display:inline-flex;align-items:center;gap:7px;margin:0;padding:7px 14px 7px 10px;border-radius:100px;background:rgba(56,94,74,.92);box-shadow:inset 0 0 0 1px #708b65;font:700 13px/1 var(--pp-sans);letter-spacing:.01em;color:#ece9ba}
+.dt-eyebrow svg{width:15px;height:15px}
+.dt-gift-title{display:flex;flex-direction:column;align-items:center;gap:1px;margin:11px 0 0;font:800 clamp(18px,4.9cqi,23px)/1.25 var(--pp-sans);letter-spacing:-.012em;color:#fff}
+.dt-gift-title .pp-serif{font-size:clamp(26px,7.4cqi,34px);line-height:1.2;letter-spacing:0;background:linear-gradient(90deg,#ffa582,#f9d25a);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .04em}
+.dt-tagwrap{position:relative;margin:20px 4px 0 14px;border-radius:20px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.38))}
+.dt-tagwrap:has(.dt-tag:focus-visible){outline:3px solid #f9d25a;outline-offset:5px}
+.dt-tag-string{position:absolute;left:-34px;top:-30px;width:60px;height:66px;overflow:visible;pointer-events:none}
+.dt-tag{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;min-height:104px;padding:14px 16px 13px 44px;border:0;border-radius:18px;background:linear-gradient(180deg,#fff7e0,#f9d25a);clip-path:polygon(28px 0,100% 0,100% 100%,28px 100%,0 calc(100% - 28px),0 28px);color:var(--pp-navy);cursor:pointer;font-family:var(--pp-sans)}
+.dt-tag::before{content:"";position:absolute;left:13px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#0c2a20;box-shadow:0 0 0 2px #d9a93a}
+.pp .dt-tag:focus-visible{outline:none;background:linear-gradient(180deg,#fff,#ffe08a)}
+.dt-code{display:block;font:800 clamp(24px,8.7cqi,44px)/1 var(--pp-sans);letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap;user-select:all}
+.dt-ch{display:inline-block}
+.dt-tag-hint{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 var(--pp-sans);letter-spacing:.1em;text-transform:uppercase;color:#6b4e00}
+.dt-tag-hint svg{width:13px;height:13px}
+/* wrapping cover (only exists while motion is allowed) */
+.dt-wrapc{display:none;inset:0;z-index:4;pointer-events:none}
+.dt-wrapc-half{position:absolute;top:0;bottom:0;width:50.5%;overflow:hidden;background:linear-gradient(165deg,#2a5136,#12402e)}
+.dt-wrapc-l{left:0}.dt-wrapc-r{right:0}
+.dt-wrapc-half svg{position:absolute;top:0;width:200%;height:100%}
+.dt-wrapc-l svg{left:0}.dt-wrapc-r svg{right:0}
+.dt-wrapc-half::before{content:"";position:absolute;left:0;right:0;top:50%;height:26px;margin-top:-13px;z-index:1;background:linear-gradient(180deg,#f7df95,#f9d25a 45%,#d9a93a)}
+.dt-wrapc-half::after{content:"";position:absolute;top:0;bottom:0;width:13px;z-index:1;background:linear-gradient(90deg,#f7df95,#f9d25a 45%,#d9a93a)}
+.dt-wrapc-l::after{right:0}.dt-wrapc-r::after{left:0}
+.dt-bow{position:absolute;left:50%;top:50%;z-index:2;width:120px;height:84px;margin:-40px 0 0 -60px}
+
+/* below the gift */
+.dt-sum{display:flex;align-items:center;gap:12px;margin:15px 12px 0}
+.dt-sum-thumb{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:60% 30%;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--pp-lip)}
+.dt-sum-text{font:700 14.5px/1.3 var(--pp-sans);color:var(--pp-navy)}
+.dt-sum-text > span{display:block;text-wrap:balance;margin-top:2px;font:400 13px/1.35 var(--pp-sans);color:var(--pp-muted)}
+.dt-status{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px 0 9px;border-radius:100px;background:#f0fdf4;box-shadow:inset 0 0 0 1px #16a34a;font:700 13px/1 var(--pp-sans);color:#166534;white-space:nowrap}
+.dt-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}
+.dt-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:13px 12px 0;font:400 13px/1.4 var(--pp-sans);color:var(--pp-muted)}
+.dt-texted{display:inline-flex;align-items:center;gap:7px;font:500 13px/1.4 var(--pp-sans);color:var(--pp-ink)}
+.dt-texted svg{flex:none;width:15px;height:15px;color:#16a34a}
+.dt-venue-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.dt-vs{display:flex;flex-direction:column;gap:7px;padding:11px 12px 12px;border-radius:14px;background:#fff7f3;font:600 13px/1.3 var(--pp-sans);color:var(--pp-navy)}
+.dt-vs b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pp-navy);font:800 11.5px/1 var(--pp-sans);color:#fff}
+.dt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.dt-actions .dt-act-main{grid-column:1 / -1;height:54px}
+.dt-act{height:46px;padding:0 12px;font-size:14.5px;gap:7px}
+.dt-act svg{flex:none;width:16px;height:16px}
+.dt-note{margin:8px 0 0;font:400 13px/1.4 var(--pp-sans);color:var(--pp-muted);text-align:center}
+.dt-bridge{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px 10px 10px;border-radius:14px;border:1px dashed var(--pp-orange);font:600 13px/1.35 var(--pp-sans);color:var(--pp-navy)}
+.dt-bridge img{flex:none;width:30px;height:28px;object-fit:contain}
+.dt-bridge .dt-a{display:inline-block;white-space:nowrap}
+.dt-restart{display:block;min-height:32px;margin:8px auto 0;padding:0 10px;border:0;background:none;font:500 13px/1 var(--pp-sans);color:var(--pp-muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* venue: hand the phone to staff */
+.dt-venue{padding:8px 10px 6px;text-align:center}
+.dt-venue-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dt-venue-logo{display:block;height:30px;width:auto}
+.dt-close{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#f4efec;color:var(--pp-navy);cursor:pointer}
+.dt-close svg{width:18px;height:18px}
+.dt-venue-deal{margin:14px 0 0;padding:14px 16px;border-radius:16px;color:#fff;background:linear-gradient(90deg,#1d68ff 0%,#2639de 40%,#2e0fc2 72%,#3100b7 100%);font:500 15px/1.3 var(--pp-sans)}
+.dt-venue-deal b{display:block;font:800 24px/1.1 var(--pp-sans);letter-spacing:-.01em}
+.dt-venue-code{position:relative;margin:14px 0 0;padding:26px 8px 24px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2.5px var(--pp-navy);color:#000;font:800 clamp(46px,15.4cqi,72px)/1.02 var(--pp-sans);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.dt-venue-code span{display:block;white-space:nowrap}
+.dt-venue-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:14px;font:600 15px/1.3 var(--pp-sans);color:var(--pp-navy)}
+.dt-venue .dt-btn-full{margin-top:16px}
+
+/* used and sold out */
+.dt-usedtag{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 0;padding:20px 14px;border-radius:18px;background:#f1eeec;color:#8b8794}
+.dt-usedtag .dt-code{font-size:clamp(24px,7.6cqi,36px);text-decoration:line-through;text-decoration-thickness:2px;user-select:none}
+.dt-usedtick{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#16a34a;color:#fff}
+.dt-usedtick svg{width:20px;height:20px}
+.dt-next{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#fff7f3;font:500 13.5px/1.4 var(--pp-sans);color:var(--pp-ink)}
+.dt-next svg{flex:none;width:22px;height:24px}
+
+@container dt (max-width:455px){
+  .dt-rail{align-items:flex-start;gap:4px}
+  .dt-rs{flex:1;flex-direction:column;gap:6px;white-space:normal;text-align:center}
+  .dt-rs-line{flex:none;width:14px;min-width:0;margin-top:12px}
+  .dt-strip-name{font-size:23px}
+  .dt-strip-meta{font-size:13px}
+  .dt-petal--2{display:none}
+}
+@container dt (max-width:420px){
+  /* phone-width tile: the notch pill is the primary action; the 1+1 chip joins the proof chip in the body */
+  .dt-cta{height:50px;padding:0 13px 0 20px;gap:8px;font-size:16.5px;background:var(--pp-grad);color:#fff;box-shadow:0 6px 16px rgba(255,78,8,.26)}
+  .dt-cta:hover{background:var(--pp-grad);box-shadow:0 12px 26px rgba(0,49,211,.24)}
+  .dt-cta .dt-arrow circle{fill:#fff}
+  .dt-cta .dt-arrow path{stroke:#e24400}
+  .dt-plus{position:static;box-shadow:none}
+  .dt-facts{margin-bottom:-4px}
+  .dt-facts{row-gap:9px}
+  .dt-proof{min-height:0;padding:0 2px;border-radius:0;background:none;box-shadow:none;white-space:normal}
+  .dt-proof > span{text-wrap:balance}
+  .dt-proof .pp-ph{padding:0 .12em}
+}
+@container dt (max-width:400px){
+  .dt-card{padding:8px 8px 16px;border-radius:28px}
+  .dt-tabwrap{right:18px}
+  .dt-tab{width:50px;padding:11px 0 22px;font-size:9px}
+  .dt-tab b{font-size:21px}
+  .dt-badge{height:26px;padding:0 9px 0 28px;font-size:12px}
+  .dt-badge-coin{width:24px;height:23px}
+  .dt-headwrap,.dt-body,.dt-panel{padding:0 8px}
+  .dt-facts{margin-left:8px;margin-right:8px}
+  .dt-rail--flow{margin-left:8px;margin-right:8px}
+  .dt-strip{padding:9px 14px}
+  .dt-strip-meta svg,.dt-strip-meta i{display:none}
+  .dt-strip-meta{line-height:1.25}
+  .dt-strip-meta b{display:block}
+  .dt-support{font-size:15px}
+  .dt-tag{padding:13px 12px 12px 38px;clip-path:polygon(24px 0,100% 0,100% 100%,24px 100%,0 calc(100% - 24px),0 24px)}
+  .dt-tag::before{left:11px;width:12px;height:12px;margin-top:-6px}
+  .dt-otp{gap:6px}
+  .dt-otp-cell{height:54px;font-size:23px}
+  .dt-venue-steps{grid-template-columns:1fr}
+  .dt-vs{flex-direction:row;align-items:center}
+  .dt-act{font-size:13px;padding:0 8px}
+  .dt-gift{padding:20px 12px 28px}
+  .dt-tagwrap{margin-left:10px;margin-right:2px}
+  .dt-petal--1{left:3.5%;top:22%}
+  .dt-sum,.dt-meta{margin-left:8px;margin-right:8px}
+}
+@container dt (max-width:335px){
+  .dt-badge{height:24px;padding:0 8px 0 25px;font-size:11px}.dt-badge-coin{width:22px;height:21px}
+  .dt-badge--aqua span{display:none}
+  .dt-tabwrap{right:14px}.dt-tab{width:44px}.dt-tab b{font-size:19px}
+  .dt-actions{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .dt-panel,.dt-rail--flow{animation:dtIn .45s var(--pp-ease) both}
+  @keyframes dtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  /* the unwrap: the bow pops, the paper parts, the tag settles, the code lands. Everything is at rest by .98s. */
+  .dt-wrapc{display:block}
+  .dt-wrapc-half{will-change:transform}
+  .dt-wrapc-l{animation:dtOpenL .62s var(--pp-ease) .14s both}
+  .dt-wrapc-r{animation:dtOpenR .62s var(--pp-ease) .14s both}
+  .dt-bow{animation:dtBow .26s cubic-bezier(.5,0,.75,0) both}
+  @keyframes dtOpenL{to{transform:translateX(-103%)}}
+  @keyframes dtOpenR{to{transform:translateX(103%)}}
+  @keyframes dtBow{30%{transform:scale(1.08)}100%{transform:scale(.5);opacity:0}}
+  .dt-tagwrap{animation:dtTag .6s var(--pp-ease) .2s both}
+  @keyframes dtTag{from{transform:scale(.94) rotate(-2deg)}to{transform:none}}
+  .dt-code .dt-ch{animation:dtChar .34s var(--pp-ease) both}
+  .dt-code .dt-ch:nth-child(1){animation-delay:.36s}.dt-code .dt-ch:nth-child(2){animation-delay:.39s}.dt-code .dt-ch:nth-child(3){animation-delay:.42s}.dt-code .dt-ch:nth-child(4){animation-delay:.45s}
+  .dt-code .dt-ch:nth-child(5){animation-delay:.49s}.dt-code .dt-ch:nth-child(6){animation-delay:.52s}.dt-code .dt-ch:nth-child(7){animation-delay:.55s}
+  .dt-code .dt-ch:nth-child(8){animation-delay:.59s}.dt-code .dt-ch:nth-child(9){animation-delay:.62s}.dt-code .dt-ch:nth-child(10){animation-delay:.64s}
+  @keyframes dtChar{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  .dt-gift .dt-petal{animation:dtFall .62s var(--pp-ease) .3s both}
+  .dt-gift .dt-petal--2{animation-delay:.34s}.dt-gift .dt-petal--3{animation-delay:.26s}.dt-gift .dt-petal--4{animation-delay:.36s}.dt-gift .dt-petal--5{animation-delay:.32s}
+  @keyframes dtFall{from{opacity:0;transform:translateY(-70px) rotate(-60deg)}to{opacity:1;transform:none}}
+  .dt-usedtag .dt-ch{animation:none}
+  .dt-photo{transition:transform .7s var(--pp-ease)}
+  .dt-media:hover .dt-photo{transform:scale(-1.035,1.035)}
+}

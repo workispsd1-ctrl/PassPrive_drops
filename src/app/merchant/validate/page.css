@@ -1,0 +1,2 @@
+/* Centre the tablet-sized staff screen in any window. */
+.val-page{min-height:100vh;display:flex;justify-content:center;background:#0e192d}

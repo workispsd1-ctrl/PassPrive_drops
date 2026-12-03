@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drop tile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Libre+Baskerville:ital,wght@0,700;1,400;1,700&display=swap">
+<style>
+body{margin:0}
+/* BASE v2: identical in every file. Source: build/BASE.css. Never edit in place. Shared rules sit in low-priority layers, so a section's own rules always win in any load order. */
+@layer ppbase,ppfx;
+@layer ppbase{
+.pp{--pp-orange:#ff4e08;--pp-orange-d:#e24400;--pp-orange-t:#c73b00;--pp-peach:#ffa582;--pp-blue:#0031d3;--pp-ink:#2c2842;--pp-muted:#5f5b70;--pp-navy:#0e192d;--pp-navy-2:#14223d;--pp-navy-3:#1b2b4a;--pp-warm:#fff7f3;--pp-wash:#ffefe9;--pp-hair:#e0baaa;--pp-line:#f0e4de;--pp-black:#080808;--pp-on-dark:#c5d1df;
+--pp-gold:#f9d25a;--pp-gold-l:#ffe3a0;--pp-gold-d:#d9a93a;--pp-gold-ink:#8a6400;--pp-cream:#ece9ba;--pp-green-9:#0c2a20;--pp-green-8:#12402e;--pp-green-7:#2a5136;--pp-green-5:#40663c;--pp-verm:#ee3a12;--pp-lip:#ff6a30;--pp-ring:#1d68ff;
+--pp-grad:linear-gradient(127.96deg,#ff4e08 7.59%,#0031d3 116.61%);--pp-grad-text:linear-gradient(-61.917deg,#0031d3 17.764%,#ff4e08 42.692%);--pp-grad-dawn:linear-gradient(92deg,#ffa582,#ffc58c 45%,#f9d25a);--pp-grad-blue:linear-gradient(90deg,#1d68ff,#2639de 40%,#2e0fc2 72%,#3100b7);--pp-grad-gold:linear-gradient(180deg,#f7df95,#f9d25a 45%,#d9a93a);--pp-grad-navy:radial-gradient(120% 90% at 50% -10%,rgba(255,78,8,.18),transparent 60%),linear-gradient(#14223d,#0e192d);--pp-grad-night:radial-gradient(120% 90% at 50% -10%,rgba(255,78,8,.18),transparent 60%),linear-gradient(180deg,#14223d,#0e192d 40%,#0c2a20);--pp-grad-xmas:radial-gradient(40% 220% at 100% 30%,rgba(110,140,60,.55),transparent 70%),linear-gradient(90deg,#12402e,#2a5136 50%,#40663c);
+--pp-r-chip:9px;--pp-r-sm:14px;--pp-r-md:24px;--pp-r-lg:32px;--pp-r-xl:48px;--pp-r-pill:100px;
+--pp-sh-1:0 6px 24px rgba(14,25,45,.05);--pp-sh-2:0 12px 40px rgba(14,25,45,.08);--pp-sh-3:0 24px 70px rgba(14,25,45,.14);--pp-sh-cta:0 10px 28px rgba(255,78,8,.28);
+--pp-ease:cubic-bezier(.22,1,.36,1);--pp-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--pp-serif:"Libre Baskerville",Georgia,serif;--pp-gut:clamp(16px,calc(9.52cqi - 17px),120px);
+font-family:var(--pp-sans);color:var(--pp-ink);line-height:1.4;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.pp,.pp *,.pp *::before,.pp *::after{box-sizing:border-box}
+/* type */
+.pp-serif{font-family:var(--pp-serif);font-style:italic;font-weight:700}
+.pp-h2{margin:0;font:800 clamp(30px,calc(1.33cqi + 25px),44px)/1.14 var(--pp-sans);letter-spacing:-.02em;color:var(--pp-navy);text-wrap:balance}
+.pp-h2 .pp-serif{display:block;padding-bottom:.06em;font-size:1.06em;line-height:1.24;letter-spacing:0;color:var(--pp-orange)}
+.pp-h2--dark{color:#fff}
+.pp-h2--dark .pp-serif{color:var(--pp-gold-l)}
+.pp-tg{width:fit-content;padding-right:.08em;background:var(--pp-grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pp-h2 .pp-tg,.pp-tg{color:transparent}
+.pp-tg--dawn{background-image:var(--pp-grad-dawn)}
+.pp-lead{margin:0;max-width:560px;font:400 clamp(16px,calc(.19cqi + 15.3px),18px)/1.55 var(--pp-sans);color:var(--pp-muted)}
+.pp-lead--dark{color:var(--pp-on-dark)}
+.pp-kicker{margin:0;font:700 12px/1 var(--pp-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--pp-orange-t)}
+.pp-kicker--dark{color:var(--pp-peach)}
+.pp-link{font-weight:600;color:var(--pp-orange-t);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(199,59,0,.4);cursor:pointer}
+.pp-link:hover{text-decoration-color:currentColor}
+.pp-link--dark{color:var(--pp-peach);text-decoration-color:rgba(255,165,130,.5)}
+/* chips and pills */
+.pp-chip{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 16px;background:#fff;border:1px solid var(--pp-hair);border-radius:var(--pp-r-chip);font:400 16px/1.3 var(--pp-sans);color:var(--pp-ink);white-space:nowrap}
+.pp-chip--dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#fff}
+.pp-cat{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 13px;border-radius:100px;background:#fff;box-shadow:inset 0 0 0 1px var(--pp-hair);font:500 15px/1 var(--pp-sans);color:var(--pp-orange-t);white-space:nowrap}
+.pp-cat svg{flex:none;width:18px;height:18px}
+.pp-cat img{flex:none;width:21px;height:20px;object-fit:contain}
+.pp-cat--dark{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff}
+.pp-cat--dark svg{color:var(--pp-peach)}
+.pp-stat{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 14px;border:1px dashed var(--pp-orange);border-radius:100px;background:var(--pp-warm);font:700 14px/1.2 var(--pp-sans);color:var(--pp-navy);white-space:nowrap}
+.pp-stat img{flex:none;width:24px;height:23px;margin-left:-7px;object-fit:contain}
+.pp-stat b{font-weight:800;color:var(--pp-orange-t)}
+.pp-stat--lg{min-height:56px;padding:8px 22px;border-radius:16px;font-size:16px}
+.pp-stat--lg b{font-size:24px;letter-spacing:-.01em}
+.pp-ph{padding:0 .25em;border-radius:4px;border-bottom:1px dashed var(--pp-gold-d);background:rgba(249,210,90,.3);font-style:normal;white-space:nowrap}
+/* buttons */
+.pp-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border:0;border-radius:100px;font:700 18px/1 var(--pp-sans);color:#fff;background:var(--pp-grad);box-shadow:var(--pp-sh-cta);cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .3s var(--pp-ease),box-shadow .3s var(--pp-ease),background-color .2s ease}
+.pp-btn::after{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-120%);background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transition:transform .75s ease}
+.pp-btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(0,49,211,.26)}
+.pp-btn:hover::after{transform:translateX(120%)}
+.pp-btn:active{transform:none}
+.pp-btn--sm{height:44px;padding:0 22px;gap:8px;font-size:15.5px}
+.pp-btn--full{display:flex;width:100%}
+.pp-btn--orange{background:var(--pp-orange)}
+.pp-btn--orange:hover{background:var(--pp-orange-d);box-shadow:0 14px 32px rgba(255,78,8,.34)}
+.pp-btn--blue{background:var(--pp-blue);box-shadow:0 10px 28px rgba(0,49,211,.24)}
+.pp-btn--blue:hover{background:#1244e6}
+.pp-btn--line{background:#fff;color:var(--pp-orange-t);box-shadow:inset 0 0 0 1.5px var(--pp-orange)}
+.pp-btn--line:hover{background:#fff1ec;box-shadow:inset 0 0 0 1.5px var(--pp-orange),0 10px 24px rgba(255,78,8,.16)}
+.pp-btn--gold{background:var(--pp-grad-gold);color:var(--pp-navy);box-shadow:0 10px 28px rgba(249,210,90,.26)}
+.pp-btn--gold:hover{box-shadow:0 16px 36px rgba(249,210,90,.38)}
+.pp-arrow{flex:none;width:24px;height:24px}
+/* layout */
+.pp-wrap{width:100%;max-width:calc(1200px + 2 * var(--pp-gut));margin-inline:auto;padding-inline:var(--pp-gut)}
+.pp-sec{padding-block:clamp(64px,calc(6.1cqi + 44px),132px)}
+.pp-card{background:#fff;border:1px solid var(--pp-line);border-radius:var(--pp-r-md);box-shadow:var(--pp-sh-2)}
+.pp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* focus, reveal, motion: unlayered on purpose (states that must win) */
+.pp a:focus-visible,.pp button:focus-visible,.pp input:focus-visible,.pp select:focus-visible,.pp textarea:focus-visible,.pp summary:focus-visible,.pp [tabindex]:focus-visible{outline:3px solid var(--pp-ring);outline-offset:3px}
+.pp-on-dark{--pp-ring:#f9d25a}
+@media (prefers-reduced-motion:no-preference){
+.pp-js [data-reveal]{opacity:0;transform:translateY(32px)}
+.pp-js [data-reveal].in{opacity:1;transform:none;transition:opacity .7s var(--pp-ease) var(--d,0s),transform .7s var(--pp-ease) var(--d,0s)}
+}
+@media (prefers-reduced-motion:reduce){.pp *,.pp *::before,.pp *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* END BASE */
+
+.dt{container:dt / inline-size;position:relative;width:100%}
+.dt-defs{position:absolute;width:0;height:0;overflow:hidden}
+.dt-card{position:relative;display:flex;flex-direction:column;padding:10px 10px 16px;border-radius:32px;background:#fff;box-shadow:0 0 0 1px rgba(240,228,222,.95),0 24px 70px rgba(14,25,45,.14)}
+
+/* gold ribbon tab */
+.dt-tabwrap{position:absolute;right:30px;top:-9px;z-index:6;filter:drop-shadow(0 8px 9px rgba(14,25,45,.32))}
+.dt-tabwrap::before,.dt-tabwrap::after{content:"";position:absolute;top:0;width:7px;height:9px;background:#8a6400}
+.dt-tabwrap::before{left:-7px;clip-path:polygon(100% 0,0 100%,100% 100%)}
+.dt-tabwrap::after{right:-7px;clip-path:polygon(0 0,0 100%,100% 100%)}
+.dt-tab{display:flex;flex-direction:column;align-items:center;gap:4px;width:60px;padding:13px 0 25px;color:var(--pp-navy);background:linear-gradient(180deg,#f7df95,#f9d25a 45%,#d9a93a);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 14px),0 100%);font:700 9.5px/1 var(--pp-sans);letter-spacing:.18em;text-transform:uppercase}
+.dt-tab b{font:italic 700 25px/1 var(--pp-serif);letter-spacing:0}
+
+/* media: the app's notched photo with the orange lip */
+.dt-media{position:relative;aspect-ratio:460/262;border-radius:22px;background:#d9d2c8;box-shadow:0 7px 0 var(--pp-lip)}
+.dt-media--compact{aspect-ratio:auto;height:128px}
+.dt-photo-wrap{position:absolute;inset:0;border-radius:22px;overflow:hidden}
+.dt-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scaleX(-1)}
+.dt-media--compact .dt-photo{object-position:50% 14%}
+.dt-media--out .dt-photo{filter:grayscale(.85) brightness(.92)}
+.dt-notch{position:absolute;z-index:2;background:#fff}
+.dt-notch::before,.dt-notch::after{content:"";position:absolute;width:20px;height:20px}
+.dt-notch--cta{right:0;bottom:0;padding:9px 0 7px 9px;border-top-left-radius:35px}
+.dt-notch--cta::before{right:0;top:-20px;background:radial-gradient(circle at 0 0,rgba(255,255,255,0) 19.4px,#fff 20px)}
+.dt-notch--cta::after{left:-20px;bottom:0;background:radial-gradient(circle at 0 0,rgba(255,255,255,0) 19.4px,#fff 20px)}
+.dt-notch--badges{left:0;top:0;display:flex;gap:6px;padding:2px 10px 9px 2px;border-bottom-right-radius:22px}
+.dt-notch--badges::before{right:-20px;top:0;background:radial-gradient(circle at 100% 100%,rgba(255,255,255,0) 19.4px,#fff 20px)}
+.dt-notch--badges::after{left:0;bottom:-20px;background:radial-gradient(circle at 100% 100%,rgba(255,255,255,0) 19.4px,#fff 20px)}
+.dt-badge{position:relative;display:inline-flex;align-items:center;height:29px;padding:0 12px 0 33px;border-radius:15px;font:600 13px/1 var(--pp-sans);color:#134526;background:linear-gradient(180deg,#e9fbef,#d6f6d7);box-shadow:1px 2px 3px rgba(0,0,0,.16);white-space:nowrap}
+.dt-badge--aqua{color:#0f4552;background:linear-gradient(180deg,#e6f9fb,#cdeff5)}
+.dt-badge-coin{position:absolute;left:3px;top:1px;width:28px;height:27px;object-fit:contain}
+/* notch pill: the app-card echo. Quiet (white) on a wide tile where the full-width pill is in view, gradient on a phone-width tile */
+.dt-cta{height:52px;padding:0 15px 0 24px;font-size:17.5px;background:#fff;color:var(--pp-orange-t);box-shadow:inset 0 0 0 1.5px var(--pp-orange)}
+.dt-cta:hover{background:#fff1ec;box-shadow:inset 0 0 0 1.5px var(--pp-orange),0 8px 20px rgba(255,78,8,.2)}
+.dt-cta .dt-arrow circle{fill:var(--pp-orange)}
+.dt-cta .dt-arrow path{stroke:#fff}
+.dt-arrow{flex:none;width:24px;height:24px}
+.dt-stamp{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%) rotate(-7deg);padding:12px 20px;border:3px double #c4260d;border-radius:14px;background:rgba(255,255,255,.94);color:#c4260d;font:800 17px/1.15 var(--pp-sans);letter-spacing:.06em;text-transform:uppercase;text-align:center;white-space:nowrap;box-shadow:0 10px 30px rgba(14,25,45,.25)}
+
+/* blue merchant strip */
+.dt-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-top:15px;padding:8px 18px;border-radius:16px;color:#fff;background:linear-gradient(90deg,#1d68ff 0%,#2639de 40%,#2e0fc2 72%,#3100b7 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.dt-strip-name{font:800 26px/1 var(--pp-sans);letter-spacing:-.01em}
+.dt-strip-meta{display:inline-flex;align-items:center;gap:6px;font:500 13.5px/1.25 var(--pp-sans);color:rgba(255,255,255,.92);text-align:right}
+.dt-strip-meta svg{flex:none;width:14px;height:14px}
+.dt-strip-meta i{font-style:normal}
+.dt-strip-meta b{font-weight:inherit}
+.dt-strip--compact{min-height:46px;padding:8px 16px;border-radius:14px}
+.dt-strip--compact .dt-strip-name{font-size:20px}
+
+/* deal headline */
+.dt-headwrap{position:relative;margin:16px 0 0;padding:0 12px}
+.dt-head{display:flex;flex-direction:column;margin:0}
+.dt-head-1{font:800 clamp(34px,12cqi,60px)/1 var(--pp-sans);letter-spacing:-.028em;color:var(--pp-navy)}
+.dt-head-2{margin-top:3px;font:italic 700 clamp(26px,9.2cqi,45px)/1.2 var(--pp-serif);color:var(--pp-orange)}
+.dt-head--compact{margin-top:13px}
+.dt-head--compact .dt-head{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.dt-head--compact .dt-head-1{font-size:23px;letter-spacing:-.015em;line-height:1.25}
+.dt-head--compact .dt-head-2{margin:0;font-size:20px;line-height:1.25}
+.dt-body{padding:0 12px}
+.dt-support{margin:9px 0 0;font:400 15.5px/1.42 var(--pp-sans);color:var(--pp-ink);text-wrap:balance}
+/* deal state: proof chip at the top of the body, the 1+1 chip rides on the photo (in the row on a phone-width tile) */
+.dt-facts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 12px -6px}
+.dt-plus{position:absolute;z-index:3;left:22px;top:calc((100cqi - 20px) * .5696 - 34px);box-shadow:0 6px 16px rgba(14,25,45,.24)}
+.dt-plus b{margin:0 -1px}
+.dt-proof{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:4px 12px 4px 10px;border-radius:100px;background:var(--pp-warm);box-shadow:inset 0 0 0 1px var(--pp-line);font:600 13px/1.35 var(--pp-sans);color:var(--pp-ink);white-space:nowrap}
+.dt-pill-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#217c00;box-shadow:0 0 0 3px rgba(33,124,0,.16)}
+.dt-micro{margin:10px 0 0;font:500 13px/1.35 var(--pp-sans);color:var(--pp-muted);text-align:center}
+.dt-terms{margin:13px 0 0;padding-top:11px;border-top:1px solid var(--pp-line);font:400 13px/1.45 var(--pp-sans);color:var(--pp-muted);text-align:center;text-wrap:balance}
+.dt-a{color:var(--pp-orange-t);font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+/* 1-2-3 rail */
+.dt-rail{display:flex;align-items:center;gap:8px;margin:0;padding:0;list-style:none}
+.dt-rs{display:flex;align-items:center;gap:7px;font:600 13px/1.2 var(--pp-sans);color:var(--pp-muted);white-space:nowrap}
+.dt-rs-n{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--pp-hair);font:800 12px/1 var(--pp-sans);color:var(--pp-orange-d)}
+.dt-rs-n svg{display:none;width:13px;height:13px}
+.dt-rs.is-on{color:var(--pp-navy)}
+.dt-rs.is-on .dt-rs-n{background:var(--pp-orange);color:#fff;box-shadow:0 4px 10px rgba(255,78,8,.35)}
+.dt-rs.is-done{color:var(--pp-ink)}
+.dt-rs.is-done .dt-rs-n{background:#ffefe9;box-shadow:inset 0 0 0 1.5px var(--pp-orange)}
+.dt-rs.is-done .dt-rs-n svg{display:block}
+.dt-rs.is-done .dt-rs-n span{display:none}
+.dt-rs-line{flex:1;min-width:8px;border-top:1.5px dashed var(--pp-hair)}
+.dt-rail--flow{margin:15px 12px 0}
+.dt-rail--deal{margin-top:13px}
+
+/* step panels */
+.dt-panel{margin-top:16px;padding:0 12px}
+.dt-title{margin:0;font:800 22px/1.2 var(--pp-sans);letter-spacing:-.012em;color:var(--pp-navy)}
+.dt-sub{margin:6px 0 0;font:400 14px/1.45 var(--pp-sans);color:var(--pp-muted)}
+.dt-label{display:block;margin:15px 0 8px;font:600 13px/1 var(--pp-sans);color:var(--pp-ink)}
+.dt-field{display:flex;align-items:center;height:56px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #d6cbc5;transition:box-shadow .2s ease}
+.dt-field:focus-within{box-shadow:inset 0 0 0 2px var(--pp-orange),0 0 0 4px rgba(255,78,8,.14)}
+.dt-field.is-err{background:#fef2f2;box-shadow:inset 0 0 0 2px #dc2626}
+.dt-prefix{flex:none;margin-left:8px;padding:0 12px;border-radius:10px;background:#fff1ec;font:700 16px/40px var(--pp-sans);color:var(--pp-ink)}
+.dt-input{flex:1;min-width:0;height:100%;padding:0 14px;border:0;border-radius:14px;background:transparent;font:700 20px/1 var(--pp-sans);letter-spacing:.05em;font-variant-numeric:tabular-nums;color:var(--pp-navy)}
+.pp .dt-input:focus-visible{outline:none}
+.dt-input::placeholder{color:#b4adbd;font-weight:600}
+.dt-help{margin:8px 0 0;font:400 13px/1.45 var(--pp-sans);color:var(--pp-muted)}
+.dt-err{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;font:600 13px/1.4 var(--pp-sans);color:#b91c1c}
+.dt-err svg{flex:none;width:16px;height:16px;margin-top:1px}
+.dt-consent{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:10px 12px 10px 8px;border-radius:14px;background:#fff7f3;cursor:pointer}
+.dt-consent.is-err{background:#fef2f2;box-shadow:inset 0 0 0 1.5px #dc2626}
+.dt-check{position:relative;flex:none;display:grid;place-items:center;width:32px;height:44px;margin-top:-10px;margin-bottom:-10px}
+.dt-check-in{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.dt-check-box{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1.5px #b9aaa2;color:#fff;transition:background .2s ease,box-shadow .2s ease}
+.dt-check-box svg{width:15px;height:15px;opacity:0}
+.dt-check-in:checked + .dt-check-box{background:var(--pp-orange);box-shadow:none}
+.dt-check-in:checked + .dt-check-box svg{opacity:1}
+.dt-check-in:focus-visible + .dt-check-box{outline:3px solid var(--pp-ring);outline-offset:2px}
+.dt-consent-text{font:400 13px/1.5 var(--pp-sans);color:var(--pp-ink)}
+.dt-linkbtn{display:inline-flex;align-items:center;gap:5px;min-height:32px;margin:6px 0 0;padding:0;border:0;background:none;font:600 13px/1 var(--pp-sans);color:var(--pp-orange-t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dt-linkbtn svg{width:14px;height:14px}
+.dt-how{margin:4px 0 0;padding:0 0 0 18px;font:400 13px/1.5 var(--pp-sans);color:var(--pp-muted)}
+.dt-btn-full{width:100%;margin-top:14px}
+.dt-safe{display:flex;align-items:center;justify-content:center;gap:6px;margin:11px 0 0;font:500 13px/1.3 var(--pp-sans);color:var(--pp-muted)}
+.dt-safe svg{flex:none;width:14px;height:14px}
+
+/* OTP: one real input drawn as six cells */
+.dt-otp{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+.dt-otp-input{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:text}
+.dt-otp-cell{position:relative;display:grid;place-items:center;height:60px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #d6cbc5;font:800 26px/1 var(--pp-sans);font-variant-numeric:tabular-nums;color:var(--pp-navy)}
+.dt-otp-cell.is-filled{box-shadow:inset 0 0 0 1.5px var(--pp-hair),inset 0 -3px 0 var(--pp-orange)}
+.dt-otp-cell.is-active{box-shadow:inset 0 0 0 1.5px var(--pp-orange)}
+.dt-otp:focus-within .dt-otp-cell.is-active{box-shadow:inset 0 0 0 2px var(--pp-orange),0 0 0 4px rgba(255,78,8,.14)}
+.dt-otp:focus-within .dt-otp-cell.is-active::after{content:"";width:2px;height:26px;border-radius:2px;background:var(--pp-orange)}
+.dt-otp.is-err .dt-otp-cell{background:#fef2f2;box-shadow:inset 0 0 0 2px #dc2626}
+.dt-resend{margin:12px 0 0;font:500 13px/1.4 var(--pp-sans);color:var(--pp-muted)}
+
+/* the reward: gift panel */
+.dt-gift{position:relative;overflow:hidden;padding:22px 18px 32px;border-radius:22px;background:radial-gradient(64% 46% at 50% 70%,rgba(249,210,90,.24),rgba(249,210,90,0) 70%),radial-gradient(70% 60% at 88% -12%,rgba(255,78,8,.24),rgba(255,78,8,0) 70%),linear-gradient(165deg,#12402e 0%,#0c2a20 54%,#12402e 100%);box-shadow:0 7px 0 var(--pp-lip);color:#fff;text-align:center}
+.dt-gift-paper{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
+.dt-gift > *{position:relative}
+.dt-gift > .dt-gift-paper,.dt-gift > .dt-burst,.dt-gift > .dt-petal,.dt-gift > .dt-wrapc{position:absolute}
+.dt-burst{width:108px;height:108px;fill:none;stroke-linecap:round;pointer-events:none}
+.dt-burst--a{left:-26px;top:-22px;opacity:.5}
+.dt-burst--b{right:-44px;top:30%;width:108px;height:108px;opacity:.36}
+.dt-petal{width:20px;height:28px;pointer-events:none}
+.dt-petal svg{display:block;width:100%;height:100%}
+.dt-petal--1{left:9%;top:31%}.dt-petal--1 svg{transform:rotate(-38deg)}
+.dt-petal--2{right:21%;top:9%;width:15px;height:21px}.dt-petal--2 svg{transform:rotate(52deg)}
+.dt-petal--3{left:26%;bottom:4px;width:14px;height:20px}.dt-petal--3 svg{transform:rotate(118deg)}
+.dt-petal--4{right:12%;bottom:3px;width:17px;height:24px}.dt-petal--4 svg{transform:rotate(-112deg)}
+.dt-petal--5{left:17%;top:6%;width:12px;height:17px;opacity:.9}.dt-petal--5 svg{transform:rotate(24deg)}
+.dt-eyebrow{display:inline-flex;align-items:center;gap:7px;margin:0;padding:7px 14px 7px 10px;border-radius:100px;background:rgba(56,94,74,.92);box-shadow:inset 0 0 0 1px #708b65;font:700 13px/1 var(--pp-sans);letter-spacing:.01em;color:#ece9ba}
+.dt-eyebrow svg{width:15px;height:15px}
+.dt-gift-title{display:flex;flex-direction:column;align-items:center;gap:1px;margin:11px 0 0;font:800 clamp(18px,4.9cqi,23px)/1.25 var(--pp-sans);letter-spacing:-.012em;color:#fff}
+.dt-gift-title .pp-serif{font-size:clamp(26px,7.4cqi,34px);line-height:1.2;letter-spacing:0;background:linear-gradient(90deg,#ffa582,#f9d25a);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .04em}
+.dt-tagwrap{position:relative;margin:20px 4px 0 14px;border-radius:20px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.38))}
+.dt-tagwrap:has(.dt-tag:focus-visible){outline:3px solid #f9d25a;outline-offset:5px}
+.dt-tag-string{position:absolute;left:-34px;top:-30px;width:60px;height:66px;overflow:visible;pointer-events:none}
+.dt-tag{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;min-height:104px;padding:14px 16px 13px 44px;border:0;border-radius:18px;background:linear-gradient(180deg,#fff7e0,#f9d25a);clip-path:polygon(28px 0,100% 0,100% 100%,28px 100%,0 calc(100% - 28px),0 28px);color:var(--pp-navy);cursor:pointer;font-family:var(--pp-sans)}
+.dt-tag::before{content:"";position:absolute;left:13px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#0c2a20;box-shadow:0 0 0 2px #d9a93a}
+.pp .dt-tag:focus-visible{outline:none;background:linear-gradient(180deg,#fff,#ffe08a)}
+.dt-code{display:block;font:800 clamp(24px,8.7cqi,44px)/1 var(--pp-sans);letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap;user-select:all}
+.dt-ch{display:inline-block}
+.dt-tag-hint{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 var(--pp-sans);letter-spacing:.1em;text-transform:uppercase;color:#6b4e00}
+.dt-tag-hint svg{width:13px;height:13px}
+/* wrapping cover (only exists while motion is allowed) */
+.dt-wrapc{display:none;inset:0;z-index:4;pointer-events:none}
+.dt-wrapc-half{position:absolute;top:0;bottom:0;width:50.5%;overflow:hidden;background:linear-gradient(165deg,#2a5136,#12402e)}
+.dt-wrapc-l{left:0}.dt-wrapc-r{right:0}
+.dt-wrapc-half svg{position:absolute;top:0;width:200%;height:100%}
+.dt-wrapc-l svg{left:0}.dt-wrapc-r svg{right:0}
+.dt-wrapc-half::before{content:"";position:absolute;left:0;right:0;top:50%;height:26px;margin-top:-13px;z-index:1;background:linear-gradient(180deg,#f7df95,#f9d25a 45%,#d9a93a)}
+.dt-wrapc-half::after{content:"";position:absolute;top:0;bottom:0;width:13px;z-index:1;background:linear-gradient(90deg,#f7df95,#f9d25a 45%,#d9a93a)}
+.dt-wrapc-l::after{right:0}.dt-wrapc-r::after{left:0}
+.dt-bow{position:absolute;left:50%;top:50%;z-index:2;width:120px;height:84px;margin:-40px 0 0 -60px}
+
+/* below the gift */
+.dt-sum{display:flex;align-items:center;gap:12px;margin:15px 12px 0}
+.dt-sum-thumb{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:60% 30%;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--pp-lip)}
+.dt-sum-text{font:700 14.5px/1.3 var(--pp-sans);color:var(--pp-navy)}
+.dt-sum-text > span{display:block;text-wrap:balance;margin-top:2px;font:400 13px/1.35 var(--pp-sans);color:var(--pp-muted)}
+.dt-status{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px 0 9px;border-radius:100px;background:#f0fdf4;box-shadow:inset 0 0 0 1px #16a34a;font:700 13px/1 var(--pp-sans);color:#166534;white-space:nowrap}
+.dt-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}
+.dt-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:13px 12px 0;font:400 13px/1.4 var(--pp-sans);color:var(--pp-muted)}
+.dt-texted{display:inline-flex;align-items:center;gap:7px;font:500 13px/1.4 var(--pp-sans);color:var(--pp-ink)}
+.dt-texted svg{flex:none;width:15px;height:15px;color:#16a34a}
+.dt-venue-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.dt-vs{display:flex;flex-direction:column;gap:7px;padding:11px 12px 12px;border-radius:14px;background:#fff7f3;font:600 13px/1.3 var(--pp-sans);color:var(--pp-navy)}
+.dt-vs b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pp-navy);font:800 11.5px/1 var(--pp-sans);color:#fff}
+.dt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.dt-actions .dt-act-main{grid-column:1 / -1;height:54px}
+.dt-act{height:46px;padding:0 12px;font-size:14.5px;gap:7px}
+.dt-act svg{flex:none;width:16px;height:16px}
+.dt-note{margin:8px 0 0;font:400 13px/1.4 var(--pp-sans);color:var(--pp-muted);text-align:center}
+.dt-bridge{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px 10px 10px;border-radius:14px;border:1px dashed var(--pp-orange);font:600 13px/1.35 var(--pp-sans);color:var(--pp-navy)}
+.dt-bridge img{flex:none;width:30px;height:28px;object-fit:contain}
+.dt-bridge .dt-a{display:inline-block;white-space:nowrap}
+.dt-restart{display:block;min-height:32px;margin:8px auto 0;padding:0 10px;border:0;background:none;font:500 13px/1 var(--pp-sans);color:var(--pp-muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* venue: hand the phone to staff */
+.dt-venue{padding:8px 10px 6px;text-align:center}
+.dt-venue-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dt-venue-logo{display:block;height:30px;width:auto}
+.dt-close{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#f4efec;color:var(--pp-navy);cursor:pointer}
+.dt-close svg{width:18px;height:18px}
+.dt-venue-deal{margin:14px 0 0;padding:14px 16px;border-radius:16px;color:#fff;background:linear-gradient(90deg,#1d68ff 0%,#2639de 40%,#2e0fc2 72%,#3100b7 100%);font:500 15px/1.3 var(--pp-sans)}
+.dt-venue-deal b{display:block;font:800 24px/1.1 var(--pp-sans);letter-spacing:-.01em}
+.dt-venue-code{position:relative;margin:14px 0 0;padding:26px 8px 24px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2.5px var(--pp-navy);color:#000;font:800 clamp(46px,15.4cqi,72px)/1.02 var(--pp-sans);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.dt-venue-code span{display:block;white-space:nowrap}
+.dt-venue-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:14px;font:600 15px/1.3 var(--pp-sans);color:var(--pp-navy)}
+.dt-venue .dt-btn-full{margin-top:16px}
+
+/* used and sold out */
+.dt-usedtag{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 0;padding:20px 14px;border-radius:18px;background:#f1eeec;color:#8b8794}
+.dt-usedtag .dt-code{font-size:clamp(24px,7.6cqi,36px);text-decoration:line-through;text-decoration-thickness:2px;user-select:none}
+.dt-usedtick{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#16a34a;color:#fff}
+.dt-usedtick svg{width:20px;height:20px}
+.dt-next{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#fff7f3;font:500 13.5px/1.4 var(--pp-sans);color:var(--pp-ink)}
+.dt-next svg{flex:none;width:22px;height:24px}
+
+@container dt (max-width:455px){
+  .dt-rail{align-items:flex-start;gap:4px}
+  .dt-rs{flex:1;flex-direction:column;gap:6px;white-space:normal;text-align:center}
+  .dt-rs-line{flex:none;width:14px;min-width:0;margin-top:12px}
+  .dt-strip-name{font-size:23px}
+  .dt-strip-meta{font-size:13px}
+  .dt-petal--2{display:none}
+}
+@container dt (max-width:420px){
+  /* phone-width tile: the notch pill is the primary action; the 1+1 chip joins the proof chip in the body */
+  .dt-cta{height:50px;padding:0 13px 0 20px;gap:8px;font-size:16.5px;background:var(--pp-grad);color:#fff;box-shadow:0 6px 16px rgba(255,78,8,.26)}
+  .dt-cta:hover{background:var(--pp-grad);box-shadow:0 12px 26px rgba(0,49,211,.24)}
+  .dt-cta .dt-arrow circle{fill:#fff}
+  .dt-cta .dt-arrow path{stroke:#e24400}
+  .dt-plus{position:static;box-shadow:none}
+  .dt-facts{margin-bottom:-4px}
+  .dt-facts{row-gap:9px}
+  .dt-proof{min-height:0;padding:0 2px;border-radius:0;background:none;box-shadow:none;white-space:normal}
+  .dt-proof > span{text-wrap:balance}
+  .dt-proof .pp-ph{padding:0 .12em}
+}
+@container dt (max-width:400px){
+  .dt-card{padding:8px 8px 16px;border-radius:28px}
+  .dt-tabwrap{right:18px}
+  .dt-tab{width:50px;padding:11px 0 22px;font-size:9px}
+  .dt-tab b{font-size:21px}
+  .dt-badge{height:26px;padding:0 9px 0 28px;font-size:12px}
+  .dt-badge-coin{width:24px;height:23px}
+  .dt-headwrap,.dt-body,.dt-panel{padding:0 8px}
+  .dt-facts{margin-left:8px;margin-right:8px}
+  .dt-rail--flow{margin-left:8px;margin-right:8px}
+  .dt-strip{padding:9px 14px}
+  .dt-strip-meta svg,.dt-strip-meta i{display:none}
+  .dt-strip-meta{line-height:1.25}
+  .dt-strip-meta b{display:block}
+  .dt-support{font-size:15px}
+  .dt-tag{padding:13px 12px 12px 38px;clip-path:polygon(24px 0,100% 0,100% 100%,24px 100%,0 calc(100% - 24px),0 24px)}
+  .dt-tag::before{left:11px;width:12px;height:12px;margin-top:-6px}
+  .dt-otp{gap:6px}
+  .dt-otp-cell{height:54px;font-size:23px}
+  .dt-venue-steps{grid-template-columns:1fr}
+  .dt-vs{flex-direction:row;align-items:center}
+  .dt-act{font-size:13px;padding:0 8px}
+  .dt-gift{padding:20px 12px 28px}
+  .dt-tagwrap{margin-left:10px;margin-right:2px}
+  .dt-petal--1{left:3.5%;top:22%}
+  .dt-sum,.dt-meta{margin-left:8px;margin-right:8px}
+}
+@container dt (max-width:335px){
+  .dt-badge{height:24px;padding:0 8px 0 25px;font-size:11px}.dt-badge-coin{width:22px;height:21px}
+  .dt-badge--aqua span{display:none}
+  .dt-tabwrap{right:14px}.dt-tab{width:44px}.dt-tab b{font-size:19px}
+  .dt-actions{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .dt-panel,.dt-rail--flow{animation:dtIn .45s var(--pp-ease) both}
+  @keyframes dtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  /* the unwrap: the bow pops, the paper parts, the tag settles, the code lands. Everything is at rest by .98s. */
+  .dt-wrapc{display:block}
+  .dt-wrapc-half{will-change:transform}
+  .dt-wrapc-l{animation:dtOpenL .62s var(--pp-ease) .14s both}
+  .dt-wrapc-r{animation:dtOpenR .62s var(--pp-ease) .14s both}
+  .dt-bow{animation:dtBow .26s cubic-bezier(.5,0,.75,0) both}
+  @keyframes dtOpenL{to{transform:translateX(-103%)}}
+  @keyframes dtOpenR{to{transform:translateX(103%)}}
+  @keyframes dtBow{30%{transform:scale(1.08)}100%{transform:scale(.5);opacity:0}}
+  .dt-tagwrap{animation:dtTag .6s var(--pp-ease) .2s both}
+  @keyframes dtTag{from{transform:scale(.94) rotate(-2deg)}to{transform:none}}
+  .dt-code .dt-ch{animation:dtChar .34s var(--pp-ease) both}
+  .dt-code .dt-ch:nth-child(1){animation-delay:.36s}.dt-code .dt-ch:nth-child(2){animation-delay:.39s}.dt-code .dt-ch:nth-child(3){animation-delay:.42s}.dt-code .dt-ch:nth-child(4){animation-delay:.45s}
+  .dt-code .dt-ch:nth-child(5){animation-delay:.49s}.dt-code .dt-ch:nth-child(6){animation-delay:.52s}.dt-code .dt-ch:nth-child(7){animation-delay:.55s}
+  .dt-code .dt-ch:nth-child(8){animation-delay:.59s}.dt-code .dt-ch:nth-child(9){animation-delay:.62s}.dt-code .dt-ch:nth-child(10){animation-delay:.64s}
+  @keyframes dtChar{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  .dt-gift .dt-petal{animation:dtFall .62s var(--pp-ease) .3s both}
+  .dt-gift .dt-petal--2{animation-delay:.34s}.dt-gift .dt-petal--3{animation-delay:.26s}.dt-gift .dt-petal--4{animation-delay:.36s}.dt-gift .dt-petal--5{animation-delay:.32s}
+  @keyframes dtFall{from{opacity:0;transform:translateY(-70px) rotate(-60deg)}to{opacity:1;transform:none}}
+  .dt-usedtag .dt-ch{animation:none}
+  .dt-photo{transition:transform .7s var(--pp-ease)}
+  .dt-media:hover .dt-photo{transform:scale(-1.035,1.035)}
+}
+</style>
+</helmet>
+<div class="pp dt">
+<svg class="dt-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<g id="dt-g"><path d="M2.88 11.64C-5.12 3.63 5.02 -2.37 15.54 1.91C7.65 4.58 5.6 8.27 4.84 11.01C4.6 11.9 3.53 12.3 2.88 11.64Z"/><path d="M10.59 12.59C12.78 12.59 14.56 14.37 14.56 16.56C14.56 17.61 14.15 18.56 13.49 19.27C13.12 19.65 12.86 20.15 12.9 20.68L13.3 26.17C13.36 27.04 12.67 27.78 11.81 27.78H9.46C8.59 27.78 7.91 27.03 7.97 26.17L8.38 20.78C8.42 20.24 8.14 19.72 7.76 19.33C7.06 18.62 6.63 17.64 6.63 16.56C6.63 14.37 8.4 12.59 10.59 12.59Z"/><path d="M18.15 18.29C18.42 4.88 7.84 1.36 3.63 1.36C23.42 -5.14 32.26 13.5 19.79 19.47C19 19.85 18.13 19.18 18.15 18.29Z"/></g>
+<pattern id="dt-paper" width="72" height="72" patternUnits="userSpaceOnUse"><g fill="#ece9ba" fill-opacity=".16"><use href="#dt-g" transform="translate(9 8) scale(.72)"/><use href="#dt-g" transform="translate(45 44) rotate(-18 9 10) scale(.72)"/></g><path fill="#f9d25a" fill-opacity=".8" d="M52 6c.4 3.8 2.2 5.6 6 6-3.8.4-5.6 2.2-6 6-.4-3.8-2.2-5.6-6-6 3.8-.4 5.6-2.2 6-6Z"/><circle cx="17" cy="53" r="1.8" fill="#f9d25a" fill-opacity=".45"/></pattern>
+<g id="dt-arr"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M7.5 12h8.6M12.6 8.2l3.8 3.8-3.8 3.8" fill="none" stroke="#e24400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path id="dt-pet" d="M0 0C-1.2-7-2.5-12-8-18C-15-25.5-15-37-6.5-41C-2.5-42.8 2.5-42.8 6.5-41C15-37 15-25.5 8-18C2.5-12 1.2-7 0 0Z"/>
+</defs></svg>
+
+<div class="dt-card">
+<sc-if value="{{ showTab }}" hint-placeholder-val="{{ true }}">
+<div class="dt-tabwrap"><div class="dt-tab">Drop <b>01</b></div></div>
+</sc-if>
+
+<sc-if value="{{ showPhoto }}" hint-placeholder-val="{{ true }}">
+<div class="dt-media {{ mediaClass }}">
+<div class="dt-photo-wrap"><img class="dt-photo" src="/_blob/5457e99a114ba3e298ec509fbda8da49" alt="A tall iced lemon and mint cooler with a lemon wheel, beside a club sandwich on a turquoise table"></div>
+<div class="dt-notch dt-notch--badges">
+<sc-if value="{{ isLive }}" hint-placeholder-val="{{ true }}"><span class="dt-badge"><img class="dt-badge-coin" src="/_blob/5339564ee3e5e5fa1c7a797c406c5ce7" alt="">Live now</span></sc-if>
+<span class="dt-badge dt-badge--aqua"><img class="dt-badge-coin" src="/_blob/5339564ee3e5e5fa1c7a797c406c5ce7" alt="">Early members<span>&nbsp;only</span></span>
+</div>
+<sc-if value="{{ isDeal }}" hint-placeholder-val="{{ true }}">
+<div class="dt-notch dt-notch--cta"><button type="button" class="pp-btn dt-cta" onClick="{{ redeem }}">Redeem deal<svg class="dt-arrow" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M7.5 12h8.6M12.6 8.2l3.8 3.8-3.8 3.8" fill="none" stroke="#e24400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</sc-if>
+<sc-if value="{{ isOut }}" hint-placeholder-val="{{ false }}">
+<p class="dt-stamp">All <span class="pp-ph">[CODES TOTAL]</span><br>codes claimed</p>
+</sc-if>
+</div>
+<div class="dt-strip {{ stripClass }}">
+<span class="dt-strip-name">CocoChill</span>
+<span class="dt-strip-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Restaurant · pool<i aria-hidden="true"> · </i><b>Grand Baie</b></span></span>
+</div>
+<sc-if value="{{ isDeal }}" hint-placeholder-val="{{ true }}">
+<div class="dt-facts">
+<span class="pp-stat dt-plus"><img src="/_blob/5339564ee3e5e5fa1c7a797c406c5ce7" alt="">1 plate <b>+</b> 1 mocktail</span>
+<span class="dt-proof"><i class="dt-pill-dot" aria-hidden="true"></i><span><span class="pp-ph">[CODES LEFT]</span> of <span class="pp-ph">[CODES TOTAL]</span> codes left</span></span>
+</div>
+</sc-if>
+<div class="dt-headwrap {{ headClass }}">
+<h3 class="dt-head"><span class="dt-head-1">Free mocktail</span><span class="dt-head-2">with every plate</span></h3>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDeal }}" hint-placeholder-val="{{ true }}">
+<div class="dt-body">
+<p class="dt-support">Order any plate, show your code, and the mocktail is on the house.</p>
+<button type="button" class="pp-btn dt-btn-full dt-go" onClick="{{ redeem }}">Redeem deal<svg class="dt-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#dt-arr"/></svg></button>
+<p class="dt-micro">30 seconds. Just your mobile number.</p>
+<ol class="dt-rail dt-rail--deal" aria-label="How redeeming works">
+<li class="dt-rs"><b class="dt-rs-n"><span>1</span></b>Your number</li>
+<li class="dt-rs-line" aria-hidden="true"></li>
+<li class="dt-rs"><b class="dt-rs-n"><span>2</span></b>SMS code</li>
+<li class="dt-rs-line" aria-hidden="true"></li>
+<li class="dt-rs"><b class="dt-rs-n"><span>3</span></b>Show at CocoChill</li>
+</ol>
+<p class="dt-terms">Until <span class="pp-ph">[END DATE]</span> · dine-in · one code per number · <a class="dt-a" href="#terms">Terms</a></p>
+</div>
+</sc-if>
+
+<sc-if value="{{ showFlowRail }}" hint-placeholder-val="{{ false }}">
+<ol class="dt-rail dt-rail--flow" aria-label="Progress">
+<li class="dt-rs {{ r1 }}"><b class="dt-rs-n"><span>1</span><svg viewBox="0 0 24 24" fill="none" stroke="#e24400" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>Your number</li>
+<li class="dt-rs-line" aria-hidden="true"></li>
+<li class="dt-rs {{ r2 }}"><b class="dt-rs-n"><span>2</span><svg viewBox="0 0 24 24" fill="none" stroke="#e24400" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>SMS code</li>
+<li class="dt-rs-line" aria-hidden="true"></li>
+<li class="dt-rs {{ r3 }}"><b class="dt-rs-n"><span>3</span></b>Show at CocoChill</li>
+</ol>
+</sc-if>
+
+<sc-if value="{{ isPhone }}" hint-placeholder-val="{{ false }}">
+<form class="dt-panel" onSubmit="{{ sendCode }}">
+<h4 class="dt-title">Your number is your membership</h4>
+<label class="dt-label" for="dt-phone">Mobile number</label>
+<div class="dt-field {{ phoneFieldClass }}">
+<span class="dt-prefix">+230</span>
+<input class="dt-input" id="dt-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5XXX XXXX" value="{{ phone }}" onChange="{{ setPhone }}" ref="{{ phoneRef }}" aria-describedby="dt-phone-help">
+</div>
+<sc-if value="{{ errLen }}" hint-placeholder-val="{{ false }}"><p class="dt-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.2"/></svg><span data-err="phone">Mobile numbers have 8 digits.</span></p></sc-if>
+<sc-if value="{{ errStart }}" hint-placeholder-val="{{ false }}"><p class="dt-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.2"/></svg><span data-err="phone">Check the number. Mauritius mobiles start with 5.</span></p></sc-if>
+<p class="dt-help" id="dt-phone-help">We'll text a 6-digit code to check it's you. One mocktail code per number.</p>
+<label class="dt-consent {{ consentClass }}" for="dt-agree">
+<span class="dt-check"><input class="dt-check-in" id="dt-agree" type="checkbox" checked="{{ agreed }}" onChange="{{ toggleAgree }}"><span class="dt-check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+<span class="dt-consent-text">I'm 18 or over and agree to the <a class="dt-a" href="#terms">Terms</a> and <a class="dt-a" href="#privacy">Privacy Notice</a>. PassPrivé may text or WhatsApp me about this Drop, new Drops and the app launch. I can opt out anytime.</span>
+</label>
+<sc-if value="{{ errAgree }}" hint-placeholder-val="{{ false }}"><p class="dt-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.2"/></svg><span data-err="agree">Tick the box to become an early member and get your code.</span></p></sc-if>
+<button type="button" class="dt-linkbtn" aria-expanded="{{ howOpen }}" onClick="{{ toggleHow }}">How we use your number<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<sc-if value="{{ howOpen }}" hint-placeholder-val="{{ false }}">
+<ul class="dt-how">
+<li>To check it's you, send your code, and tell you about Drops and the launch.</li>
+<li>CocoChill sees only the last two digits.</li>
+<li>Kept for <span class="pp-ph">[RETENTION PERIOD]</span> or until you opt out. Controller: <span class="pp-ph">[LEGAL ENTITY]</span>.</li>
+</ul>
+</sc-if>
+<button type="submit" class="pp-btn dt-btn-full">Send my code<svg class="dt-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#dt-arr"/></svg></button>
+<p class="dt-safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>No spam. We never sell your number.</p>
+</form>
+</sc-if>
+
+<sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+<form class="dt-panel" onSubmit="{{ verify }}">
+<h4 class="dt-title">Enter the 6-digit code</h4>
+<p class="dt-sub">Sent by SMS to {{ masked }} · <button type="button" class="dt-linkbtn" style="margin:0;min-height:0;font-size:14px" onClick="{{ changeNumber }}">Change number</button></p>
+<div class="dt-otp {{ otpClass }}">
+<input class="dt-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code from the SMS" value="{{ otp }}" onChange="{{ setOtp }}" ref="{{ otpRef }}">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="6"><span class="dt-otp-cell {{ c.cls }}" aria-hidden="true">{{ c.v }}</span></sc-for>
+</div>
+<sc-if value="{{ otpErr }}" hint-placeholder-val="{{ false }}"><p class="dt-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.2"/></svg><span data-err="otp">That code doesn't match. 4 tries left.</span></p></sc-if>
+<sc-if value="{{ resendWait }}" hint-placeholder-val="{{ true }}"><p class="dt-resend">Resend code in {{ secsLabel }}</p></sc-if>
+<sc-if value="{{ resendReady }}" hint-placeholder-val="{{ false }}"><p class="dt-resend"><button type="button" class="dt-linkbtn" style="margin:0;min-height:0" onClick="{{ resend }}">Resend code</button></p></sc-if>
+<button type="submit" class="pp-btn dt-btn-full">{{ verifyLabel }}</button>
+</form>
+</sc-if>
+
+<sc-if value="{{ isCode }}" hint-placeholder-val="{{ false }}">
+<div class="dt-gift">
+<svg class="dt-gift-paper" aria-hidden="true"><rect width="100%" height="100%" fill="url(#dt-paper)"/></svg>
+<svg class="dt-burst dt-burst--a" viewBox="-64 -64 128 128" aria-hidden="true"><path stroke="#f9d25a" stroke-width="2.4" d="M0 -16L0 -50M12.5 -10L39.1 -31.2M15.6 3.6L48.7 11.1M6.9 14.4L21.7 45M-6.9 14.4L-21.7 45M-15.6 3.6L-48.7 11.1M-12.5 -10L-39.1 -31.2"/><path stroke="#ffa582" stroke-width="1.6" d="M9.5 -19.8L16.5 -34.2M21.4 -4.9L37 -8.5M17.2 13.7L29.7 23.7M0 22L0 38M-17.2 13.7L-29.7 23.7M-21.4 -4.9L-37 -8.5M-9.5 -19.8L-16.5 -34.2"/><g fill="#f9d25a" stroke="none"><circle cx="0" cy="-60" r="2"/><circle cx="46.9" cy="-37.4" r="2"/><circle cx="58.5" cy="13.4" r="2"/><circle cx="26" cy="54.1" r="2"/><circle cx="-26" cy="54.1" r="2"/><circle cx="-58.5" cy="13.4" r="2"/><circle cx="-46.9" cy="-37.4" r="2"/></g></svg>
+<svg class="dt-burst dt-burst--b" viewBox="-64 -64 128 128" aria-hidden="true"><path stroke="#ffa582" stroke-width="2.4" d="M0 -16L0 -50M15.2 -4.9L47.6 -15.5M9.4 12.9L29.4 40.5M-9.4 12.9L-29.4 40.5M-15.2 -4.9L-47.6 -15.5"/><path stroke="#f9d25a" stroke-width="1.6" d="M12.9 -17.8L22.3 -30.7M20.9 6.8L36.1 11.7M0 22L0 38M-20.9 6.8L-36.1 11.7M-12.9 -17.8L-22.3 -30.7"/><g fill="#ff4e08" stroke="none"><circle cx="0" cy="-60" r="2"/><circle cx="57.1" cy="-18.5" r="2"/><circle cx="35.3" cy="48.5" r="2"/><circle cx="-35.3" cy="48.5" r="2"/><circle cx="-57.1" cy="-18.5" r="2"/></g></svg>
+<span class="dt-petal dt-petal--1" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#dt-pet" fill="#ee3a12"/></svg></span>
+<span class="dt-petal dt-petal--2" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#dt-pet" fill="#ff7a4d"/></svg></span>
+<span class="dt-petal dt-petal--3" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#dt-pet" fill="#ff7a4d"/></svg></span>
+<span class="dt-petal dt-petal--4" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#dt-pet" fill="#ee3a12"/></svg></span>
+<span class="dt-petal dt-petal--5" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#dt-pet" fill="#ee3a12"/></svg></span>
+<p class="dt-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You're in · early member</p>
+<h4 class="dt-gift-title"><span class="pp-serif">Alavot.</span> <span>Here's your mocktail code.</span></h4>
+<div class="dt-tagwrap">
+<svg class="dt-tag-string" viewBox="0 0 60 66" fill="none" aria-hidden="true"><path d="M54 62C34 62 28 40 16 30C6 22 0 12 6 0" stroke="#f9d25a" stroke-width="1.6" stroke-linecap="round"/></svg>
+<button type="button" class="dt-tag" onClick="{{ copy }}" aria-label="Copy your code, COCO 482 917">
+<span class="dt-code" data-code="1"><span class="dt-ch">C</span><span class="dt-ch">O</span><span class="dt-ch">C</span><span class="dt-ch">O</span> <span class="dt-ch">4</span><span class="dt-ch">8</span><span class="dt-ch">2</span> <span class="dt-ch">9</span><span class="dt-ch">1</span><span class="dt-ch">7</span></span>
+<sc-if value="{{ notCopied }}" hint-placeholder-val="{{ true }}"><span class="dt-tag-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></svg>Tap to copy</span></sc-if>
+<sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}"><span class="dt-tag-hint" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Copied</span></sc-if>
+</button>
+</div>
+<div class="dt-wrapc" aria-hidden="true">
+<div class="dt-wrapc-half dt-wrapc-l"><svg><rect width="100%" height="100%" fill="url(#dt-paper)"/></svg></div>
+<div class="dt-wrapc-half dt-wrapc-r"><svg><rect width="100%" height="100%" fill="url(#dt-paper)"/></svg></div>
+<svg class="dt-bow" viewBox="0 0 120 84"><g fill="#d9a93a"><path d="M56 44L34 80L45 75L50 83L64 48Z"/><path d="M64 44L86 80L75 75L70 83L56 48Z"/></g><g fill="#f9d25a"><path d="M60 40C42 8 8 4 5 28C2 52 40 56 60 40Z"/><path d="M60 40C78 8 112 4 115 28C118 52 80 56 60 40Z"/></g><path d="M60 40C46 22 22 18 18 30C15 41 40 46 60 40Z" fill="#000" fill-opacity=".16"/><path d="M60 40C74 22 98 18 102 30C105 41 80 46 60 40Z" fill="#000" fill-opacity=".16"/><rect x="51" y="29" width="18" height="22" rx="7" fill="#f7df95"/></svg>
+</div>
+</div>
+<ol class="dt-rail dt-rail--flow" aria-label="Progress">
+<li class="dt-rs is-done"><b class="dt-rs-n"><span>1</span><svg viewBox="0 0 24 24" fill="none" stroke="#e24400" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>Your number</li>
+<li class="dt-rs-line" aria-hidden="true"></li>
+<li class="dt-rs is-done"><b class="dt-rs-n"><span>2</span><svg viewBox="0 0 24 24" fill="none" stroke="#e24400" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>SMS code</li>
+<li class="dt-rs-line" aria-hidden="true"></li>
+<li class="dt-rs is-on"><b class="dt-rs-n"><span>3</span></b>Show at CocoChill</li>
+</ol>
+<div class="dt-sum">
+<img class="dt-sum-thumb" src="/_blob/5457e99a114ba3e298ec509fbda8da49" alt="">
+<p class="dt-sum-text" style="margin:0">CocoChill · Free mocktail with every plate<span>Valid until <span class="pp-ph">[END DATE]</span> · Closed Tuesdays · One visit per code</span></p>
+</div>
+<div class="dt-meta"><span class="dt-status">Not used yet</span><span class="dt-texted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.3A8 8 0 1 1 8.4 19L4 20Z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>We've texted it to {{ masked }}.</span></span></div>
+<div class="dt-body">
+<ol class="dt-venue-steps" aria-label="At the venue">
+<li class="dt-vs"><b>1</b>Order your plates</li>
+<li class="dt-vs"><b>2</b>Show this code</li>
+<li class="dt-vs"><b>3</b>Staff enter it. Mocktail's free.</li>
+</ol>
+<div class="dt-actions">
+<button type="button" class="pp-btn dt-act-main" onClick="{{ showVenue }}">Show at venue<svg class="dt-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#dt-arr"/></svg></button>
+<button type="button" class="pp-btn pp-btn--line dt-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</button>
+<button type="button" class="pp-btn pp-btn--line dt-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.3A8 8 0 1 1 8.4 19L4 20Z"/></svg>Share on WhatsApp</button>
+</div>
+<p class="dt-note">Each friend needs their own code.</p>
+<p class="dt-bridge" style="margin-bottom:0"><img src="/_blob/5339564ee3e5e5fa1c7a797c406c5ce7" alt=""><span>Founding members save 50%. <a class="dt-a" href="#membership">See founding prices</a></span></p>
+<button type="button" class="dt-restart" onClick="{{ startOver }}">Start over</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isVenue }}" hint-placeholder-val="{{ false }}">
+<div class="dt-venue">
+<div class="dt-venue-top"><img class="dt-venue-logo" src="/_blob/25ee60e909b6b6f55a66f6071609aad7" alt="PassPrivé"><button type="button" class="dt-close" aria-label="Close" onClick="{{ closeVenue }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="dt-venue-deal"><b>CocoChill</b>Free mocktail with every plate</p>
+<div class="dt-venue-code" data-code="venue"><span>COCO</span><span>482 917</span></div>
+<div class="dt-venue-row"><span>Valid until <span class="pp-ph">[END DATE]</span></span><span class="dt-status">Not used yet</span></div>
+<button type="button" class="pp-btn pp-btn--line dt-btn-full" onClick="{{ closeVenue }}">Close</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isUsed }}" hint-placeholder-val="{{ false }}">
+<div class="dt-panel">
+<h4 class="dt-title">Validated at CocoChill. Enjoy.</h4>
+<div class="dt-usedtag"><span class="dt-usedtick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="dt-code">COCO 482 917</span></div>
+<p class="dt-next"><svg viewBox="0 0 25.56 27.78" fill="#ff4e08" aria-hidden="true"><use href="#dt-g"/></svg><span>Drop 02 lands <span class="pp-ph">[DATE]</span>. You'll hear first.</span></p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOut }}" hint-placeholder-val="{{ false }}">
+<div class="dt-panel">
+<button type="button" class="pp-btn dt-btn-full" style="margin-top:0" onClick="{{ tellMe }}">Tell me first<svg class="dt-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#dt-arr"/></svg></button>
+<p class="dt-next"><svg viewBox="0 0 25.56 27.78" fill="#ff4e08" aria-hidden="true"><use href="#dt-g"/></svg><span>Drop 02 lands <span class="pp-ph">[DATE]</span>. Early members hear first.</span></p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isListed }}" hint-placeholder-val="{{ false }}">
+<div class="dt-panel">
+<h4 class="dt-title">You're in.</h4>
+<p class="dt-next"><svg viewBox="0 0 25.56 27.78" fill="#ff4e08" aria-hidden="true"><use href="#dt-g"/></svg><span>We'll text you the moment Drop 02 lands.</span></p>
+<button type="button" class="dt-restart" onClick="{{ startOver }}">Start over</button>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"initialStep":{"editor":"enum","options":["deal","phone","otp","code","venue","used","soldout"],"default":"deal"},"$preview":{"width":480,"height":760}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { step: null, digits: '', agreed: false, errPhone: '', errAgree: false, otp: '', otpErr: false, checking: false, copied: false, how: false, secs: 30, timed: false, waitlist: false };
+  }
+  componentWillUnmount(){ clearInterval(this._tick); clearTimeout(this._t1); clearTimeout(this._t2); clearTimeout(this._t3); }
+  _focus(which){ clearTimeout(this._t3); this._t3 = setTimeout(() => { const el = this[which]; if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } } }, 80); }
+  _startTimer(){
+    clearInterval(this._tick);
+    this._tick = setInterval(() => {
+      const s = this.state.secs;
+      if (s <= 1) { clearInterval(this._tick); this.setState({ secs: 0 }); } else { this.setState({ secs: s - 1 }); }
+    }, 1000);
+  }
+  renderVals(){
+    const s = this.state;
+    const allowed = ['deal', 'phone', 'otp', 'code', 'venue', 'used', 'soldout', 'listed'];
+    let step = s.step || this.props.initialStep || 'deal';
+    if (allowed.indexOf(step) < 0) step = 'deal';
+    const is = (k) => step === k;
+    const inFlow = is('phone') || is('otp');
+    const d = s.digits;
+    const phone = d.length > 4 ? d.slice(0, 4) + ' ' + d.slice(4) : d;
+    const masked = d.length === 8 ? '+230 ' + d[0] + 'XXX XX' + d.slice(6) : '+230 5XXX XX45';
+    const cells = [0, 1, 2, 3, 4, 5].map((i) => ({ v: s.otp[i] || '', cls: (s.otp[i] ? 'is-filled' : '') + (i === Math.min(s.otp.length, 5) && s.otp.length < 6 ? ' is-active' : '') }));
+    const secs = s.secs;
+    return {
+      step,
+      isDeal: is('deal'), isPhone: is('phone'), isOtp: is('otp'), isCode: is('code'), isVenue: is('venue'), isUsed: is('used'), isOut: is('soldout'), isListed: is('listed'),
+      showTab: !is('venue'), isLive: !(is('soldout') || is('listed')),
+      showPhoto: is('deal') || inFlow || is('soldout') || is('used') || is('listed'),
+      showFlowRail: inFlow,
+      mediaClass: (is('deal') || is('soldout') ? '' : 'dt-media--compact') + (is('soldout') || is('listed') ? ' dt-media--out' : ''),
+      stripClass: is('deal') || is('soldout') ? '' : 'dt-strip--compact',
+      headClass: is('deal') || is('soldout') ? '' : 'dt-head--compact',
+      r1: is('phone') ? 'is-on' : 'is-done',
+      r2: is('phone') ? '' : (is('otp') ? 'is-on' : 'is-done'),
+      r3: is('code') ? 'is-on' : '',
+      phone, masked, agreed: s.agreed,
+      errLen: s.errPhone === 'len', errStart: s.errPhone === 'start', errAgree: s.errAgree,
+      phoneFieldClass: s.errPhone ? 'is-err' : '',
+      consentClass: s.errAgree ? 'is-err' : '',
+      howOpen: s.how,
+      otp: s.otp, cells, otpErr: s.otpErr, otpClass: s.otpErr ? 'is-err' : '',
+      resendWait: secs > 0, resendReady: secs <= 0,
+      secsLabel: '0:' + (secs < 10 ? '0' : '') + secs,
+      verifyLabel: s.checking ? 'Checking…' : 'Reveal my code',
+      copied: s.copied, notCopied: !s.copied,
+      phoneRef: (el) => { if (el) this._phone = el; },
+      otpRef: (el) => { if (el) this._otp = el; },
+      redeem: () => { this.setState({ step: 'phone' }); this._focus('_phone'); },
+      tellMe: () => { this.setState({ step: 'phone', waitlist: true }); this._focus('_phone'); },
+      setPhone: (e) => {
+        let v = String(e.target.value || '').replace(/\D/g, '');
+        if (v.length > 8) v = v.replace(/^(00230|230)/, '');
+        v = v.slice(0, 8);
+        this.setState({ digits: v, errPhone: '' });
+      },
+      toggleAgree: () => this.setState({ agreed: !s.agreed, errAgree: false }),
+      toggleHow: () => this.setState({ how: !s.how }),
+      sendCode: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        let errPhone = '';
+        if (d.length < 8) errPhone = 'len'; else if (d[0] !== '5') errPhone = 'start';
+        const errAgree = !s.agreed;
+        if (errPhone || errAgree) { this.setState({ errPhone, errAgree }); if (errPhone) this._focus('_phone'); return; }
+        this.setState({ step: 'otp', otp: '', otpErr: false, checking: false, secs: 30, errPhone: '', errAgree: false });
+        this._startTimer();
+        this._focus('_otp');
+      },
+      changeNumber: () => { clearInterval(this._tick); this.setState({ step: 'phone', otp: '', otpErr: false }); this._focus('_phone'); },
+      resend: () => { this.setState({ secs: 30, otp: '', otpErr: false }); this._startTimer(); this._focus('_otp'); },
+      setOtp: (e) => {
+        const v = String(e.target.value || '').replace(/\D/g, '').slice(0, 6);
+        if (v.length === 6) {
+          this.setState({ otp: v, otpErr: false, checking: true });
+          clearTimeout(this._t1);
+          this._t1 = setTimeout(() => { clearInterval(this._tick); this.setState({ step: this.state.waitlist ? 'listed' : 'code', checking: false }); }, 550);
+        } else {
+          this.setState({ otp: v, otpErr: false });
+        }
+      },
+      verify: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (s.otp.length === 6) { clearInterval(this._tick); this.setState({ step: s.waitlist ? 'listed' : 'code', checking: false }); }
+        else { this.setState({ otpErr: true, otp: '' }); this._focus('_otp'); }
+      },
+      copy: () => {
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('COCO 482 917').catch(() => {}); } catch (err) {}
+        this.setState({ copied: true });
+        clearTimeout(this._t2);
+        this._t2 = setTimeout(() => this.setState({ copied: false }), 2200);
+      },
+      showVenue: () => this.setState({ step: 'venue' }),
+      closeVenue: () => this.setState({ step: 'code' }),
+      startOver: () => { clearInterval(this._tick); this.setState({ step: 'deal', digits: '', agreed: false, errPhone: '', errAgree: false, otp: '', otpErr: false, checking: false, copied: false, how: false, secs: 30, waitlist: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

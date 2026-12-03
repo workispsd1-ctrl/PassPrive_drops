@@ -1,0 +1,42 @@
+/* Styles for <Statement>, from design/canvas/project/Statement.dc.html. Shared tokens and primitives live in src/styles/base.css. */
+/* Statement: the one rest on the page. White ground, two very large lines, pictures inside the sentence. */
+.stm-root{container:stm / inline-size;position:relative;overflow:hidden;background:#fff}
+.stm-in{position:relative;padding-block:clamp(84px,calc(8.4cqi + 52px),176px)}
+.stm-h{margin:0;font:800 clamp(40px,calc(5.05cqi + 14px),88px)/1.12 var(--pp-sans);letter-spacing:-.032em;color:var(--pp-navy)}
+.stm-l{display:block}
+.stm-l + .stm-l{margin-top:.1em}
+.stm-nb{white-space:nowrap}
+.stm-w{display:inline-block}
+.stm-serif{font-family:var(--pp-serif);font-style:italic;font-weight:700;font-size:.97em;letter-spacing:-.012em;color:var(--pp-orange)}
+/* picture capsules, one word tall */
+.stm-pic{display:inline-block;width:1.86em;height:.84em;margin:0 .12em;border-radius:100px;overflow:hidden;vertical-align:-.1em;background:var(--pp-wash);box-shadow:0 .12em .3em rgba(14,25,45,.18),inset 0 0 0 1px rgba(14,25,45,.06)}
+.stm-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.stm-pic--b{transform:rotate(-2deg)}
+.stm-pic--a img{object-position:50% 62%}
+.stm-pic--b img{object-position:50% 50%}
+.stm-coin{display:inline-block;width:.98em;height:.93em;margin:0 .1em 0 .06em;vertical-align:-.16em;filter:drop-shadow(0 .1em .14em rgba(190,60,0,.34))}
+.stm-coin img{display:block;width:100%;height:100%;object-fit:contain}
+/* quiet footnote row */
+.stm-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:clamp(28px,calc(1.5cqi + 22px),44px)}
+.stm-note{font:500 15px/1.4 var(--pp-sans);color:var(--pp-muted)}
+/* decoration in the margins only */
+.stm-petal{position:absolute;z-index:0}
+.stm-root .stm-spark{position:absolute;fill:var(--pp-gold-d)}
+/* word-by-word reveal: dim only once the script is running */
+@media (prefers-reduced-motion:no-preference){
+.stm-js .stm-w{opacity:.2;transition:opacity .6s var(--pp-ease)}
+.stm-js .stm-w.lit{opacity:1}
+.stm-js .stm-pic,.stm-js .stm-coin{opacity:.28;transform:scale(.86);transition:opacity .6s var(--pp-ease),transform .7s var(--pp-ease)}
+.stm-js .stm-pic.lit,.stm-js .stm-coin.lit{opacity:1;transform:none}
+.stm-js .stm-pic--b.lit{transform:rotate(-2deg)}
+}
+/* motifs used here (from kit/fx.css) */
+@layer ppfx{.fx-defs{position:absolute;width:0;height:0;overflow:hidden}}
+@layer ppfx{.fx-petal{display:inline-block;width:var(--w,22px);aspect-ratio:32/46;transform:rotate(var(--r,0deg));pointer-events:none}}
+@layer ppfx{.fx-petal svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px rgba(120,30,0,.22))}}
+@layer ppfx{.fx-spark{width:16px;height:16px;fill:var(--pp-gold)}}
+@container stm (max-width:560px){
+.stm-h{letter-spacing:-.028em;line-height:1.16}
+.stm-pic{width:1.7em}
+.stm-hide-s{display:none}
+}

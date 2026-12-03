@@ -1,0 +1,5 @@
+.legal-root{min-height:100vh;background:var(--pp-warm)}
+.legal-in{max-width:720px;margin:0 auto;padding:64px 24px 96px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.legal-back{display:block;margin-bottom:24px}
+.legal-back img{display:block;height:39px;width:auto}
+.legal-list{margin:0;padding-left:20px;color:var(--pp-ink);font:400 16px/1.6 var(--pp-sans)}

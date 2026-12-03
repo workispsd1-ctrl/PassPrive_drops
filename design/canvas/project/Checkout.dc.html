@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Founding membership checkout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Libre+Baskerville:ital,wght@0,700;1,400;1,700&display=swap">
+<style>
+body{margin:0}
+/* BASE v2: identical in every file. Source: build/BASE.css. Never edit in place. Shared rules sit in low-priority layers, so a section's own rules always win in any load order. */
+@layer ppbase,ppfx;
+@layer ppbase{
+.pp{--pp-orange:#ff4e08;--pp-orange-d:#e24400;--pp-orange-t:#c73b00;--pp-peach:#ffa582;--pp-blue:#0031d3;--pp-ink:#2c2842;--pp-muted:#5f5b70;--pp-navy:#0e192d;--pp-navy-2:#14223d;--pp-navy-3:#1b2b4a;--pp-warm:#fff7f3;--pp-wash:#ffefe9;--pp-hair:#e0baaa;--pp-line:#f0e4de;--pp-black:#080808;--pp-on-dark:#c5d1df;
+--pp-gold:#f9d25a;--pp-gold-l:#ffe3a0;--pp-gold-d:#d9a93a;--pp-gold-ink:#8a6400;--pp-cream:#ece9ba;--pp-green-9:#0c2a20;--pp-green-8:#12402e;--pp-green-7:#2a5136;--pp-green-5:#40663c;--pp-verm:#ee3a12;--pp-lip:#ff6a30;--pp-ring:#1d68ff;
+--pp-grad:linear-gradient(127.96deg,#ff4e08 7.59%,#0031d3 116.61%);--pp-grad-text:linear-gradient(-61.917deg,#0031d3 17.764%,#ff4e08 42.692%);--pp-grad-dawn:linear-gradient(92deg,#ffa582,#ffc58c 45%,#f9d25a);--pp-grad-blue:linear-gradient(90deg,#1d68ff,#2639de 40%,#2e0fc2 72%,#3100b7);--pp-grad-gold:linear-gradient(180deg,#f7df95,#f9d25a 45%,#d9a93a);--pp-grad-navy:radial-gradient(120% 90% at 50% -10%,rgba(255,78,8,.18),transparent 60%),linear-gradient(#14223d,#0e192d);--pp-grad-night:radial-gradient(120% 90% at 50% -10%,rgba(255,78,8,.18),transparent 60%),linear-gradient(180deg,#14223d,#0e192d 40%,#0c2a20);--pp-grad-xmas:radial-gradient(40% 220% at 100% 30%,rgba(110,140,60,.55),transparent 70%),linear-gradient(90deg,#12402e,#2a5136 50%,#40663c);
+--pp-r-chip:9px;--pp-r-sm:14px;--pp-r-md:24px;--pp-r-lg:32px;--pp-r-xl:48px;--pp-r-pill:100px;
+--pp-sh-1:0 6px 24px rgba(14,25,45,.05);--pp-sh-2:0 12px 40px rgba(14,25,45,.08);--pp-sh-3:0 24px 70px rgba(14,25,45,.14);--pp-sh-cta:0 10px 28px rgba(255,78,8,.28);
+--pp-ease:cubic-bezier(.22,1,.36,1);--pp-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--pp-serif:"Libre Baskerville",Georgia,serif;--pp-gut:clamp(16px,calc(9.52cqi - 17px),120px);
+font-family:var(--pp-sans);color:var(--pp-ink);line-height:1.4;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.pp,.pp *,.pp *::before,.pp *::after{box-sizing:border-box}
+/* type */
+.pp-serif{font-family:var(--pp-serif);font-style:italic;font-weight:700}
+.pp-h2{margin:0;font:800 clamp(30px,calc(1.33cqi + 25px),44px)/1.14 var(--pp-sans);letter-spacing:-.02em;color:var(--pp-navy);text-wrap:balance}
+.pp-h2 .pp-serif{display:block;padding-bottom:.06em;font-size:1.06em;line-height:1.24;letter-spacing:0;color:var(--pp-orange)}
+.pp-h2--dark{color:#fff}
+.pp-h2--dark .pp-serif{color:var(--pp-gold-l)}
+.pp-tg{width:fit-content;padding-right:.08em;background:var(--pp-grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pp-h2 .pp-tg,.pp-tg{color:transparent}
+.pp-tg--dawn{background-image:var(--pp-grad-dawn)}
+.pp-lead{margin:0;max-width:560px;font:400 clamp(16px,calc(.19cqi + 15.3px),18px)/1.55 var(--pp-sans);color:var(--pp-muted)}
+.pp-lead--dark{color:var(--pp-on-dark)}
+.pp-kicker{margin:0;font:700 12px/1 var(--pp-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--pp-orange-t)}
+.pp-kicker--dark{color:var(--pp-peach)}
+.pp-link{font-weight:600;color:var(--pp-orange-t);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(199,59,0,.4);cursor:pointer}
+.pp-link:hover{text-decoration-color:currentColor}
+.pp-link--dark{color:var(--pp-peach);text-decoration-color:rgba(255,165,130,.5)}
+/* chips and pills */
+.pp-chip{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 16px;background:#fff;border:1px solid var(--pp-hair);border-radius:var(--pp-r-chip);font:400 16px/1.3 var(--pp-sans);color:var(--pp-ink);white-space:nowrap}
+.pp-chip--dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#fff}
+.pp-cat{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 13px;border-radius:100px;background:#fff;box-shadow:inset 0 0 0 1px var(--pp-hair);font:500 15px/1 var(--pp-sans);color:var(--pp-orange-t);white-space:nowrap}
+.pp-cat svg{flex:none;width:18px;height:18px}
+.pp-cat img{flex:none;width:21px;height:20px;object-fit:contain}
+.pp-cat--dark{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff}
+.pp-cat--dark svg{color:var(--pp-peach)}
+.pp-stat{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 14px;border:1px dashed var(--pp-orange);border-radius:100px;background:var(--pp-warm);font:700 14px/1.2 var(--pp-sans);color:var(--pp-navy);white-space:nowrap}
+.pp-stat img{flex:none;width:24px;height:23px;margin-left:-7px;object-fit:contain}
+.pp-stat b{font-weight:800;color:var(--pp-orange-t)}
+.pp-stat--lg{min-height:56px;padding:8px 22px;border-radius:16px;font-size:16px}
+.pp-stat--lg b{font-size:24px;letter-spacing:-.01em}
+.pp-ph{padding:0 .25em;border-radius:4px;border-bottom:1px dashed var(--pp-gold-d);background:rgba(249,210,90,.3);font-style:normal;white-space:nowrap}
+/* buttons */
+.pp-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border:0;border-radius:100px;font:700 18px/1 var(--pp-sans);color:#fff;background:var(--pp-grad);box-shadow:var(--pp-sh-cta);cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .3s var(--pp-ease),box-shadow .3s var(--pp-ease),background-color .2s ease}
+.pp-btn::after{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-120%);background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transition:transform .75s ease}
+.pp-btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(0,49,211,.26)}
+.pp-btn:hover::after{transform:translateX(120%)}
+.pp-btn:active{transform:none}
+.pp-btn--sm{height:44px;padding:0 22px;gap:8px;font-size:15.5px}
+.pp-btn--full{display:flex;width:100%}
+.pp-btn--orange{background:var(--pp-orange)}
+.pp-btn--orange:hover{background:var(--pp-orange-d);box-shadow:0 14px 32px rgba(255,78,8,.34)}
+.pp-btn--blue{background:var(--pp-blue);box-shadow:0 10px 28px rgba(0,49,211,.24)}
+.pp-btn--blue:hover{background:#1244e6}
+.pp-btn--line{background:#fff;color:var(--pp-orange-t);box-shadow:inset 0 0 0 1.5px var(--pp-orange)}
+.pp-btn--line:hover{background:#fff1ec;box-shadow:inset 0 0 0 1.5px var(--pp-orange),0 10px 24px rgba(255,78,8,.16)}
+.pp-btn--gold{background:var(--pp-grad-gold);color:var(--pp-navy);box-shadow:0 10px 28px rgba(249,210,90,.26)}
+.pp-btn--gold:hover{box-shadow:0 16px 36px rgba(249,210,90,.38)}
+.pp-arrow{flex:none;width:24px;height:24px}
+/* layout */
+.pp-wrap{width:100%;max-width:calc(1200px + 2 * var(--pp-gut));margin-inline:auto;padding-inline:var(--pp-gut)}
+.pp-sec{padding-block:clamp(64px,calc(6.1cqi + 44px),132px)}
+.pp-card{background:#fff;border:1px solid var(--pp-line);border-radius:var(--pp-r-md);box-shadow:var(--pp-sh-2)}
+.pp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* focus, reveal, motion: unlayered on purpose (states that must win) */
+.pp a:focus-visible,.pp button:focus-visible,.pp input:focus-visible,.pp select:focus-visible,.pp textarea:focus-visible,.pp summary:focus-visible,.pp [tabindex]:focus-visible{outline:3px solid var(--pp-ring);outline-offset:3px}
+.pp-on-dark{--pp-ring:#f9d25a}
+@media (prefers-reduced-motion:no-preference){
+.pp-js [data-reveal]{opacity:0;transform:translateY(32px)}
+.pp-js [data-reveal].in{opacity:1;transform:none;transition:opacity .7s var(--pp-ease) var(--d,0s),transform .7s var(--pp-ease) var(--d,0s)}
+}
+@media (prefers-reduced-motion:reduce){.pp *,.pp *::before,.pp *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* END BASE */
+
+/* ---------- page ground, ribbon, header ---------- */
+.co-root{container:co / inline-size;position:relative;overflow:hidden;min-height:1000px;background:radial-gradient(900px 460px at 86% 150px,rgba(255,165,130,.2),rgba(255,165,130,0) 70%),radial-gradient(760px 420px at 0% 62%,rgba(249,210,90,.16),rgba(249,210,90,0) 70%),var(--pp-warm);box-shadow:0 500px 0 0 var(--pp-warm),0 1000px 0 0 var(--pp-warm)}
+.co-defs{position:absolute;width:0;height:0;overflow:hidden}
+.co-ribbon{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:9px;height:36px;margin:0;padding:0 14px;font:500 13.5px/1 var(--pp-sans);letter-spacing:.01em;color:var(--pp-cream);white-space:nowrap;background:var(--pp-grad-xmas);box-shadow:inset 0 -1px 0 rgba(249,210,90,.5)}
+.co-ribbon .pp-serif{font-size:14.5px;color:var(--pp-gold)}
+.co-ribbon svg{flex:none;width:12px;height:12px;fill:var(--pp-gold)}
+.co-ribbon i{font-style:normal;opacity:.6}
+.co-head{position:relative;z-index:3;background:rgba(255,255,255,.9);box-shadow:inset 0 -1px 0 var(--pp-line)}
+.co-head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.co-logo{display:block;border-radius:8px}
+.co-logo img{display:block;height:36px;width:auto}
+.co-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:100px;background:#fff;box-shadow:inset 0 0 0 1px var(--pp-hair);font:600 15px/1 var(--pp-sans);color:var(--pp-orange-t);text-decoration:none;white-space:nowrap;transition:background-color .2s ease,box-shadow .2s ease}
+.co-back:hover{background:#fff1ec;box-shadow:inset 0 0 0 1px var(--pp-orange)}
+.co-back svg{flex:none;width:18px;height:18px}
+.co-main{position:relative}
+.co-body{position:relative;z-index:2;padding-bottom:28px}
+
+/* ---------- hanging keyhole baubles and petals (daylight accents, gutters only) ---------- */
+.co-bb{position:absolute;top:0;z-index:1;padding-top:var(--len);transform-origin:50% 0;pointer-events:none}
+.co-bb::before{content:"";position:absolute;left:50%;top:0;width:1.4px;height:calc(var(--len) + 6px);margin-left:-.7px;background:linear-gradient(180deg,#b88a22,#d9a93a)}
+.co-bb svg{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 10px 12px rgba(138,70,0,.24))}
+.co-bb--gold{--len:132px;right:max(calc(var(--pp-gut) * .5 - 40px),calc(50% - 700px));width:52px}
+.co-bb--orange{--len:58px;right:max(calc(var(--pp-gut) * .5 + 18px),calc(50% - 642px));width:36px}
+.co-pet{position:absolute;z-index:1;width:20px;height:28px;pointer-events:none}
+.co-pet svg{display:block;width:100%;height:100%}
+.co-pet--1{left:max(calc(var(--pp-gut) * .5 - 26px),calc(50% - 686px));top:404px}.co-pet--1 svg{transform:rotate(-38deg)}
+.co-pet--2{left:max(calc(var(--pp-gut) * .5 + 8px),calc(50% - 652px));top:452px;width:14px;height:20px}.co-pet--2 svg{transform:rotate(54deg)}
+.co-pet--3{left:max(calc(var(--pp-gut) * .5 - 34px),calc(50% - 694px));top:742px;width:16px;height:22px}.co-pet--3 svg{transform:rotate(112deg)}
+.co-pet--4{right:max(calc(var(--pp-gut) * .5 - 6px),calc(50% - 666px));top:596px;width:17px;height:24px}.co-pet--4 svg{transform:rotate(-118deg)}
+.co-pet--5{right:max(calc(var(--pp-gut) * .5 - 30px),calc(50% - 690px));top:650px;width:13px;height:18px}.co-pet--5 svg{transform:rotate(28deg)}
+
+/* ---------- title row and rail ---------- */
+.co-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;padding-top:28px}
+.co-h1{margin-top:12px}
+.co-rail{flex:none;display:flex;align-items:center;gap:10px;width:430px;max-width:100%;margin:0 0 12px;padding:0;list-style:none}
+.co-rs{display:flex;align-items:center;gap:8px;font:700 15px/1.2 var(--pp-sans);color:var(--pp-muted);white-space:nowrap}
+.co-rs-n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--pp-hair);font:800 14px/1 var(--pp-sans);color:var(--pp-orange-d)}
+.co-rs-n svg{display:none;width:15px;height:15px}
+.co-rs.is-on{color:var(--pp-navy)}
+.co-rs.is-on .co-rs-n{background:var(--pp-orange);color:#fff;box-shadow:0 4px 10px rgba(255,78,8,.35)}
+.co-rs.is-done{color:var(--pp-ink)}
+.co-rs.is-done .co-rs-n{background:#ffefe9;box-shadow:inset 0 0 0 1.5px var(--pp-orange)}
+.co-rs.is-done .co-rs-n svg{display:block}
+.co-rs.is-done .co-rs-n span{display:none}
+.co-rs-line{flex:1;min-width:14px;border-top:1.5px dashed var(--pp-hair)}
+.co-paid{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:0 0 9px;padding:0 16px 0 12px;border-radius:100px;background:#f0fdf4;box-shadow:inset 0 0 0 1px #16a34a;font:700 15px/1 var(--pp-sans);color:#166534;white-space:nowrap}
+.co-paid svg{flex:none;width:18px;height:18px}
+
+/* ---------- cards ---------- */
+.co-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,468px);gap:24px;align-items:start;margin-top:26px}
+.co-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.co-card{position:relative;min-width:0;padding:20px 22px 22px;background:#fff;border-radius:28px;box-shadow:0 0 0 1px rgba(240,228,222,.95),0 12px 40px rgba(14,25,45,.07)}
+.co-card--pay{box-shadow:0 0 0 1px rgba(240,228,222,.95),0 24px 70px rgba(14,25,45,.13)}
+.co-card-head{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.co-card-title{margin:0;font:800 22px/1.2 var(--pp-sans);letter-spacing:-.012em;color:var(--pp-navy)}
+.co-card-aside{margin:0 0 0 auto;font:500 13.5px/1.3 var(--pp-sans);color:var(--pp-muted);text-align:right}
+.co-card-aside b{font-weight:700;color:var(--pp-ink);white-space:nowrap}
+/* step number as a small gold bauble */
+.co-bn{position:relative;flex:none;display:grid;place-items:center;width:32px;height:32px;margin-top:6px;border-radius:50%;background:radial-gradient(circle at 64% 26%,#fff3c4 0,#f9d25a 34%,#d9a93a 74%,#a57c22 100%);box-shadow:0 5px 10px rgba(138,100,0,.26);font:800 15px/1 var(--pp-sans);color:var(--pp-navy)}
+.co-bn::before{content:"";position:absolute;left:50%;top:-5px;width:11px;height:7px;margin-left:-5.5px;border-radius:2.5px 2.5px 1px 1px;background:linear-gradient(90deg,#a89039,#f7df95 40%,#f9d25a 70%,#a07c22)}
+.co-bn::after{content:"";position:absolute;left:50%;top:-10px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;box-shadow:inset 0 0 0 1.4px #d9a93a}
+
+/* ---------- tier pills (the app's) ---------- */
+.co-pill{--h:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;height:var(--h);padding:0 calc(var(--h) * .42);border-radius:999px;white-space:nowrap;color:#fff;box-shadow:inset 0 -1px 0 rgba(255,255,255,.28),inset 0 1px 0 rgba(0,0,0,.14)}
+.co-pill i{font:italic 700 calc(var(--h) * .47)/1 var(--pp-serif);letter-spacing:-.03em;padding-right:.05em}
+.co-pill b{font:800 calc(var(--h) * .46)/1 var(--pp-sans);letter-spacing:-.02em}
+.co-pill--starter{background:radial-gradient(120% 95% at 45% -25%,rgba(125,205,145,.85),rgba(125,205,145,0) 62%),linear-gradient(165deg,#40915f 10%,#1f7148 90%)}
+.co-pill--starter i{color:#fffdf5}
+.co-pill--plus{background:radial-gradient(120% 95% at 40% -25%,rgba(2,165,195,.95),rgba(2,165,195,0) 62%),linear-gradient(165deg,#006fe2 10%,#0044fe 90%)}
+.co-pill--plus i{color:#c4f9ff}
+.co-pill--black{background:radial-gradient(110% 100% at 32% -30%,rgba(150,120,45,.95),rgba(150,120,45,0) 64%),linear-gradient(90deg,#272020,#0e0c18);box-shadow:inset 0 0 0 1px rgba(253,224,156,.5)}
+.co-pill--black i{color:#fff8f3}
+.co-pill--black b{background:linear-gradient(180deg,#fdd77c,#ffe3a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.co-pill--sm{--h:26px}
+
+/* ---------- 1 Choose: selectable tier rows ---------- */
+.co-tiers{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0;padding:0;border:0}
+.co-tier{position:relative;display:grid;grid-template-columns:128px minmax(0,1fr) auto 24px;grid-template-areas:"pill txt price radio";align-items:center;gap:4px 16px;min-height:64px;padding:7px 18px 7px 14px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1.5px #e9dfd9;cursor:pointer;transition:box-shadow .2s ease,background-color .2s ease}
+.co-tier:hover{box-shadow:inset 0 0 0 1.5px var(--pp-hair)}
+.co-tier.is-on{background:#fff4ee;box-shadow:inset 0 0 0 2px var(--pp-orange)}
+.co-tier:has(.co-in:focus-visible),.co-method:has(.co-in:focus-visible){outline:3px solid var(--pp-ring);outline-offset:3px}
+.co-in{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pp .co-in:focus-visible{outline:none}
+.co-tier .co-pill{grid-area:pill;justify-self:start}
+.co-tier-txt{grid-area:txt;min-width:0}
+.co-tier-t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:700 16px/1.25 var(--pp-sans);color:var(--pp-navy)}
+.co-tier-s{display:block;margin-top:2px;font:400 13.5px/1.35 var(--pp-sans);color:var(--pp-muted)}
+.co-most{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:100px;background:#0e0c18;font:800 10px/1 var(--pp-sans);letter-spacing:.09em;text-transform:uppercase;color:#fdd77c;white-space:nowrap}
+.co-price{grid-area:price;display:flex;flex-direction:column;align-items:flex-end;gap:4px;white-space:nowrap}
+.co-was{display:flex;align-items:center;gap:8px;font:500 13px/1 var(--pp-sans);color:var(--pp-muted)}
+.co-was s{text-decoration-thickness:1.5px}
+.co-now{font:800 20px/1 var(--pp-sans);letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:var(--pp-navy)}
+.co-now small{margin-left:2px;font:500 13px/1 var(--pp-sans);letter-spacing:0;color:var(--pp-muted)}
+/* gold gift tag for the saving */
+.co-off{position:relative;display:inline-flex;align-items:center;height:22px;padding:0 8px 0 17px;border-radius:0 5px 5px 0;background:linear-gradient(180deg,#fff0bd,#f9d25a);clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);font:800 11.5px/1 var(--pp-sans);letter-spacing:.01em;color:var(--pp-navy)}
+.co-off::before{content:"";position:absolute;left:8px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#8a6400}
+.co-radio{grid-area:radio;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #b9aaa2;color:#fff;transition:background-color .2s ease,box-shadow .2s ease}
+.co-radio::after{content:"";width:11px;height:6.5px;margin-top:-2px;border-left:2.6px solid #fff;border-bottom:2.6px solid #fff;border-radius:1px;transform:rotate(-45deg);opacity:0}
+.is-on > .co-radio{background:var(--pp-orange-d);box-shadow:none}
+.is-on > .co-radio::after{opacity:1}
+
+/* ---------- 2 Review: coin banner + bill table (the app's bill summary) ---------- */
+.co-coin{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:100px;padding:12px 168px 13px 22px;border-radius:20px;color:#fff;background:radial-gradient(70% 90% at 46% -34%,rgba(243,71,13,.75),rgba(243,71,13,0) 70%),linear-gradient(180deg,#da6146 0%,#bc4744 25%,#a4475c 47%,#8c4774 68%,#70468f 100%)}
+.co-coin::before{content:"";position:absolute;right:-70px;top:50%;width:330px;height:330px;margin-top:-165px;border-radius:50%;background:repeating-conic-gradient(from 4deg,rgba(255,255,255,.1) 0 9deg,rgba(255,255,255,0) 9deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 22%,transparent 68%);mask-image:radial-gradient(circle,#000 22%,transparent 68%)}
+.co-coin > *{position:relative}
+.co-coin > .pp-sr{position:absolute;margin:0}
+.co-coin-eye{padding:5px 11px;border-radius:100px;background:rgba(60,10,40,.34);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.85);font:800 10.5px/1 var(--pp-sans);letter-spacing:.15em;text-transform:uppercase}
+.co-coin-big{margin:3px 0 0;font:800 34px/1 var(--pp-sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(60,10,40,.35)}
+.co-coin-big i{margin-left:.12em;font:italic 700 .7em/1 var(--pp-serif);letter-spacing:-.02em}
+.co-coin-big span{font-weight:500;font-size:.68em;letter-spacing:-.01em}
+.co-coin-sub{margin:0;font:500 14px/1.3 var(--pp-sans);color:#fff}
+.co-coin-img{position:absolute;right:28px;top:50%;width:112px;height:auto;margin-top:-53px;transform:rotate(8deg);filter:drop-shadow(0 10px 14px rgba(60,10,40,.45))}
+.co-bill{margin:12px 0 0;border:1px solid #ffd3c2;border-radius:16px;background:linear-gradient(180deg,#fffefd,#fff2ed);overflow:hidden}
+.co-bill-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 18px;padding:8px 0;font:500 15px/1.35 var(--pp-sans);color:var(--pp-ink)}
+.co-bill-row + .co-bill-row{border-top:1.5px dashed #ffd0b8}
+.co-bill-row dt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.co-bill-row dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.co-bill-row dd s{color:var(--pp-muted);text-decoration-thickness:1.5px}
+.co-bill-row .co-minus{color:#166534}
+.co-bill .co-bill-total{margin:0;padding:12px 18px;border-top:1.5px dashed #ffd0b8;background:linear-gradient(180deg,#ffeee6,#ffe4d9);font:800 17px/1.3 var(--pp-sans);color:var(--pp-navy)}
+.co-bill-total dd{font:800 22px/1 var(--pp-sans);letter-spacing:-.015em}
+
+/* ---------- 3 Pay ---------- */
+.co-payform{margin:0}
+.co-methods{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0;padding:0;border:0}
+.co-legend{float:left;width:100%;margin:0 0 10px;padding:0;font:600 13px/1 var(--pp-sans);color:var(--pp-ink)}
+.co-method{position:relative;clear:both;display:flex;align-items:center;gap:14px;min-height:56px;padding:7px 18px 7px 8px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px #e9dfd9;cursor:pointer;transition:box-shadow .2s ease,background-color .2s ease}
+.co-method:hover{box-shadow:inset 0 0 0 1.5px var(--pp-hair)}
+.co-method.is-on{background:#fff4ee;box-shadow:inset 0 0 0 2px var(--pp-orange)}
+.co-methods.is-err .co-method{box-shadow:inset 0 0 0 1.5px #dc2626}
+.co-slot{flex:none;display:grid;place-items:center;width:62px;height:42px;border:1.5px dashed #cdbdb3;border-radius:11px;background:#fbf7f4;font:700 9.5px/1 var(--pp-sans);letter-spacing:.14em;text-transform:uppercase;color:#6f6878}
+.co-method-name{flex:1;min-width:0;font:700 15.5px/1.2 var(--pp-sans);color:var(--pp-navy)}
+.co-err{display:flex;align-items:flex-start;gap:6px;margin:10px 0 0;font:600 13.5px/1.4 var(--pp-sans);color:#b91c1c}
+.co-err svg{flex:none;width:17px;height:17px;margin-top:1px}
+.co-know{display:flex;flex-direction:column;gap:8px;margin:14px 0 0;padding:12px 16px;border-radius:16px;background:var(--pp-warm);list-style:none}
+.co-know li{display:flex;align-items:center;gap:10px;font:500 14.5px/1.35 var(--pp-sans);color:var(--pp-ink)}
+.co-know svg{flex:none;width:18px;height:18px;color:var(--pp-orange-t)}
+.co-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:16px 2px 0}
+.co-total-l{font:700 16px/1.2 var(--pp-sans);color:var(--pp-navy)}
+.co-total-v{font:800 32px/1 var(--pp-sans);letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--pp-navy);white-space:nowrap}
+.co-pay{height:58px;margin-top:12px;font-size:19px}
+.co-pay[aria-busy="true"]{cursor:progress}
+.co-payarrow{flex:none;width:24px;height:24px}
+.co-spin{flex:none;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff}
+.co-after{display:flex;align-items:center;justify-content:center;gap:8px;min-height:26px;margin:12px 0 0;font:600 14px/1.35 var(--pp-sans);color:var(--pp-ink);text-align:center;text-wrap:balance}
+.co-after img{flex:none;width:26px;height:auto}
+.co-fine{margin:8px 0 0;font:400 13px/1.5 var(--pp-sans);color:var(--pp-muted);text-align:center;text-wrap:balance}
+.co-a{font-weight:600;color:var(--pp-orange-t);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- footer line ---------- */
+.co-foot{display:flex;flex-direction:column;gap:6px;padding:0 22px}
+.co-foot p{margin:0;font:400 13px/1.7 var(--pp-sans);color:var(--pp-muted)}
+.co-foot--done{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:20px;padding:0 6px}
+.co-proto{display:flex;align-items:center;gap:8px}
+.co-proto b{display:inline-flex;align-items:center;height:22px;padding:0 9px;border:1px dashed var(--pp-orange);border-radius:100px;background:#fff;font:700 11.5px/1 var(--pp-sans);color:var(--pp-orange-t)}
+
+/* ---------- confirmation: the gift ---------- */
+.co-gift{--pt:62px;--pb:58px;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:56px;align-items:center;margin-top:26px;padding:var(--pt) 72px var(--pb) 56px;border-radius:32px;color:#fff;background:radial-gradient(46% 62% at 28% 58%,rgba(249,210,90,.22),rgba(249,210,90,0) 70%),radial-gradient(50% 60% at 100% -10%,rgba(255,78,8,.26),rgba(255,78,8,0) 70%),linear-gradient(165deg,#12402e 0%,#0c2a20 54%,#12402e 100%);box-shadow:inset 0 0 0 1px rgba(249,210,90,.3),0 24px 70px rgba(12,42,32,.26)}
+.co-paper{position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none}
+.co-burst{position:absolute;width:132px;height:132px;fill:none;stroke-linecap:round;pointer-events:none}
+.co-burst--a{left:-30px;top:-26px;opacity:.5}
+.co-burst--b{right:-34px;bottom:-30px;width:150px;height:150px;opacity:.42}
+.co-fall{position:absolute;width:20px;height:28px;pointer-events:none}
+.co-fall svg{display:block;width:100%;height:100%}
+.co-fall--1{left:5%;top:44%}.co-fall--1 svg{transform:rotate(-38deg)}
+.co-fall--2{left:47%;top:11%;width:15px;height:21px}.co-fall--2 svg{transform:rotate(52deg)}
+.co-fall--3{left:8%;bottom:26px;width:14px;height:20px}.co-fall--3 svg{transform:rotate(118deg)}
+.co-fall--4{left:49.5%;bottom:34px;width:17px;height:24px}.co-fall--4 svg{transform:rotate(-112deg)}
+.co-fall--5{right:5%;top:9%;width:13px;height:18px}.co-fall--5 svg{transform:rotate(24deg)}
+.co-gift-l{position:relative;align-self:stretch;display:flex;align-items:flex-start;justify-content:center;padding-top:76px}
+.co-rib{position:absolute;left:50%;top:calc(-1 * var(--pt));bottom:calc(-1 * var(--pb));width:26px;margin-left:-13px;background:linear-gradient(90deg,#c79a30,#f7df95 28%,#f9d25a 58%,#c79a30);box-shadow:0 0 16px rgba(0,0,0,.28)}
+.co-bow{position:absolute;left:50%;top:-22px;width:132px;height:92px;margin-left:-66px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.co-tagwrap{position:relative;width:min(100%,476px);transform:rotate(-2.5deg);transform-origin:50% -46px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42))}
+.co-string{position:absolute;left:50%;top:-50px;z-index:1;width:2px;height:82px;margin-left:-1px;border-radius:2px;background:linear-gradient(180deg,#d9a93a,#f9d25a 60%,#b88a22)}
+.co-tag{position:relative;display:flex;flex-direction:column;align-items:center;padding:62px 32px 30px;border-radius:26px;background:linear-gradient(180deg,#fff7e0 0%,#fde9a6 48%,#f9d25a 100%);clip-path:polygon(52px 0,calc(100% - 52px) 0,100% 52px,100% 100%,0 100%,0 52px);color:var(--pp-navy);text-align:center}
+.co-tag::before{content:"";position:absolute;left:50%;top:20px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#0c2a20;box-shadow:0 0 0 3px #d9a93a}
+.co-tag-title{margin:16px 0 0;font:800 34px/1.15 var(--pp-sans);letter-spacing:-.02em;color:var(--pp-navy)}
+.co-tag-title .pp-serif{display:block;margin-top:2px;font-size:40px;line-height:1.22;letter-spacing:0;color:#ad3200}
+.pp .co-tag-title:focus-visible{outline:none}
+.co-tag-credits{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:16px;padding:12px 0;border-top:1.5px dashed rgba(138,100,0,.55);border-bottom:1.5px dashed rgba(138,100,0,.55)}
+.co-tag-coin{flex:none;width:72px;height:auto;filter:drop-shadow(0 6px 8px rgba(138,60,0,.3))}
+.co-tag-num{font:800 60px/1 var(--pp-sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.co-tag-unit{font:700 19px/1.12 var(--pp-sans);text-align:left}
+.co-tag-unit i{display:block;font:italic 700 20px/1.12 var(--pp-serif)}
+.co-tag-line{margin:16px 0 0;font:600 16.5px/1.4 var(--pp-sans);color:var(--pp-navy);text-wrap:balance}
+.co-gift-r{position:relative;z-index:1;min-width:0}
+.co-gift-r::before{content:"";position:absolute;inset:-44px -64px -40px -56px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(12,42,32,.94) 55%,rgba(12,42,32,0))}
+.co-next-h{margin:0;font:800 30px/1.2 var(--pp-sans);letter-spacing:-.02em;color:#fff}
+.co-next-h .pp-serif{font-size:1.06em;letter-spacing:0;color:var(--pp-gold-l)}
+.co-next{display:flex;flex-direction:column;gap:16px;margin:22px 0 0;padding:0;list-style:none}
+.co-next li{display:flex;align-items:center;gap:14px;font:600 17px/1.35 var(--pp-sans);color:#fff}
+.co-next .co-bn{box-shadow:0 5px 12px rgba(0,0,0,.35)}
+.co-done-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:30px}
+.co-restart{min-height:44px;padding:0 4px;border:0;background:none;font:600 15px/1 var(--pp-sans);color:var(--pp-cream);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.co-btnarrow{flex:none;width:20px;height:20px}
+/* receipt strip */
+.co-receipt{display:grid;grid-template-columns:1.5fr .8fr 1.1fr 1.5fr;margin:22px 0 0;border:1px solid #ffd3c2;border-radius:20px;background:linear-gradient(180deg,#fffefd,#fff2ed)}
+.co-rc{display:flex;flex-direction:column;gap:9px;min-width:0;padding:16px 22px 17px}
+.co-rc + .co-rc{border-left:1.5px dashed #ffd0b8}
+.co-rc dt{font:700 11.5px/1 var(--pp-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pp-muted)}
+.co-rc dt{display:flex;align-items:center;gap:8px;min-height:18px}
+.co-rc dd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:26px;margin:0;font:700 16px/1.3 var(--pp-sans);color:var(--pp-navy)}
+.co-rc dd span.co-rc-s{font-weight:500;font-size:14px;color:var(--pp-muted)}
+
+/* ---------- responsive (container queries) ---------- */
+@container co (max-width:1180px){
+  .co-bb--orange{display:none}
+  .co-grid{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:22px}
+  .co-tier{grid-template-columns:118px minmax(0,1fr) auto 24px;gap:4px 12px}
+  .co-gift{padding-left:36px;padding-right:44px;column-gap:36px}
+}
+@container co (max-width:1140px){
+  .co-grid{grid-template-columns:minmax(0,1fr)}
+  .co-tier{grid-template-columns:128px minmax(0,1fr) auto 24px;gap:4px 16px}
+}
+@container co (max-width:1040px){
+  .co-bb,.co-pet{display:none}
+}
+@container co (max-width:940px){
+  .co-top{flex-direction:column;align-items:flex-start;padding-top:32px}
+  .co-rail{width:100%;max-width:460px;margin-bottom:0}
+  .co-grid{margin-top:24px}
+  .co-gift{grid-template-columns:minmax(0,1fr);row-gap:36px;--pb:40px}
+  .co-rib{bottom:60px}
+  .co-fall--1,.co-fall--2,.co-fall--4{display:none}
+  .co-gift-r::before{inset:-26px -30px -20px}
+  .co-receipt{grid-template-columns:1fr 1fr}
+  .co-rc:nth-child(3){border-left:0}
+  .co-rc:nth-child(n+3){border-top:1.5px dashed #ffd0b8}
+}
+@container co (max-width:560px){
+  .co-ribbon{font-size:12px;gap:6px;height:34px}
+  .co-ribbon .pp-serif{font-size:13px}
+  .co-head-in{height:64px}
+  .co-logo img{height:30px}
+  .co-back{padding:0 14px 0 10px;font-size:14px;gap:6px}
+  .co-top{padding-top:26px;gap:18px}
+  .co-h1{margin-top:12px}
+  .co-bb--gold{display:block;--len:22px;right:22px;width:34px}
+  .co-rail{gap:6px}
+  .co-rs{font-size:14px;gap:6px}
+  .co-rs-n{width:28px;height:28px;font-size:13px}
+  .co-grid{margin-top:22px;gap:16px}
+  .co-col{gap:16px}
+  .co-card{padding:18px 14px 16px;border-radius:24px}
+  .co-card-head{flex-wrap:wrap;gap:4px 12px;margin-bottom:14px;padding:0 4px}
+  .co-card-title{font-size:20px}
+  .co-card-aside{flex-basis:100%;margin:0;padding-left:44px;text-align:left}
+  .co-tier{grid-template-columns:auto minmax(0,1fr) 24px;grid-template-areas:"pill price radio" "txt txt txt";gap:9px 12px;padding:12px 14px 13px 12px;border-radius:20px}
+  .co-pill{--h:32px}
+  .co-pill--sm{--h:24px}
+  .co-price{justify-self:end}
+  .co-now{font-size:18px}
+  .co-tier-t{font-size:15px}
+  .co-bill-row dt .co-pill{display:none}
+  .co-foot{padding:0 6px}
+  .co-coin{min-height:108px;padding:14px 112px 15px 16px;border-radius:18px}
+  .co-coin-big{font-size:30px}
+  .co-coin-img{right:8px;width:104px;margin-top:-49px}
+  .co-bill-row{margin:0 14px;font-size:14.5px}
+  .co-bill .co-bill-total{padding:13px 14px;font-size:16px}
+  .co-bill-total dd{font-size:20px}
+  .co-method{padding-right:14px}
+  .co-total-v{font-size:28px}
+  .co-pay{height:56px;font-size:18px}
+  .co-after span{max-width:232px}
+  .co-proto{align-items:flex-start}
+  .co-gift{--pt:34px;--pb:30px;margin-top:20px;padding:var(--pt) 16px var(--pb);border-radius:26px;row-gap:30px}
+  .co-gift-l{padding:66px 9px 0}
+  .co-bow{top:-18px;width:112px;height:78px;margin-left:-56px}
+  .co-string{top:-42px;height:72px}
+  .co-tagwrap{transform:rotate(-1.5deg)}
+  .co-tag{padding:54px 16px 22px;border-radius:22px;clip-path:polygon(40px 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%,0 40px)}
+  .co-tag::before{top:16px;width:20px;height:20px;margin-left:-10px}
+  .co-tag-title{font-size:26px}
+  .co-tag-title .pp-serif{font-size:29px}
+  .co-tag-coin{width:54px}
+  .co-tag-num{font-size:44px}
+  .co-tag-unit{font-size:16px}
+  .co-tag-unit i{font-size:17px}
+  .co-tag-line{font-size:15px}
+  .co-gift-r{padding:0 6px}
+  .co-next-h{font-size:26px}
+  .co-next{gap:14px;margin-top:18px}
+  .co-next li{font-size:16px}
+  .co-done-actions{margin-top:24px}
+  .co-done-actions .pp-btn{width:100%}
+  .co-restart{margin:0 auto}
+  .co-receipt{grid-template-columns:1fr;border-radius:18px}
+  .co-rc{gap:6px;padding:12px 16px 13px}
+  .co-rc dd{min-height:0}
+  .co-rc + .co-rc{border-left:0;border-top:1.5px dashed #ffd0b8}
+}
+@container co (max-width:350px){
+  .co-ribbon{font-size:10.5px;gap:4px;padding:0 6px}
+  .co-ribbon .pp-serif{font-size:11.5px}
+  .co-ribbon svg{display:none}
+  .co-back{padding:0 11px 0 8px;font-size:13px}
+  .co-logo img{height:27px}
+  .co-was .co-off{display:none}
+  .co-slot{width:50px}
+  .co-method-name{font-size:14px}
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .co-bb{animation:coSway 2.8s cubic-bezier(.3,.1,.3,1) 1 both}
+  .co-bb--orange{animation-delay:.25s}
+  @keyframes coSway{0%{transform:rotate(4deg)}35%{transform:rotate(-2.6deg)}65%{transform:rotate(1.4deg)}100%{transform:none}}
+  .co-spin{animation:coSpin .8s linear infinite}
+  @keyframes coSpin{to{transform:rotate(360deg)}}
+  .co-tagwrap{animation:coTag 1.5s cubic-bezier(.3,.1,.3,1) 1 both}
+  @keyframes coTag{0%{transform:rotate(7deg)}40%{transform:rotate(-5deg)}72%{transform:rotate(-1deg)}100%{transform:rotate(-2.5deg)}}
+  .co-fall{animation:coFall .8s var(--pp-ease) .15s both}
+  .co-fall--2{animation-delay:.22s}.co-fall--3{animation-delay:.1s}.co-fall--4{animation-delay:.28s}.co-fall--5{animation-delay:.18s}
+  @keyframes coFall{from{transform:translateY(-70px) rotate(-60deg)}to{transform:none}}
+  .co-gift-r{animation:coIn .6s var(--pp-ease) .1s both}
+  @keyframes coIn{from{transform:translateY(14px)}to{transform:none}}
+}
+</style>
+</helmet>
+<div class="pp co-root" ref="{{ rootRef }}">
+<svg class="co-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<g id="co-g"><path d="M2.88 11.64C-5.12 3.63 5.02 -2.37 15.54 1.91C7.65 4.58 5.6 8.27 4.84 11.01C4.6 11.9 3.53 12.3 2.88 11.64Z"/><path d="M10.59 12.59C12.78 12.59 14.56 14.37 14.56 16.56C14.56 17.61 14.15 18.56 13.49 19.27C13.12 19.65 12.86 20.15 12.9 20.68L13.3 26.17C13.36 27.04 12.67 27.78 11.81 27.78H9.46C8.59 27.78 7.91 27.03 7.97 26.17L8.38 20.78C8.42 20.24 8.14 19.72 7.76 19.33C7.06 18.62 6.63 17.64 6.63 16.56C6.63 14.37 8.4 12.59 10.59 12.59Z"/><path d="M18.15 18.29C18.42 4.88 7.84 1.36 3.63 1.36C23.42 -5.14 32.26 13.5 19.79 19.47C19 19.85 18.13 19.18 18.15 18.29Z"/></g>
+<path id="co-pet" d="M0 0C-1.2-7-2.5-12-8-18C-15-25.5-15-37-6.5-41C-2.5-42.8 2.5-42.8 6.5-41C15-37 15-25.5 8-18C2.5-12 1.2-7 0 0Z"/><path id="co-tick" d="M5 12.5l4.5 4.5L19 7.5"/><path id="co-left" d="M19 12H5.5M11 6.5L5.5 12l5.5 5.5"/>
+<pattern id="co-paper" width="72" height="72" patternUnits="userSpaceOnUse"><g fill="#ece9ba" fill-opacity=".16"><use href="#co-g" transform="translate(9 8) scale(.72)"/><use href="#co-g" transform="translate(45 44) rotate(-18 9 10) scale(.72)"/></g><path fill="#f9d25a" fill-opacity=".8" d="M52 6c.4 3.8 2.2 5.6 6 6-3.8.4-5.6 2.2-6 6-.4-3.8-2.2-5.6-6-6 3.8-.4 5.6-2.2 6-6Z"/><circle cx="17" cy="53" r="1.8" fill="#f9d25a" fill-opacity=".45"/></pattern>
+<radialGradient id="co-b-gold" cx="64%" cy="28%" r="80%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#f9d25a"/><stop offset=".72" stop-color="#d9a93a"/><stop offset="1" stop-color="#9a7420"/></radialGradient>
+<radialGradient id="co-b-orange" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#ffc09c"/><stop offset=".3" stop-color="#ff6a30"/><stop offset=".62" stop-color="#ff4e08"/><stop offset="1" stop-color="#b92f00"/></radialGradient>
+<linearGradient id="co-cap" x1="0" x2="1"><stop offset="0" stop-color="#a89039"/><stop offset=".35" stop-color="#f7df95"/><stop offset=".7" stop-color="#f9d25a"/><stop offset="1" stop-color="#a07c22"/></linearGradient>
+</defs></svg>
+
+<p class="co-ribbon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.5 16.5 11.2 24 12C16.5 12.8 12.8 16.5 12 24C11.2 16.5 7.5 12.8 0 12C7.5 11.2 11.2 7.5 12 0Z"/></svg><span class="pp-serif">Zwaye Nwel</span><i aria-hidden="true">·</i><span>Founding membership</span><i aria-hidden="true">·</i><span>pre-sale</span></p>
+
+<header class="co-head">
+<div class="pp-wrap co-head-in">
+<a class="co-logo" href="Main.dc.html"><img src="/_blob/25ee60e909b6b6f55a66f6071609aad7" alt="PassPrivé"></a>
+<a class="co-back" href="Main.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#co-left"/></svg><span>Back to the page</span></a>
+</div>
+</header>
+
+<main class="co-main">
+<sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ true }}">
+<div class="co-bb co-bb--orange" aria-hidden="true"><svg viewBox="0 0 100 120"><circle cx="50" cy="7" r="5" fill="none" stroke="#d9a93a" stroke-width="2.4"/><rect x="40" y="11" width="20" height="13" rx="3" fill="url(#co-cap)"/><circle cx="50" cy="70" r="46" fill="url(#co-b-orange)"/><g transform="translate(31 49.4) scale(1.487)"><use href="#co-g" fill="#fff"/></g><ellipse cx="32" cy="50" rx="6" ry="13" transform="rotate(32 32 50)" fill="#fff" fill-opacity=".3"/></svg></div>
+<div class="co-bb co-bb--gold" aria-hidden="true"><svg viewBox="0 0 100 120"><circle cx="50" cy="7" r="5" fill="none" stroke="#d9a93a" stroke-width="2.4"/><rect x="40" y="11" width="20" height="13" rx="3" fill="url(#co-cap)"/><circle cx="50" cy="70" r="46" fill="url(#co-b-gold)"/><g transform="translate(31.8 50.6) scale(1.487)"><use href="#co-g" fill="#000" fill-opacity=".18"/></g><g transform="translate(31 49.4) scale(1.487)"><use href="#co-g" fill="#0e192d"/></g><ellipse cx="70" cy="50" rx="7" ry="14" transform="rotate(-32 70 50)" fill="#fff" fill-opacity=".38"/></svg></div>
+<span class="co-pet co-pet--1" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#co-pet" fill="#ee3a12"/></svg></span>
+<span class="co-pet co-pet--2" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#co-pet" fill="#ff7a4d"/></svg></span>
+<span class="co-pet co-pet--3" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#co-pet" fill="#ff7a4d"/></svg></span>
+<span class="co-pet co-pet--4" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#co-pet" fill="#ee3a12"/></svg></span>
+<span class="co-pet co-pet--5" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#co-pet" fill="#ff7a4d"/></svg></span>
+</sc-if>
+
+<div class="pp-wrap co-body">
+<div class="co-top">
+<sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ true }}">
+<div class="co-top-l">
+<p class="pp-kicker">Founding membership · pre-sale</p>
+<h1 class="pp-h2 co-h1">Pay today.<span class="pp-serif">100% back in Privé Credits.</span></h1>
+</div>
+</sc-if>
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<p class="co-paid" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#co-tick"/></svg><span data-co="paidchip">Payment received · MUR {{ t.now }}</span></p>
+</sc-if>
+<ol class="co-rail" aria-label="Checkout steps">
+<li class="co-rs {{ r1 }}"><span class="co-rs-n"><span>1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#co-tick"/></svg></span>Choose</li>
+<li class="co-rs-line" aria-hidden="true"></li>
+<li class="co-rs {{ r2 }}"><span class="co-rs-n"><span>2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#co-tick"/></svg></span>Review</li>
+<li class="co-rs-line" aria-hidden="true"></li>
+<li class="co-rs {{ r3 }}"><span class="co-rs-n"><span>3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#co-tick"/></svg></span>Pay</li>
+</ol>
+</div>
+
+<sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ true }}">
+<div class="co-grid">
+<div class="co-col">
+
+<section class="co-card" aria-labelledby="co-h-choose">
+<div class="co-card-head"><span class="co-bn" aria-hidden="true">1</span><h2 class="co-card-title" id="co-h-choose">Choose your tier</h2></div>
+<fieldset class="co-tiers">
+<legend class="pp-sr">Founding membership tier</legend>
+<label class="co-tier {{ clsStarter }}" for="co-t-starter" data-tier="starter">
+<input class="co-in" type="radio" name="co-tier" id="co-t-starter" value="starter" checked="{{ isStarter }}" onChange="{{ pickStarter }}">
+<span class="co-pill co-pill--starter"><i>Privé</i><b>Starter</b></span>
+<span class="co-tier-txt"><span class="co-tier-t">10 deal reveals a month</span><span class="co-tier-s">0.5% cashback</span></span>
+<span class="co-price"><span class="co-now">MUR 100</span></span>
+<span class="co-radio" aria-hidden="true"></span>
+</label>
+<label class="co-tier {{ clsPlus }}" for="co-t-plus" data-tier="plus">
+<input class="co-in" type="radio" name="co-tier" id="co-t-plus" value="plus" checked="{{ isPlus }}" onChange="{{ pickPlus }}">
+<span class="co-pill co-pill--plus"><i>Privé</i><b>Plus</b></span>
+<span class="co-tier-txt"><span class="co-tier-t">50 deal reveals a month</span><span class="co-tier-s">1.5% cashback (3x)</span></span>
+<span class="co-price"><span class="co-was"><span class="pp-sr">Was </span><s>MUR 8,000</s><span class="co-off">50% off</span></span><span class="co-now">MUR 4,000<small>/yr</small></span></span>
+<span class="co-radio" aria-hidden="true"></span>
+</label>
+<label class="co-tier {{ clsBlack }}" for="co-t-black" data-tier="black">
+<input class="co-in" type="radio" name="co-tier" id="co-t-black" value="black" checked="{{ isBlack }}" onChange="{{ pickBlack }}">
+<span class="co-pill co-pill--black"><i>Privé</i><b>Black</b></span>
+<span class="co-tier-txt"><span class="co-tier-t">Unlimited deal reveals<span class="co-most">Most perks</span></span><span class="co-tier-s">3% cashback (6x) · events · 1+1 offers</span></span>
+<span class="co-price"><span class="co-was"><span class="pp-sr">Was </span><s>MUR 14,000</s><span class="co-off">50% off</span></span><span class="co-now">MUR 7,000<small>/yr</small></span></span>
+<span class="co-radio" aria-hidden="true"></span>
+</label>
+</fieldset>
+</section>
+
+<section class="co-card" aria-labelledby="co-h-review">
+<div class="co-card-head"><span class="co-bn" aria-hidden="true">2</span><h2 class="co-card-title" id="co-h-review">Review your order</h2><p class="co-card-aside">Buying as <b>+230 5XXX XX45</b></p></div>
+<div class="co-coin" data-co="credits">
+<p class="pp-sr" data-co="credits-sr">{{ t.credits }} Privé Credits back at launch</p>
+<span class="co-coin-eye" aria-hidden="true">100% back at launch</span>
+<p class="co-coin-big" aria-hidden="true">{{ t.credits }}<i>Privé</i><span>Credits</span></p>
+<p class="co-coin-sub">1 credit = MUR 1</p>
+<img class="co-coin-img" src="/_blob/5339564ee3e5e5fa1c7a797c406c5ce7" alt="">
+</div>
+<dl class="co-bill">
+<div class="co-bill-row"><dt><span class="co-pill co-pill--sm {{ t.pill }}"><i>Privé</i><b>{{ t.word }}</b></span><span>Privé {{ t.word }} · founding membership</span></dt>
+<sc-if value="{{ hasWas }}" hint-placeholder-val="{{ true }}"><dd data-co="was"><s>MUR {{ t.was }}</s></dd></sc-if>
+<sc-if value="{{ noWas }}" hint-placeholder-val="{{ false }}"><dd data-co="was">MUR {{ t.now }}</dd></sc-if>
+</div>
+<sc-if value="{{ hasWas }}" hint-placeholder-val="{{ true }}">
+<div class="co-bill-row"><dt>Founding price<span class="co-off">50% off</span></dt><dd class="co-minus" data-co="save">− MUR {{ t.save }}</dd></div>
+</sc-if>
+<div class="co-bill-row co-bill-total"><dt>To be paid today</dt><dd data-co="total">MUR {{ t.now }}</dd></div>
+</dl>
+</section>
+
+</div>
+
+<div class="co-col">
+<section class="co-card co-card--pay" aria-labelledby="co-h-pay">
+<div class="co-card-head"><span class="co-bn" aria-hidden="true">3</span><h2 class="co-card-title" id="co-h-pay">Pay</h2></div>
+<form class="co-payform" onSubmit="{{ pay }}" novalidate>
+<fieldset class="co-methods {{ methodsCls }}">
+<legend class="co-legend">Pay with</legend>
+<label class="co-method {{ clsM1 }}" for="co-m-1" data-method="1">
+<input class="co-in" type="radio" name="co-method" id="co-m-1" value="1" checked="{{ m1 }}" onChange="{{ pickM1 }}">
+<span class="co-slot" aria-hidden="true">Logo</span><span class="co-method-name"><span class="pp-ph">[PAYMENT METHOD 1]</span></span>
+<span class="co-radio" aria-hidden="true"></span>
+</label>
+<label class="co-method {{ clsM2 }}" for="co-m-2" data-method="2">
+<input class="co-in" type="radio" name="co-method" id="co-m-2" value="2" checked="{{ m2 }}" onChange="{{ pickM2 }}">
+<span class="co-slot" aria-hidden="true">Logo</span><span class="co-method-name"><span class="pp-ph">[PAYMENT METHOD 2]</span></span>
+<span class="co-radio" aria-hidden="true"></span>
+</label>
+<label class="co-method {{ clsM3 }}" for="co-m-3" data-method="3">
+<input class="co-in" type="radio" name="co-method" id="co-m-3" value="3" checked="{{ m3 }}" onChange="{{ pickM3 }}">
+<span class="co-slot" aria-hidden="true">Logo</span><span class="co-method-name"><span class="pp-ph">[PAYMENT METHOD 3]</span></span>
+<span class="co-radio" aria-hidden="true"></span>
+</label>
+</fieldset>
+<sc-if value="{{ errMethod }}" hint-placeholder-val="{{ false }}">
+<p class="co-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.2"/></svg><span data-co="err">Choose how you'd like to pay.</span></p>
+</sc-if>
+<ul class="co-know" aria-label="Good to know">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v4M16 3v4M3.5 10.5h17"/></svg>12 months, starting on launch day</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 12a7.8 7.8 0 1 0 2.5-5.7"/><path d="M4 4.6v4.2h4.2"/></svg><span class="pp-ph">[REFUND POLICY]</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5L6 19z"/><path d="M9.3 8.5h5.4M9.3 12.5h5.4"/></svg><span>Prices include VAT <span class="pp-ph">[CONFIRM]</span></span></li>
+</ul>
+<p class="co-total"><span class="co-total-l">Total today</span><span class="co-total-v" data-co="paytotal">MUR {{ t.now }}</span></p>
+<button type="submit" class="pp-btn pp-btn--full co-pay" aria-busy="{{ paying }}" data-co="pay">
+<sc-if value="{{ notPaying }}" hint-placeholder-val="{{ true }}"><span data-co="paylabel">Pay MUR {{ t.now }}</span><svg class="co-payarrow" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M7.5 12h8.6M12.6 8.2l3.8 3.8-3.8 3.8" fill="none" stroke="#e24400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+<sc-if value="{{ paying }}" hint-placeholder-val="{{ false }}"><span class="co-spin" aria-hidden="true"></span><span>Processing…</span></sc-if>
+</button>
+<sc-if value="{{ notPaying }}" hint-placeholder-val="{{ true }}">
+<p class="co-after"><img src="/_blob/5339564ee3e5e5fa1c7a797c406c5ce7" alt=""><span data-co="after">Comes back as {{ t.credits }} Privé Credits on launch day.</span></p>
+</sc-if>
+<sc-if value="{{ paying }}" hint-placeholder-val="{{ false }}">
+<p class="co-after" role="status">Don't close this window.</p>
+</sc-if>
+<p class="co-fine">By paying you agree to the <a class="co-a" href="#co-legal">Terms</a> and <a class="co-a" href="#co-legal">Privacy Notice</a>.</p>
+</form>
+</section>
+<footer class="co-foot" id="co-legal">
+<p>Sold by <span class="pp-ph">[LEGAL NAME]</span> · BRN <span class="pp-ph">[BRN]</span> · <span class="pp-ph">[TERMS]</span> · <span class="pp-ph">[PRIVACY NOTICE]</span></p>
+<p class="co-proto"><b>Prototype</b><span>No payment is taken. Pick any method.</span></p>
+</footer>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<section class="co-gift pp-on-dark" aria-labelledby="co-h-done" data-co="done">
+<svg class="co-paper" aria-hidden="true"><rect width="100%" height="100%" fill="url(#co-paper)"/></svg>
+<svg class="co-burst co-burst--a" viewBox="-64 -64 128 128" aria-hidden="true"><path stroke="#f9d25a" stroke-width="2.4" d="M0 -16L0 -50M12.5 -10L39.1 -31.2M15.6 3.6L48.7 11.1M6.9 14.4L21.7 45M-6.9 14.4L-21.7 45M-15.6 3.6L-48.7 11.1M-12.5 -10L-39.1 -31.2"/><path stroke="#ffa582" stroke-width="1.6" d="M9.5 -19.8L16.5 -34.2M21.4 -4.9L37 -8.5M17.2 13.7L29.7 23.7M0 22L0 38M-17.2 13.7L-29.7 23.7M-21.4 -4.9L-37 -8.5M-9.5 -19.8L-16.5 -34.2"/><g fill="#f9d25a" stroke="none"><circle cx="0" cy="-60" r="2"/><circle cx="46.9" cy="-37.4" r="2"/><circle cx="58.5" cy="13.4" r="2"/><circle cx="26" cy="54.1" r="2"/><circle cx="-26" cy="54.1" r="2"/><circle cx="-58.5" cy="13.4" r="2"/><circle cx="-46.9" cy="-37.4" r="2"/></g></svg>
+<svg class="co-burst co-burst--b" viewBox="-64 -64 128 128" aria-hidden="true"><path stroke="#ffa582" stroke-width="2.4" d="M0 -16L0 -50M15.2 -4.9L47.6 -15.5M9.4 12.9L29.4 40.5M-9.4 12.9L-29.4 40.5M-15.2 -4.9L-47.6 -15.5"/><path stroke="#f9d25a" stroke-width="1.6" d="M12.9 -17.8L22.3 -30.7M20.9 6.8L36.1 11.7M0 22L0 38M-20.9 6.8L-36.1 11.7M-12.9 -17.8L-22.3 -30.7"/><g fill="#ff4e08" stroke="none"><circle cx="0" cy="-60" r="2"/><circle cx="57.1" cy="-18.5" r="2"/><circle cx="35.3" cy="48.5" r="2"/><circle cx="-35.3" cy="48.5" r="2"/><circle cx="-57.1" cy="-18.5" r="2"/></g></svg>
+<span class="co-fall co-fall--1" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#co-pet" fill="#ee3a12"/></svg></span>
+<span class="co-fall co-fall--2" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#co-pet" fill="#ff7a4d"/></svg></span>
+<span class="co-fall co-fall--3" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#co-pet" fill="#ff7a4d"/></svg></span>
+<span class="co-fall co-fall--4" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#co-pet" fill="#ee3a12"/></svg></span>
+<span class="co-fall co-fall--5" aria-hidden="true"><svg viewBox="-16 -44 32 46"><use href="#co-pet" fill="#ee3a12"/></svg></span>
+
+<div class="co-gift-l">
+<span class="co-rib" aria-hidden="true"></span>
+<svg class="co-bow" viewBox="0 0 120 84" aria-hidden="true"><g fill="#d9a93a"><path d="M56 44L34 80L45 75L50 83L64 48Z"/><path d="M64 44L86 80L75 75L70 83L56 48Z"/></g><g fill="#f9d25a"><path d="M60 40C42 8 8 4 5 28C2 52 40 56 60 40Z"/><path d="M60 40C78 8 112 4 115 28C118 52 80 56 60 40Z"/></g><path d="M60 40C46 22 22 18 18 30C15 41 40 46 60 40Z" fill="#000" fill-opacity=".16"/><path d="M60 40C74 22 98 18 102 30C105 41 80 46 60 40Z" fill="#000" fill-opacity=".16"/><rect x="51" y="29" width="18" height="22" rx="7" fill="#f7df95"/></svg>
+<div class="co-tagwrap">
+<span class="co-string" aria-hidden="true"></span>
+<div class="co-tag">
+<span class="co-pill {{ t.pill }}"><i>Privé</i><b>{{ t.word }}</b></span>
+<h1 class="co-tag-title" id="co-h-done" tabindex="-1" ref="{{ doneRef }}">Welcome,<span class="pp-serif">founding member.</span></h1>
+<p class="co-tag-credits" aria-hidden="true"><img class="co-tag-coin" src="/_blob/5339564ee3e5e5fa1c7a797c406c5ce7" alt=""><span class="co-tag-num" data-co="tagnum">{{ t.credits }}</span><span class="co-tag-unit"><i>Privé</i>Credits</span></p>
+<p class="co-tag-line" data-co="tagline">Your {{ t.credits }} Privé Credits arrive on launch day.</p>
+</div>
+</div>
+</div>
+
+<div class="co-gift-r">
+<h2 class="co-next-h">What happens <span class="pp-serif">next</span></h2>
+<ol class="co-next">
+<li><span class="co-bn" aria-hidden="true">1</span>We text you on launch day</li>
+<li><span class="co-bn" aria-hidden="true">2</span>Download the app, sign in with your number</li>
+<li><span class="co-bn" aria-hidden="true">3</span>Your membership and credits are waiting</li>
+</ol>
+<div class="co-done-actions">
+<a class="pp-btn pp-btn--gold" href="Main.dc.html" data-co="backlink"><svg class="co-btnarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#co-left"/></svg><span>Back to the page</span></a>
+<button type="button" class="co-restart" onClick="{{ restart }}">Start over</button>
+</div>
+</div>
+</section>
+
+<dl class="co-receipt" aria-label="Receipt">
+<div class="co-rc"><dt>Membership</dt><dd><span class="co-pill co-pill--sm {{ t.pill }}"><i>Privé</i><b>{{ t.word }}</b></span><span class="co-rc-s">12 months from launch day</span></dd></div>
+<div class="co-rc"><dt>Paid today</dt><dd><span data-co="paid">MUR {{ t.now }}</span></dd></div>
+<div class="co-rc"><dt>Paid with</dt><dd><span class="pp-ph">[PAYMENT METHOD {{ methodNo }}]</span></dd></div>
+<div class="co-rc"><dt>Order <span class="pp-ph">[ORDER NO.]</span></dt><dd><span class="co-rc-s">Receipt texted to</span>+230 5XXX XX45</dd></div>
+</dl>
+<footer class="co-foot co-foot--done">
+<p>Sold by <span class="pp-ph">[LEGAL NAME]</span> · BRN <span class="pp-ph">[BRN]</span> · <span class="pp-ph">[TERMS]</span> · <span class="pp-ph">[REFUND POLICY]</span> · <span class="pp-ph">[PRIVACY NOTICE]</span></p>
+<p class="co-proto"><b>Prototype</b><span>No payment was taken.</span></p>
+</footer>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"initialTier":{"editor":"enum","options":["starter","plus","black"],"default":"black"},"initialView":{"editor":"enum","options":["checkout","done"],"default":"checkout"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { tier: null, method: '', view: null, paying: false, errMethod: false };
+    try {
+      const h = String(window.location.hash || '').replace('#', '');
+      if (h === 'starter' || h === 'plus' || h === 'black') this.state.tier = h;
+    } catch (e) {}
+  }
+  componentWillUnmount(){ clearTimeout(this._t1); clearTimeout(this._t2); }
+  _toTop(){
+    let calm = false;
+    try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    try { window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    clearTimeout(this._t2);
+    this._t2 = setTimeout(() => { const el = this._done; if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) {} } }, 120);
+  }
+  renderVals(){
+    const s = this.state;
+    const T = {
+      starter: { word: 'Starter', now: '100', was: '', save: '', credits: '100', pill: 'co-pill--starter' },
+      plus: { word: 'Plus', now: '4,000', was: '8,000', save: '4,000', credits: '4,000', pill: 'co-pill--plus' },
+      black: { word: 'Black', now: '7,000', was: '14,000', save: '7,000', credits: '7,000', pill: 'co-pill--black' }
+    };
+    let key = s.tier || this.props.initialTier || 'black';
+    if (!T[key]) key = 'black';
+    const t = T[key];
+    let view = s.view || this.props.initialView || 'checkout';
+    if (view !== 'done') view = 'checkout';
+    const done = view === 'done';
+    const method = s.method;
+    const stage = done ? 4 : (method ? 3 : 2);
+    const rail = (n) => (n < stage ? 'is-done' : (n === stage ? 'is-on' : ''));
+    const on = (b) => (b ? 'is-on' : '');
+    const pick = (k) => () => this.setState({ tier: k });
+    const pickM = (m) => () => this.setState({ method: m, errMethod: false });
+    return {
+      rootRef: (el) => { this._root = el; },
+      doneRef: (el) => { this._done = el; },
+      isCheckout: !done, isDone: done,
+      r1: rail(1), r2: rail(2), r3: rail(3),
+      t,
+      hasWas: !!t.was, noWas: !t.was,
+      isStarter: key === 'starter', isPlus: key === 'plus', isBlack: key === 'black',
+      clsStarter: on(key === 'starter'), clsPlus: on(key === 'plus'), clsBlack: on(key === 'black'),
+      pickStarter: pick('starter'), pickPlus: pick('plus'), pickBlack: pick('black'),
+      m1: method === '1', m2: method === '2', m3: method === '3',
+      clsM1: on(method === '1'), clsM2: on(method === '2'), clsM3: on(method === '3'),
+      pickM1: pickM('1'), pickM2: pickM('2'), pickM3: pickM('3'),
+      methodNo: method || '1',
+      methodsCls: s.errMethod ? 'is-err' : '',
+      errMethod: s.errMethod,
+      paying: s.paying, notPaying: !s.paying,
+      pay: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (this.state.paying) return;
+        if (!this.state.method) { this.setState({ errMethod: true }); return; }
+        this.setState({ paying: true, errMethod: false });
+        clearTimeout(this._t1);
+        this._t1 = setTimeout(() => { this.setState({ paying: false, view: 'done' }); this._toTop(); }, 900);
+      },
+      restart: () => { this.setState({ view: 'checkout', method: '', paying: false, errMethod: false }); try { window.scrollTo(0, 0); } catch (e) {} }
+    };
+  }
+}
+</script>
+</body>
+</html>

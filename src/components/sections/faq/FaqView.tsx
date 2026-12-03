@@ -1,0 +1,171 @@
+// Markup for <Faq>, converted from design/canvas/project/Faq.dc.html.
+// Pure view: all state and handlers come in through `m` (see Faq.tsx).
+import { type CSSProperties, type Ref } from 'react';
+import { img } from '@/lib/images';
+
+export interface FaqModel {
+  c0: string;
+  o0: boolean;
+  t0: () => void;
+  c1: string;
+  o1: boolean;
+  t1: () => void;
+  c2: string;
+  o2: boolean;
+  t2: () => void;
+  c3: string;
+  o3: boolean;
+  t3: () => void;
+  c4: string;
+  o4: boolean;
+  t4: () => void;
+  c5: string;
+  o5: boolean;
+  t5: () => void;
+}
+
+export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement> }) {
+  return (
+    <section className="pp faq-root" id="faq" ref={rootRef}>
+      <div className="pp-wrap pp-sec">
+        <div className="faq-grid">
+          <div data-reveal="1">
+            <p className="pp-chip">Questions</p>
+            <h2 className="pp-h2" style={{ marginTop: "20px" } as CSSProperties}>
+              Good to know
+              <span className="pp-serif">before you sip.</span>
+            </h2>
+            <figure className="faq-fig">
+              <div className="faq-photo">
+                <img src={img.burgerMocktail.src} alt="A grilled burger and fries with an orange mocktail in front" loading="lazy" decoding="async" />
+              </div>
+              <span className="faq-coin" aria-hidden="true">
+                <img src={img.coin.src} alt="" loading="lazy" decoding="async" />
+              </span>
+              {' '}
+              <span className="pp-stat faq-cap">
+                <img src={img.coin.src} alt="" loading="lazy" decoding="async" />
+                {"1 plate "}
+                <b>+</b>
+                {" 1 mocktail"}
+              </span>
+            </figure>
+          </div>
+          <div data-reveal="1" style={{ "--d": ".1s" } as CSSProperties}>
+            <div className="faq-list">
+              <div className={`faq-item ${m.c0}`}>
+                <h3 className="faq-q">
+                  <button type="button" className="faq-btn" aria-expanded={m.o0} onClick={m.t0}>
+                    <span>What is PassPrivé?</span>
+                    <i className="faq-ic" aria-hidden="true" />
+                  </button>
+                </h3>
+                {m.o0 && (
+                  <div className="faq-a">
+                    <p>
+                      {"Mauritius' everyday savings app. Find outlets, book tables, pay your bill in the app, redeem deals and earn cashback as Privé Credits. The app launches "}
+                      <span className="pp-ph">[LAUNCH WINDOW]</span>
+                      .
+                    </p>
+                  </div>
+                )}
+              </div>
+              <div className={`faq-item ${m.c1}`}>
+                <h3 className="faq-q">
+                  <button type="button" className="faq-btn" aria-expanded={m.o1} onClick={m.t1}>
+                    <span>What is a Privé Drop?</span>
+                    <i className="faq-ic" aria-hidden="true" />
+                  </button>
+                </h3>
+                {m.o1 && (
+                  <div className="faq-a">
+                    <p>
+                      A deal released to early members before the app launches, one at a time. Each drop has a set number of codes and an end date. When the codes are gone, so is the drop.
+                    </p>
+                  </div>
+                )}
+              </div>
+              <div className={`faq-item ${m.c2}`}>
+                <h3 className="faq-q">
+                  <button type="button" className="faq-btn" aria-expanded={m.o2} onClick={m.t2}>
+                    <span>How do I use my code at CocoChill?</span>
+                    <i className="faq-ic" aria-hidden="true" />
+                  </button>
+                </h3>
+                {m.o2 && (
+                  <div className="faq-a">
+                    <p>
+                      {"Order your plates, show your code, and your server enters it. One free mocktail per plate, up to "}
+                      <span className="pp-ph">[MAX PER TABLE]</span>
+                      {" per table. Dine-in only, until "}
+                      <span className="pp-ph">[END DATE]</span>
+                      .
+                    </p>
+                  </div>
+                )}
+              </div>
+              <div className={`faq-item ${m.c3}`}>
+                <h3 className="faq-q">
+                  <button type="button" className="faq-btn" aria-expanded={m.o3} onClick={m.t3}>
+                    <span>Why do you need my mobile number?</span>
+                    <i className="faq-ic" aria-hidden="true" />
+                  </button>
+                </h3>
+                {m.o3 && (
+                  <div className="faq-a">
+                    <p>
+                      It is your membership, and it keeps the drop to one code per person. We use it to send your code and to tell you when the app is live. You can opt out anytime.
+                    </p>
+                  </div>
+                )}
+              </div>
+              <div className={`faq-item ${m.c4}`}>
+                <h3 className="faq-q">
+                  <button type="button" className="faq-btn" aria-expanded={m.o4} onClick={m.t4}>
+                    <span>How does founding membership work?</span>
+                    <i className="faq-ic" aria-hidden="true" />
+                  </button>
+                </h3>
+                {m.o4 && (
+                  <div className="faq-a">
+                    <p>
+                      Pay the founding price today. The same amount comes back as Privé Credits when the app launches, and your 12 months start that day.
+                    </p>
+                  </div>
+                )}
+              </div>
+              <div className={`faq-item ${m.c5}`}>
+                <h3 className="faq-q">
+                  <button type="button" className="faq-btn" aria-expanded={m.o5} onClick={m.t5}>
+                    <span>What if the app launches late?</span>
+                    <i className="faq-ic" aria-hidden="true" />
+                  </button>
+                </h3>
+                {m.o5 && (
+                  <div className="faq-a">
+                    <p>
+                      <span className="pp-ph">[POLICY NEEDED: refund terms if the launch slips]</span>
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="faq-end">
+              <p>
+                {"Free mocktail, "}
+                <span className="pp-serif">with every plate.</span>
+              </p>
+              <a className="pp-btn pp-btn--sm" href="#drop">
+                Redeem deal
+                <svg className="pp-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="12" fill="#fff" />
+                  <path d="M7.5 12h8.6M12.6 8.2l3.8 3.8-3.8 3.8" fill="none" stroke="#e24400" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
