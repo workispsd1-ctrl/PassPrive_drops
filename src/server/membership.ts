@@ -12,7 +12,7 @@ import {
   type Plan, type Session,
 } from './passprive-api';
 import { addOrder, setOrderStatus } from './store';
-import { sheetsConfigured } from './google-sheets';
+import { dbConfigured } from './db';
 
 const COOKIE = 'pp_member';
 const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -182,9 +182,9 @@ export async function startCheckout(tier: Tier): Promise<CheckoutResponse> {
     const redirectUrl = gateway ? null : resolveGatewayUrl(data) || null;
     if (!gateway && !redirectUrl) return { ok: false, error: 'No payment page returned by the gateway. Please try again.' };
 
-    if (sheetsConfigured()) {
+    if (dbConfigured()) {
       await addOrder({ session_id: sessionId, merchant_trace: merchantTrace, tier, plan_id: plan.id, amount_mur: plan.amount, phone: s.phone ? `+230${s.phone}` : '', status: 'started' })
-        .catch((e) => console.error('[checkout] sheet', msg(e)));
+        .catch((e) => console.error('[checkout] order', msg(e)));
     }
     return { ok: true, orderId: sessionId, merchantTrace, redirectUrl, gateway };
   } catch (e) {
@@ -214,7 +214,7 @@ export async function confirmPayment(b: ConfirmBody): Promise<ConfirmResponse> {
   }
 
   const record = (status: string) =>
-    sheetsConfigured() ? setOrderStatus(b.sessionId, status).catch((e) => (console.error('[confirm] sheet', msg(e)), null)) : Promise.resolve(null);
+    dbConfigured() ? setOrderStatus(b.sessionId, status).catch((e) => (console.error('[confirm] order', msg(e)), null)) : Promise.resolve(null);
 
   if (outcome === 'pending') {
     await record('pending');

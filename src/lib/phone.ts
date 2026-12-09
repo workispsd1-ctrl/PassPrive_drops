@@ -1,5 +1,4 @@
 // Mauritius mobile numbers: +230 followed by 8 digits starting with 5 (ICTA numbering plan).
-// [CONFIRM] whether 7-prefix tourist and non-citizen SIMs may redeem; the server must apply the same rule.
 
 /** Keep digits only, drop a pasted +230 / 230 / 00230 prefix, cap at 8 digits. */
 export function normaliseMuMobile(input: string): string {

@@ -8,36 +8,43 @@ test('first fold shows the offer and the primary action', async ({ page }) => {
   await expect(tile.getByRole('button', { name: /Redeem deal/ }).first()).toBeVisible();
 });
 
-test('redeem flow: number, consent, promo code, venue view (no SMS code)', async ({ page }) => {
+test('redeem flow: Mauritian number, consent, SMS code, promo code, merchant coupon code', async ({ page }) => {
   await page.goto('/');
   const tile = page.locator('#drop');
   await tile.getByRole('button', { name: /Redeem deal/ }).first().click();
   await expect(tile).toContainText('Your number is your membership');
 
-  // Empty form: both errors.
-  await tile.getByRole('button', { name: /Get my code/ }).click();
+  await tile.getByRole('button', { name: /Send my code/ }).click();
   await expect(tile).toContainText('Mobile numbers have 8 digits.');
   await expect(tile).toContainText('Tick the box to become an early member');
 
-  // Wrong prefix.
   await tile.getByLabel('Mobile number').fill('62512345');
   await tile.locator('.dt-check-box').click();
   await expect(tile.getByRole('checkbox')).toBeChecked();
-  await tile.getByRole('button', { name: /Get my code/ }).click();
+  await tile.getByRole('button', { name: /Send my code/ }).click();
   await expect(tile).toContainText('Mauritius mobiles start with 5.');
 
-  // Valid number, pasted with the country code.
   await tile.getByLabel('Mobile number').fill('+230 5251 2345');
   await expect(tile.getByLabel('Mobile number')).toHaveValue('5251 2345');
-  await tile.getByRole('button', { name: /Get my code/ }).click();
+  await tile.getByRole('button', { name: /Send my code/ }).click();
+  await expect(tile).toContainText('Enter the 6-digit code');
+  await expect(tile).toContainText('+230 5XXX XX45');
+
+  await tile.getByLabel('6-digit code from the SMS').fill('000000');
+  await expect(tile).toContainText("That code doesn't match.");
+
+  await tile.getByLabel('6-digit code from the SMS').fill('482917');
   await expect(tile).toContainText("Here's your mocktail code.");
   await expect(tile.locator('.dt-code[data-code="1"]')).toHaveText('COCO 482 917');
 
   await tile.getByRole('button', { name: /Show at venue/ }).click();
   await expect(tile.locator('.dt-venue-code')).toContainText('482 917');
-  await tile.getByRole('button', { name: 'Close' }).first().click();
-  await tile.getByRole('button', { name: 'Start over' }).click();
-  await expect(tile.getByRole('button', { name: /Redeem deal/ }).first()).toBeVisible();
+  await tile.getByLabel('Coupon code from the staff').fill('launchdeal');
+  await tile.getByRole('button', { name: 'Validate my offer' }).click();
+  await expect(tile).toContainText("That coupon code isn't right.");
+  await tile.getByLabel('Coupon code from the staff').fill('Launchdeal');
+  await tile.getByRole('button', { name: 'Validate my offer' }).click();
+  await expect(tile).toContainText('Validated at CocoChill. Enjoy.');
 });
 
 test('FAQ opens one answer at a time', async ({ page }) => {

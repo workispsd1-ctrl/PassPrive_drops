@@ -2,7 +2,8 @@
 import type {
   CheckoutBody, CheckoutResponse, CodeCheckBody, CodeCheckResponse, CodeRedeemBody, CodeRedeemResponse, ConfirmBody, ConfirmResponse,
   MeResponse, MemberOtpRequestBody, MemberOtpRequestResponse, MemberOtpVerifyBody, MemberOtpVerifyResponse,
-  MerchantInterestBody, MerchantInterestResponse, MerchantStats, ClaimBody, ClaimResponse,
+  MerchantInterestBody, MerchantInterestResponse, MerchantStats, OtpRequestBody, OtpRequestResponse, OtpVerifyBody, OtpVerifyResponse,
+  CodeStatusBody, CodeStatusResponse, PinRedeemBody, PinRedeemResponse,
   PlansResponse, RegisterBody, RegisterResponse,
 } from './api-types';
 
@@ -21,7 +22,10 @@ async function get<TRes>(url: string): Promise<TRes> {
 }
 
 export const api = {
-  claim: (b: ClaimBody) => post<ClaimBody, ClaimResponse>('/api/drops/claim', b),
+  requestOtp: (b: OtpRequestBody) => post<OtpRequestBody, OtpRequestResponse>('/api/drops/otp/request', b),
+  verifyOtp: (b: OtpVerifyBody) => post<OtpVerifyBody, OtpVerifyResponse>('/api/drops/otp/verify', b),
+  redeemWithPin: (b: PinRedeemBody) => post<PinRedeemBody, PinRedeemResponse>('/api/drops/redeem-pin', b),
+  codeStatus: (b: CodeStatusBody) => post<CodeStatusBody, CodeStatusResponse>('/api/drops/status', b),
   checkCode: (b: CodeCheckBody) => post<CodeCheckBody, CodeCheckResponse>('/api/merchant/codes/check', b),
   redeemCode: (b: CodeRedeemBody) => post<CodeRedeemBody, CodeRedeemResponse>('/api/merchant/codes/redeem', b),
   undoRedeem: (b: CodeRedeemBody) => post<CodeRedeemBody, CodeRedeemResponse>('/api/merchant/codes/undo', b),

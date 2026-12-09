@@ -1,19 +1,20 @@
 // Markup for <DropTile>, converted from design/canvas/project/DropTile.dc.html.
 // Pure view: all state and handlers come in through `m` (see DropTile.tsx).
 import type { DropInfo } from '@/lib/api-types';
-import { Fragment, type CSSProperties, type ChangeEventHandler, type FormEventHandler, type Ref } from 'react';
+import { Fragment, type CSSProperties, type ChangeEventHandler, type FormEventHandler, type ReactNode, type Ref } from 'react';
 import Link from 'next/link';
 import { img } from '@/lib/images';
 
 export interface DropTileModel {
   /** Live drop facts from the Google Sheet; null until loaded or when not set. */
   info: DropInfo | null;
-  ids: { phone: string; help: string; agree: string };
+  ids: { phone: string; help: string; agree: string; pin: string };
   code: string;
   codeGroups: string[];
   apiError: string;
   busy: boolean;
   sendLabel: string;
+  otpErrText: string;
   directionsHref: string;
   shareHref: string;
   showTab: boolean;
@@ -42,6 +43,33 @@ export interface DropTileModel {
   errAgree: boolean;
   howOpen: boolean;
   toggleHow: () => void;
+  isOtp: boolean;
+  verify: FormEventHandler<HTMLFormElement>;
+  masked: ReactNode;
+  changeNumber: () => void;
+  otpClass: string;
+  otp: string;
+  setOtp: ChangeEventHandler<HTMLInputElement>;
+  cells: Array<{
+    cls: string;
+    v: ReactNode;
+  }>;
+  otpErr: boolean;
+  resendWait: boolean;
+  secsLabel: ReactNode;
+  resendReady: boolean;
+  resend: () => void;
+  verifyLabel: ReactNode;
+  /** When the code was redeemed, for the "validated" screen. Null = unknown. */
+  usedWhen: string | null;
+  pin: string;
+  pinErr: string;
+  pinLabel: string;
+  setPin: ChangeEventHandler<HTMLInputElement>;
+  submitPin: FormEventHandler<HTMLFormElement>;
+  merchant: string;
+  offerLine: string;
+  customTitle: boolean;
   isCode: boolean;
   copy: () => void;
   notCopied: boolean;
@@ -55,7 +83,7 @@ export interface DropTileModel {
   isListed: boolean;
 }
 
-export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<HTMLInputElement> }) {
+export function DropTileView({ m, phoneRef, otpRef, pinRef }: { m: DropTileModel; phoneRef: Ref<HTMLInputElement>; otpRef: Ref<HTMLInputElement>; pinRef: Ref<HTMLInputElement> }) {
   return (
     <div className="pp dt">
       <svg className="dt-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -128,7 +156,7 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
               )}
             </div>
             <div className={`dt-strip ${m.stripClass}`}>
-              <span className="dt-strip-name">CocoChill</span>
+              <span className="dt-strip-name">{m.merchant}</span>
               {' '}
               <span className="dt-strip-meta">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -161,8 +189,14 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
             )}
             <div className={`dt-headwrap ${m.headClass}`}>
               <h3 className="dt-head">
-                <span className="dt-head-1">Free mocktail</span>
-                <span className="dt-head-2">with every plate</span>
+                {m.customTitle ? (
+                  <span className="dt-head-1">{m.offerLine}</span>
+                ) : (
+                  <>
+                    <span className="dt-head-1">Free mocktail</span>
+                    <span className="dt-head-2">with every plate</span>
+                  </>
+                )}
               </h3>
             </div>
           </>
@@ -176,7 +210,7 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
                 <use href="#dt-arr" />
               </svg>
             </button>
-            <p className="dt-micro">10 seconds. Just your mobile number.</p>
+            <p className="dt-micro">30 seconds. Just your mobile number.</p>
             <ol className="dt-rail dt-rail--deal" aria-label="How redeeming works">
               <li className="dt-rs">
                 <b className="dt-rs-n">
@@ -189,14 +223,14 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
                 <b className="dt-rs-n">
                   <span>2</span>
                 </b>
-                Your code
+                SMS code
               </li>
               <li className="dt-rs-line" aria-hidden="true" />
               <li className="dt-rs">
                 <b className="dt-rs-n">
                   <span>3</span>
                 </b>
-                Show at CocoChill
+                Show at {m.merchant}
               </li>
             </ol>
             <p className="dt-terms">
@@ -225,14 +259,14 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
                   <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
               </b>
-              Your code
+              SMS code
             </li>
             <li className="dt-rs-line" aria-hidden="true" />
             <li className={`dt-rs ${m.r3}`}>
               <b className="dt-rs-n">
                 <span>3</span>
               </b>
-              Show at CocoChill
+              Show at {m.merchant}
             </li>
           </ol>
         )}
@@ -263,7 +297,7 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
                 <span data-err="phone">Check the number. Mauritius mobiles start with 5.</span>
               </p>
             )}
-            <p className="dt-help" id={m.ids.help}>Your code appears right here. One mocktail code per number.</p>
+            <p className="dt-help" id={m.ids.help}>We&apos;ll text a 6-digit code to check it&apos;s you. Mauritian mobiles only. One mocktail code per number.</p>
             <label className={`dt-consent ${m.consentClass}`} htmlFor={m.ids.agree}>
               {' '}
               <span className="dt-check">
@@ -310,8 +344,8 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
             </button>
             {m.howOpen && (
               <ul className="dt-how">
-                <li>To keep it to one code per number, and tell you about Drops and the launch.</li>
-                <li>CocoChill sees only the last two digits.</li>
+                <li>To check it&apos;s you, keep it to one code per number, and tell you about Drops and the launch.</li>
+                <li>{m.merchant} sees only the last two digits.</li>
                 <li>
                   {"Kept until you opt out. Controller: PassPrivé. "}
                   <Link className="dt-a" href="/privacy">Privacy notice</Link>
@@ -331,6 +365,49 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
               </svg>
               No spam. We never sell your number.
             </p>
+          </form>
+        )}
+        {m.isOtp && (
+          <form className="dt-panel" onSubmit={m.verify}>
+            <h4 className="dt-title">Enter the 6-digit code</h4>
+            <p className="dt-sub">
+              Sent by SMS to {m.masked} ·
+              {' '}
+              <button type="button" className="dt-linkbtn" style={{ margin: "0", minHeight: "0", fontSize: "14px" } as CSSProperties} onClick={m.changeNumber}>Change number</button>
+            </p>
+            <div className={`dt-otp ${m.otpClass}`}>
+              <input className="dt-otp-input" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} aria-label="6-digit code from the SMS" value={m.otp} onChange={m.setOtp} ref={otpRef} />
+              {m.cells.map((c, $index) => (
+                <Fragment key={$index}>
+                  <span className={`dt-otp-cell ${c.cls}`} aria-hidden="true">{c.v}</span>
+                </Fragment>
+              ))}
+            </div>
+            {m.otpErr && (
+              <p className="dt-err" role="alert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7.5v5.5M12 16.5v.2" />
+                </svg>
+                <span data-err="otp">{m.otpErrText}</span>
+              </p>
+            )}
+            {m.apiError && (
+              <p className="dt-err" role="alert">
+                <span>{m.apiError}</span>
+              </p>
+            )}
+            {m.resendWait && (
+              <p className="dt-resend">Resend code in {m.secsLabel}</p>
+            )}
+            {m.resendReady && (
+              <p className="dt-resend">
+                <button type="button" className="dt-linkbtn" style={{ margin: "0", minHeight: "0" } as CSSProperties} onClick={m.resend}>Resend code</button>
+              </p>
+            )}
+            <button type="submit" className="pp-btn dt-btn-full">
+              {m.verifyLabel}
+            </button>
           </form>
         )}
         {m.isCode && (
@@ -486,20 +563,20 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                   </svg>
                 </b>
-                Your code
+                SMS code
               </li>
               <li className="dt-rs-line" aria-hidden="true" />
               <li className="dt-rs is-on">
                 <b className="dt-rs-n">
                   <span>3</span>
                 </b>
-                Show at CocoChill
+                Show at {m.merchant}
               </li>
             </ol>
             <div className="dt-sum">
               <img className="dt-sum-thumb" src={img.dealLemonCooler.src} alt="" loading="lazy" decoding="async" />
               <p className="dt-sum-text" style={{ margin: "0" } as CSSProperties}>
-                CocoChill · Free mocktail with every plate
+                {m.merchant} · {m.offerLine}
                 <span>
                   {m.info?.endDate ? `Valid until ${m.info.endDate} · ` : ''}
                   {"Closed Tuesdays · One visit per code"}
@@ -521,7 +598,7 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
                 </li>
                 <li className="dt-vs">
                   <b>3</b>
-                  Staff enter it. Mocktail's free.
+                  Staff enter it, or give you a coupon code. Mocktail's free.
                 </li>
               </ol>
               <div className="dt-actions">
@@ -570,8 +647,8 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
               </button>
             </div>
             <p className="dt-venue-deal">
-              <b>CocoChill</b>
-              Free mocktail with every plate
+              <b>{m.merchant}</b>
+              {m.offerLine}
             </p>
             <div className="dt-venue-code" data-code="venue">
               <span>{m.codeGroups[0]}</span>
@@ -581,12 +658,37 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
               <span>{m.info?.endDate ? `Valid until ${m.info.endDate}` : 'One visit per code'}</span>
               <span className="dt-status">Not used yet</span>
             </div>
+            <form className="dt-pin" onSubmit={m.submitPin} noValidate>
+              <label className="dt-pin-label" htmlFor={m.ids.pin}>Coupon code from the staff</label>
+              <p className="dt-pin-help">Ask the staff for the coupon code and type it here to validate your deal.</p>
+              <input
+                id={m.ids.pin}
+                ref={pinRef}
+                className={`dt-pin-input ${m.pinErr ? 'is-err' : ''}`}
+                type="text"
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                maxLength={32}
+                placeholder="Enter code"
+                value={m.pin}
+                onChange={m.setPin}
+                aria-invalid={m.pinErr ? true : undefined}
+              />
+              {m.pinErr && (
+                <p className="dt-err" role="alert">
+                  <span data-err="pin">{m.pinErr}</span>
+                </p>
+              )}
+              <button type="submit" className="pp-btn dt-btn-full">{m.pinLabel}</button>
+            </form>
             <button type="button" className="pp-btn pp-btn--line dt-btn-full" onClick={m.closeVenue}>Close</button>
           </div>
         )}
         {m.isUsed && (
           <div className="dt-panel">
-            <h4 className="dt-title">Validated at CocoChill. Enjoy.</h4>
+            <h4 className="dt-title">Validated at {m.merchant}. Enjoy.</h4>
             <div className="dt-usedtag">
               <span className="dt-usedtick">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -595,6 +697,10 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
               </span>
               <span className="dt-code">{m.code}</span>
             </div>
+            <p className="dt-usednote" data-used="note">
+              {m.usedWhen ? `Redeemed ${m.usedWhen}. ` : 'Already redeemed. '}
+              One per number, so there&apos;s nothing more to do.
+            </p>
             <p className="dt-next">
               <svg viewBox="0 0 25.56 27.78" fill="#ff4e08" aria-hidden="true">
                 <use href="#dt-g" />
@@ -604,6 +710,7 @@ export function DropTileView({ m, phoneRef }: { m: DropTileModel; phoneRef: Ref<
                 You&apos;ll hear first.
               </span>
             </p>
+            <button type="button" className="dt-restart" onClick={m.startOver}>Claim with another number</button>
           </div>
         )}
         {m.isOut && (

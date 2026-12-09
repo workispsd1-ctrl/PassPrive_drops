@@ -4,8 +4,7 @@
 
 export type DropMode = 'claim' | 'list';
 
-/** POST /api/drops/claim: number + consent -> promo code (or a place on the list when sold out). No SMS code. */
-export interface ClaimBody {
+export interface OtpRequestBody {
   /** 8 digits, Mauritius mobile, without +230 (e.g. "52512345"). */
   phone: string;
   /** The consent box was ticked; the server records the exact wording version shown. */
@@ -14,10 +13,40 @@ export interface ClaimBody {
   /** claim = redeem the live drop; list = sold out / ended, join for the next drop. */
   mode: DropMode;
 }
-export type ClaimResponse =
-  | { ok: true; outcome: 'code'; code: string; validUntil: string | null; memberNo: number | null }
+export type OtpRequestResponse =
+  | { ok: true; resendAfterSec: number; expiresInSec: number }
+  | { ok: false; error: 'invalid_phone' | 'consent_required' | 'rate_limited' | 'send_failed'; retryAfterSec?: number };
+
+export interface OtpVerifyBody {
+  phone: string;
+  otp: string;
+  consent: boolean;
+  consentVersion: string;
+  mode: DropMode;
+}
+export type OtpVerifyResponse =
+  | { ok: true; outcome: 'code'; code: string; validUntil: string | null; memberNo: number | null; redeemedAt: string | null }
   | { ok: true; outcome: 'listed' }
-  | { ok: false; error: 'invalid_phone' | 'consent_required' | 'server_error' };
+  | { ok: false; error: 'wrong_code'; triesLeft: number }
+  | { ok: false; error: 'invalid_phone' | 'consent_required' | 'expired' | 'locked' | 'server_error' };
+
+export interface PinRedeemBody {
+  phone: string;
+  code: string;
+  /** The coupon code the merchant gave the guest (for now always "Launchdeal", case-sensitive). */
+  pin: string;
+}
+export type PinRedeemResponse =
+  | { ok: true; at: string }
+  | { ok: false; error: 'wrong_pin'; triesLeft: number }
+  | { ok: false; error: 'invalid' | 'not_found' | 'used' | 'expired' | 'locked' | 'not_enabled' | 'server_error' };
+
+/** POST /api/drops/status: the guest's own code. Unknown, or not this number's code, = notfound. */
+export interface CodeStatusBody {
+  phone: string;
+  code: string;
+}
+export type CodeStatusResponse = { status: 'valid' | 'used' | 'expired' | 'notfound' | 'error'; usedAt: string | null };
 
 /** POST /api/merchant/codes/check  (staff screen; protect with venue auth in production) */
 export interface CodeCheckBody {
@@ -68,6 +97,8 @@ export interface DropInfo {
   dropsLive: string | null;
   /** All codes issued, or the end date has passed: the tile opens on "sold out". */
   closed: boolean;
+  merchantName: string | null;
+  offerTitle: string | null;
 }
 
 // ---------------- Founding membership (paid through iVeri, as on the app and passprive.com) ----------------

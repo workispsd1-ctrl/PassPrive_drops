@@ -53,6 +53,21 @@ export function FlowView() {
           <div className="flow-cap">
             <span className="flow-n">3</span>
             <div>
+              <p className="flow-t">6-digit SMS code</p>
+              <p className="flow-s">Moves on by itself at the sixth digit.</p>
+            </div>
+            <span className="flow-arrow" aria-hidden="true">
+              <svg viewBox="0 0 38 38">
+                <path d="M12 19h14M21 14l5 5-5 5" />
+              </svg>
+            </span>
+          </div>
+          <DropTile initialStep="otp" />
+        </div>
+        <div className="flow-col">
+          <div className="flow-cap">
+            <span className="flow-n">4</span>
+            <div>
               <p className="flow-t">Promo code revealed</p>
               <p className="flow-s">Unwrapped on a gold gift tag.</p>
             </div>
@@ -66,7 +81,7 @@ export function FlowView() {
         </div>
         <div className="flow-col">
           <div className="flow-cap">
-            <span className="flow-n">4</span>
+            <span className="flow-n">5</span>
             <div>
               <p className="flow-t">Shows it at CocoChill</p>
               <p className="flow-s">Big and high contrast, for staff.</p>
@@ -81,7 +96,7 @@ export function FlowView() {
         </div>
         <div className="flow-col">
           <div className="flow-cap">
-            <span className="flow-n">5</span>
+            <span className="flow-n">6</span>
             <div>
               <p className="flow-t">Merchant validates</p>
               <p className="flow-s">The guest's screen flips to used.</p>
