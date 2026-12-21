@@ -7,10 +7,10 @@ import { useDropInfo } from '@/lib/useDropInfo';
 export function DropTerms() {
   const info = useDropInfo();
   const points = [
-    `One free mocktail with every plate ordered at CocoChill, Pointe aux Canonniers${info?.maxPerTable ? `, up to ${info.maxPerTable} per table` : ''}. Dine-in only. Closed on Tuesdays.`,
+    `At Cyclone, Cybercity Ebène: a complimentary Homemade Iced Tea with any Chicken Burger, 1 Mini Moelleux Choco with an Entrecôte de Bœuf, Filet de Saumon or Magret de Canard, or a Thé Artisanal with any Pizza${info?.maxPerTable ? `, up to ${info.maxPerTable} per table` : ''}. Dine-in only.`,
     `Valid${info?.endDate ? ` until ${info.endDate}` : ' while the drop is live'}, while codes last${info?.codesTotal ? ` (${info.codesTotal} codes in this drop)` : ''}.`,
     'One code per mobile number, used once. Show the code to staff before you pay. No cash alternative.',
-    'Strictly mocktails: no alcohol is offered as part of this drop.',
+    'The free item comes with the matching dish only. No alcohol is offered as part of this drop.',
   ];
   return (
     <LegalPage title="Drop 01 terms" lead="The short version of what this drop includes." points={points}>

@@ -7,7 +7,7 @@ import { ValidateView, type ValidateModel } from './ValidateView';
 import './Validate.css';
 
 /**
- * Staff screen at the venue: type the 6 digits printed after COCO on the guest's screen,
+ * Staff screen at the venue: type the 6 digits printed after CYCL on the guest's screen,
  * see Valid / Already used / No such code, then "Mark as redeemed".
  * Built for a till tablet (834 x 1112). Protect this route with venue authentication in production.
  */

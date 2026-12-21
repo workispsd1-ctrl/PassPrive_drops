@@ -1,7 +1,9 @@
 'use client';
 
+import { useState } from 'react';
 import { useReveal } from '@/lib/useReveal';
 import { useDropInfo } from '@/lib/useDropInfo';
+import type { DropDoor } from '@/lib/doors';
 import { HeroView } from './HeroView';
 import './Hero.css';
 
@@ -12,8 +14,21 @@ const FRONT_SWAGS = [A, B, A, B, A, B];
 const BACK_SWAGS = [1, 2, 3, 4, 5];
 
 /** First fold: announcement ribbon, header, hero copy, the deal tile, the Privé Drops strip and the 1-2-3 band. */
-export function Hero() {
+export function Hero({ doors }: { doors: DropDoor[] }) {
   const rootRef = useReveal();
   const info = useDropInfo();
-  return <HeroView rootRef={rootRef} m={{ frontSwags: FRONT_SWAGS, backSwags: BACK_SWAGS, info }} />;
+  const [selected, setSelected] = useState(0);
+
+  // Picking a drop swaps the deal tile; on small screens the tile is off screen, so bring it into view.
+  const selectDoor = (i: number) => {
+    setSelected(i);
+    document.getElementById('drop')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  return (
+    <HeroView
+      rootRef={rootRef}
+      m={{ frontSwags: FRONT_SWAGS, backSwags: BACK_SWAGS, info, doors, selected, selectDoor }}
+    />
+  );
 }

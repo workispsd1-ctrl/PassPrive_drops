@@ -1,6 +1,7 @@
 // Markup for <DropTile>, converted from design/canvas/project/DropTile.dc.html.
 // Pure view: all state and handlers come in through `m` (see DropTile.tsx).
 import type { DropInfo } from '@/lib/api-types';
+import type { DropDoor } from '@/lib/doors';
 import { Fragment, type CSSProperties, type ChangeEventHandler, type FormEventHandler, type ReactNode, type Ref } from 'react';
 import Link from 'next/link';
 import { img } from '@/lib/images';
@@ -69,7 +70,7 @@ export interface DropTileModel {
   submitPin: FormEventHandler<HTMLFormElement>;
   merchant: string;
   offerLine: string;
-  customTitle: boolean;
+  door: DropDoor;
   isCode: boolean;
   copy: () => void;
   notCopied: boolean;
@@ -113,7 +114,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef }: { m: DropTileModel
           <div className="dt-tabwrap">
             <div className="dt-tab">
               {"Drop "}
-              <b>01</b>
+              <b>{m.door.no}</b>
             </div>
           </div>
         )}
@@ -121,7 +122,11 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef }: { m: DropTileModel
           <>
             <div className={`dt-media ${m.mediaClass}`}>
               <div className="dt-photo-wrap">
-                <img className="dt-photo" src={img.dealLemonCooler.src} alt="A tall iced lemon and mint cooler with a lemon wheel, beside a club sandwich on a turquoise table" fetchPriority="high" decoding="async" />
+                {m.door.photo ? (
+                  <img className="dt-photo dt-photo--venue" key={m.door.no} src={m.door.photo} alt={`At ${m.door.name}`} decoding="async" referrerPolicy="no-referrer" />
+                ) : (
+                  <img className="dt-photo" src={img.dealLemonCooler.src} alt="A tall iced tea with a lemon wheel, beside a sandwich on a turquoise table" fetchPriority="high" decoding="async" />
+                )}
               </div>
               <div className="dt-notch dt-notch--badges">
                 {m.isLive && (
@@ -164,20 +169,22 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef }: { m: DropTileModel
                   <circle cx="12" cy="10" r="2.5" />
                 </svg>
                 <span>
-                  Restaurant · pool
+                  Restaurant
                   <i aria-hidden="true">{" · "}</i>
-                  <b>Grand Baie</b>
+                  <b>{m.door.place}</b>
                 </span>
               </span>
             </div>
             {m.isDeal && (
               <div className="dt-facts">
-                <span className="pp-stat dt-plus">
-                  <img src={img.coin.src} alt="" loading="lazy" decoding="async" />
-                  {"1 plate "}
-                  <b>+</b>
-                  {" 1 mocktail"}
-                </span>
+                {m.door.pill && (
+                  <span className="pp-stat dt-plus">
+                    <img src={img.coin.src} alt="" loading="lazy" decoding="async" />
+                    {`${m.door.pill[0]} `}
+                    <b>+</b>
+                    {` ${m.door.pill[1]}`}
+                  </span>
+                )}
                 {' '}
                 <span className="dt-proof">
                   <i className="dt-pill-dot" aria-hidden="true" />
@@ -189,21 +196,15 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef }: { m: DropTileModel
             )}
             <div className={`dt-headwrap ${m.headClass}`}>
               <h3 className="dt-head">
-                {m.customTitle ? (
-                  <span className="dt-head-1">{m.offerLine}</span>
-                ) : (
-                  <>
-                    <span className="dt-head-1">Free mocktail</span>
-                    <span className="dt-head-2">with every plate</span>
-                  </>
-                )}
+                <span className="dt-head-1">{m.door.head[0]}</span>
+                {m.door.head[1] ? <span className="dt-head-2">{m.door.head[1]}</span> : null}
               </h3>
             </div>
           </>
         )}
         {m.isDeal && (
           <div className="dt-body">
-            <p className="dt-support">Order any plate, show your code, and the mocktail is on the house.</p>
+            <p className="dt-support">{m.door.support}</p>
             <button type="button" className="pp-btn dt-btn-full dt-go" onClick={m.redeem}>
               Redeem deal
               <svg className="dt-arrow" viewBox="0 0 24 24" aria-hidden="true">
@@ -297,7 +298,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef }: { m: DropTileModel
                 <span data-err="phone">Check the number. Mauritius mobiles start with 5.</span>
               </p>
             )}
-            <p className="dt-help" id={m.ids.help}>We&apos;ll text a 6-digit code to check it&apos;s you. Mauritian mobiles only. One mocktail code per number.</p>
+            <p className="dt-help" id={m.ids.help}>We&apos;ll text a 6-digit code to check it&apos;s you. Mauritian mobiles only. One code per number.</p>
             <label className={`dt-consent ${m.consentClass}`} htmlFor={m.ids.agree}>
               {' '}
               <span className="dt-check">
@@ -481,7 +482,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef }: { m: DropTileModel
               <h4 className="dt-gift-title">
                 <span className="pp-serif">Alavot.</span>
                 {' '}
-                <span>Here's your mocktail code.</span>
+                <span>Here's your code.</span>
               </h4>
               <div className="dt-tagwrap">
                 <svg className="dt-tag-string" viewBox="0 0 60 66" fill="none" aria-hidden="true">
@@ -574,12 +575,12 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef }: { m: DropTileModel
               </li>
             </ol>
             <div className="dt-sum">
-              <img className="dt-sum-thumb" src={img.dealLemonCooler.src} alt="" loading="lazy" decoding="async" />
+              <img className="dt-sum-thumb" src={m.door.photo ?? img.dealLemonCooler.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
               <p className="dt-sum-text" style={{ margin: "0" } as CSSProperties}>
                 {m.merchant} · {m.offerLine}
                 <span>
                   {m.info?.endDate ? `Valid until ${m.info.endDate} · ` : ''}
-                  {"Closed Tuesdays · One visit per code"}
+                  {"Dine-in · One visit per code"}
                 </span>
               </p>
             </div>
@@ -590,7 +591,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef }: { m: DropTileModel
               <ol className="dt-venue-steps" aria-label="At the venue">
                 <li className="dt-vs">
                   <b>1</b>
-                  Order your plates
+                  Order as usual
                 </li>
                 <li className="dt-vs">
                   <b>2</b>
@@ -598,7 +599,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef }: { m: DropTileModel
                 </li>
                 <li className="dt-vs">
                   <b>3</b>
-                  Staff enter it, or give you a coupon code. Mocktail's free.
+                  Staff enter it, or give you a coupon code. The deal is applied.
                 </li>
               </ol>
               <div className="dt-actions">

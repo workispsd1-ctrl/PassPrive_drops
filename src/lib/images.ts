@@ -1,5 +1,5 @@
 // Every image the page uses. Static imports give hashed, long-cached URLs.
-// Photography is openly licensed stand-in material (see docs/IMAGE-CREDITS.md): swap in CocoChill's own photos when they arrive.
+// Photography is openly licensed stand-in material (see docs/IMAGE-CREDITS.md): swap in the venue's own photos when they arrive.
 import coin from '@/assets/images/coin.webp';
 import flagMauritius from '@/assets/images/flag-mauritius.png';
 import logo from '@/assets/images/logo.svg';

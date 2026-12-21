@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { api } from '@/lib/api';
 import { DROP, codeGroups, whatsappShareUrl } from '@/lib/drop';
+import { FIRST_DOOR, directionsUrl, type DropDoor } from '@/lib/doors';
 import { useDropInfo } from '@/lib/useDropInfo';
 import { formatMuMobile, maskMuMobile, muMobileError, normaliseMuMobile, type MuMobileError } from '@/lib/phone';
 import { DropTileView, type DropTileModel } from './DropTileView';
@@ -52,9 +53,11 @@ const usedWhen = (iso: string | null) =>
 export interface DropTileProps {
   /** Starting step. The landing page uses "deal"; the preview pages use the others. */
   initialStep?: DropStep;
+  /** The drop to show. The landing page passes the card the guest picked; previews show Drop 01. */
+  door?: DropDoor;
 }
 
-export function DropTile({ initialStep = 'deal' }: DropTileProps) {
+export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTileProps) {
   const [step, setStep] = useState<DropStep>(initialStep);
   const [digits, setDigits] = useState('');
   const [agreed, setAgreed] = useState(false);
@@ -276,12 +279,12 @@ export function DropTile({ initialStep = 'deal' }: DropTileProps) {
     cls: (otp[i] ? 'is-filled' : '') + (i === Math.min(otp.length, 5) && otp.length < 6 ? ' is-active' : ''),
   }));
 
-  const offerLine = info?.offerTitle || 'Free mocktail with every plate';
+  const offerLine = door.head.filter(Boolean).join(' ');
 
   const m: DropTileModel = {
-    merchant: info?.merchantName || 'CocoChill',
+    merchant: door.name,
     offerLine,
-    customTitle: offerLine.toLowerCase() !== 'free mocktail with every plate',
+    door,
     ids: { phone: `${uid}-phone`, help: `${uid}-phone-help`, agree: `${uid}-agree`, pin: `${uid}-pin` },
     info,
     code,
@@ -290,7 +293,7 @@ export function DropTile({ initialStep = 'deal' }: DropTileProps) {
     busy,
     sendLabel: busy ? 'Sending…' : 'Send my code',
     otpErrText,
-    directionsHref: DROP.directionsUrl,
+    directionsHref: directionsUrl(door),
     shareHref: whatsappShareUrl(),
 
     isDeal: is('deal'), isPhone: is('phone'), isOtp: is('otp'), isCode: is('code'), isVenue: is('venue'),

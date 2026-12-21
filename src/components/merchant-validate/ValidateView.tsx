@@ -114,10 +114,10 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
         </div>
         <div className="val-venue">
           <div>
-            <h1 className="val-name">CocoChill</h1>
+            <h1 className="val-name">Cyclone</h1>
             <p className="val-deal">
-              {"Free mocktail "}
-              <span className="pp-serif">with every plate</span>
+              {"Free treat "}
+              <span className="pp-serif">with your meal</span>
             </p>
           </div>
           <div className="val-counters">
@@ -152,7 +152,7 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
             )}
           </div>
           <div className={`val-field ${m.fieldClass}`}>
-            <span className="val-prefix">COCO</span>
+            <span className="val-prefix">CYCL</span>
             <div className="val-cells">
               <input id={m.inputId} className="val-input" type="text" inputMode="none" pattern="[0-9]*" autoComplete="off" value={m.code} onChange={m.setCode} onKeyDown={m.keyDown} ref={inputRef} />
               {m.cellsA.map((c, $index) => (
@@ -178,9 +178,9 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
                     <use href="#val-g" />
                   </svg>
                   {' '}
-                  <span className="val-ph-strip">CocoChill</span>
+                  <span className="val-ph-strip">Cyclone</span>
                   {' '}
-                  <span className="val-ph-coco">COCO</span>
+                  <span className="val-ph-coco">CYCL</span>
                   {' '}
                   <span className="val-ph-digits">482 917</span>
                   {' '}
@@ -216,7 +216,7 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
                   <li className="val-rs-line" aria-hidden="true" />
                   <li className="val-rs">
                     <span className="val-rs-n">3</span>
-                    Serve the mocktail
+                    Serve the treat
                   </li>
                 </ol>
               </div>
@@ -233,8 +233,8 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
                 <div className="val-st-main">
                   <h2 className="val-verdict">Valid</h2>
                   <p className="val-offer">
-                    {"Free mocktail "}
-                    <span className="pp-serif">with every plate</span>
+                    {"Free treat "}
+                    <span className="pp-serif">with the matching dish</span>
                   </p>
                 </div>
               </div>
@@ -346,14 +346,14 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                   </svg>
-                  COCO 482 917 · early member
+                  CYCL 482 917 · early member
                 </p>
                 <h2 className="val-done-title">
                   <span className="pp-serif">Validated</span>
                   {' '}
                   <span>· {m.doneAt}</span>
                 </h2>
-                <p className="val-done-sub">Serve the mocktail. The guest's phone now shows Used.</p>
+                <p className="val-done-sub">Serve the treat. The guest's phone now shows Used.</p>
                 <div className="val-done-actions">
                   <button type="button" className="pp-btn val-btn-next" onClick={m.reset}>
                     Next code
@@ -388,7 +388,7 @@ export function ValidateView({ m, inputRef }: { m: ValidateModel; inputRef: Ref<
                   <p className="val-line">
                     {"Validated here "}
                     <span className="val-line-b">today at {m.usedAt}</span>
-                    . Don't serve the free mocktail again.
+                    . Don't serve the free treat again.
                   </p>
                 </div>
               </div>

@@ -244,6 +244,22 @@ begin
   return case when v_pin = p_pin then 'ok' else 'wrong' end;
 end $$;
 
+-- Launch partners shown on the landing page: live offers of the restaurants the server names, nothing else.
+drop function if exists public.drop_partner_offers(text, uuid[]);
+create function public.drop_partner_offers(p_secret text, p_restaurants uuid[])
+returns table (restaurant_id uuid, restaurant_name text, area text, city text, cover_image text, title text, description text)
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+begin
+  perform public.drop_auth(p_secret);
+  return query select r.id, r.name, r.area, r.city, r.cover_image, o.title, o.description
+    from public.restaurant_offers o join public.restaurants r on r.id = o.restaurant_id
+   where o.restaurant_id = any (p_restaurants[1:20])
+     and o.is_active and r.is_active
+     and (o.start_at is null or o.start_at <= now())
+     and (o.end_at is null or o.end_at >= now())
+   order by array_position(p_restaurants, o.restaurant_id), o.created_at;
+end $$;
+
 do $$
 declare f text;
 begin
@@ -259,7 +275,8 @@ begin
     'drop_upsert_order(text, text, text, text, text, numeric, text, text)',
     'drop_set_order_status(text, text, text)',
     'drop_offer(text, uuid)',
-    'drop_offer_pin_check(text, uuid, text)'
+    'drop_offer_pin_check(text, uuid, text)',
+    'drop_partner_offers(text, uuid[])'
   ] loop
     execute format('revoke all on function public.%s from public', f);
     execute format('grant execute on function public.%s to anon, authenticated, service_role', f);

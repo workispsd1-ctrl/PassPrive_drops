@@ -83,7 +83,7 @@ export function FlowView() {
           <div className="flow-cap">
             <span className="flow-n">5</span>
             <div>
-              <p className="flow-t">Shows it at CocoChill</p>
+              <p className="flow-t">Shows it at Cyclone</p>
               <p className="flow-s">Big and high contrast, for staff.</p>
             </div>
             <span className="flow-arrow" aria-hidden="true">

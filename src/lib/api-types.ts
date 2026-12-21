@@ -50,7 +50,7 @@ export type CodeStatusResponse = { status: 'valid' | 'used' | 'expired' | 'notfo
 
 /** POST /api/merchant/codes/check  (staff screen; protect with venue auth in production) */
 export interface CodeCheckBody {
-  /** The 6 digits after the COCO prefix. */
+  /** The 6 digits after the drop's code prefix. */
   digits: string;
 }
 export type CodeStatus = 'valid' | 'used' | 'notfound' | 'expired';

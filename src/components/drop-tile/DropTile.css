@@ -300,3 +300,7 @@
   .dt-photo{transition:transform .7s var(--pp-ease)}
   .dt-media:hover .dt-photo{transform:scale(-1.035,1.035)}
 }
+
+/* the venue's own cover photo: shown as is, never mirrored */
+.dt-photo.dt-photo--venue{object-position:50% 50%;transform:none}
+@media (prefers-reduced-motion:no-preference){.dt-media:hover .dt-photo.dt-photo--venue{transform:scale(1.035)}}

@@ -48,9 +48,9 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
               {' '}
               <span className="pp-stat faq-cap">
                 <img src={img.coin.src} alt="" loading="lazy" decoding="async" />
-                {"1 plate "}
+                {"1 meal "}
                 <b>+</b>
-                {" 1 mocktail"}
+                {" 1 treat"}
               </span>
             </figure>
           </div>
@@ -90,14 +90,14 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
               <div className={`faq-item ${m.c2}`}>
                 <h3 className="faq-q">
                   <button type="button" className="faq-btn" aria-expanded={m.o2} onClick={m.t2}>
-                    <span>How do I use my code at CocoChill?</span>
+                    <span>How do I use my code at Cyclone?</span>
                     <i className="faq-ic" aria-hidden="true" />
                   </button>
                 </h3>
                 {m.o2 && (
                   <div className="faq-a">
                     <p>
-                      {"Order your plates, show your code, and your server enters it. One free mocktail per plate"}
+                      {"Order a Chicken Burger, a Pizza, or the Entrecôte, Saumon or Magret, show your code, and your server enters it. Your iced tea, thé artisanal or Mini Moelleux Choco is on the house"}
                       {m.info?.maxPerTable ? `, up to ${m.info.maxPerTable} per table` : ''}
                       {". Dine-in only"}
                       {m.info?.endDate ? `, until ${m.info.endDate}` : ''}
@@ -154,8 +154,8 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
             </div>
             <div className="faq-end">
               <p>
-                {"Free mocktail, "}
-                <span className="pp-serif">with every plate.</span>
+                {"A free treat, "}
+                <span className="pp-serif">with your meal.</span>
               </p>
               <a className="pp-btn pp-btn--sm" href="#drop">
                 Redeem deal

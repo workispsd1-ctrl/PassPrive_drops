@@ -4,7 +4,7 @@ import './page.css';
 
 // Staff-only screen. TODO before launch: put it behind venue authentication (PIN or login), see docs/HANDOFF.md.
 export const metadata: Metadata = {
-  title: 'Validate a code · PassPrivé for CocoChill',
+  title: 'Validate a code · PassPrivé for Cyclone',
   robots: { index: false, follow: false },
 };
 
