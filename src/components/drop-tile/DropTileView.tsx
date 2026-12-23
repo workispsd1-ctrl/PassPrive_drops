@@ -221,8 +221,8 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 <use href="#dt-arr" />
               </svg>
             </button>
-            <p className="dt-micro">30 seconds. Just your mobile number.</p>
-            <ol className="dt-rail dt-rail--deal" aria-label="How redeeming works">
+            <p className="dt-micro">Under a minute. Your mobile number, plus name and email the first time.</p>
+            <ol className="dt-rail dt-rail--deal" aria-label="How to get your code">
               <li className="dt-rs">
                 <b className="dt-rs-n">
                   <span>1</span>
@@ -234,16 +234,27 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 <b className="dt-rs-n">
                   <span>2</span>
                 </b>
-                SMS code
+                Verify by SMS
               </li>
               <li className="dt-rs-line" aria-hidden="true" />
               <li className="dt-rs">
                 <b className="dt-rs-n">
                   <span>3</span>
                 </b>
-                Redeem at {m.merchant}
+                Get your code
               </li>
             </ol>
+            <p className="dt-ways-h dt-ways-h--deal">At {m.merchant}, either:</p>
+            <ul className="dt-ways-deal" aria-label="Two ways to redeem">
+              <li>
+                <span className="dt-ways-tag">Option 1</span>
+                <span><b>Show your code.</b> Staff enter it.</span>
+              </li>
+              <li>
+                <span className="dt-ways-tag">Option 2</span>
+                <span><b>Staff give you a PIN.</b> Type it under your code.</span>
+              </li>
+            </ul>
             <p className="dt-terms">
               {m.info?.endDate ? `Until ${m.info.endDate} · ` : ''}
               {"Dine-in · one deal per number here · "}
@@ -270,7 +281,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                   <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
               </b>
-              SMS code
+              Verify by SMS
             </li>
             <li className="dt-rs-line" aria-hidden="true" />
             <li className={`dt-rs ${m.r3}`}>
@@ -610,7 +621,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                   </svg>
                 </b>
-                SMS code
+                Verify by SMS
               </li>
               <li className="dt-rs-line" aria-hidden="true" />
               <li className="dt-rs is-on">

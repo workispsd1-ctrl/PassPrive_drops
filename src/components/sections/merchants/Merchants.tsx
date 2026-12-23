@@ -22,6 +22,7 @@ export function Merchants() {
   const [tried, setTried] = useState(false);
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
+  const [sendErr, setSendErr] = useState(false);
 
   const okBiz = biz.trim().length > 1;
   const okName = person.trim().length > 1;
@@ -41,6 +42,8 @@ export function Merchants() {
     biz, person, town,
     phone: formatMuMobile(digits),
     showForm: !done,
+    sending,
+    sendErr,
     done,
     errBiz: tried && !okBiz,
     errName: tried && !okName,
@@ -65,10 +68,14 @@ export function Merchants() {
         return;
       }
       setSending(true);
+      setSendErr(false);
       try {
         const res = await api.merchantInterest({ business: biz.trim(), name: person.trim(), phone: digits, type: type >= 0 ? TYPES[type] : null, town: town.trim() });
         if (res.ok) setDone(true);
-        else setTried(true);
+        else if (res.error === 'invalid') setTried(true);
+        else setSendErr(true);
+      } catch {
+        setSendErr(true);
       } finally {
         setSending(false);
       }

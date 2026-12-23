@@ -23,6 +23,8 @@ export interface MerchantsModel {
   phone: string;
   setPhone: ChangeEventHandler<HTMLInputElement>;
   errPhone: boolean;
+  sending: boolean;
+  sendErr: boolean;
   k0: string;
   p0: boolean;
   pick0: () => void;
@@ -178,7 +180,18 @@ export function MerchantsView({ m, rootRef }: { m: MerchantsModel; rootRef: Ref<
                     {"We'll use these details only to contact you about partnering with PassPrivé. "}
                     <Link className="pp-link" href="/privacy">Privacy Notice</Link>
                   </p>
-                  <button type="submit" className="pp-btn pp-btn--blue pp-btn--full">I'm interested</button>
+                  {m.sendErr && (
+                    <p className="mer-err mer-err--send" role="alert">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7.5v5.5M12 16.5v.2" />
+                      </svg>
+                      {"We couldn't send that. Check your connection and try again, or email hello@passpriveadmin.com."}
+                    </p>
+                  )}
+                  <button type="submit" className="pp-btn pp-btn--blue pp-btn--full" disabled={m.sending} aria-busy={m.sending}>
+                    {m.sending ? 'Sending…' : "I'm interested"}
+                  </button>
                 </form>
               )}
               {m.done && (

@@ -81,7 +81,16 @@
 .dt-rs.is-done .dt-rs-n span{display:none}
 .dt-rs-line{flex:1;min-width:8px;border-top:1.5px dashed var(--pp-hair)}
 .dt-rail--flow{margin:15px 12px 0}
-.dt-rail--deal{margin-top:13px}
+.dt-rail--deal{margin-top:14px}
+.dt-ways-h--deal{margin:14px 0 0;font-size:14px}
+.dt-ways-deal{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.dt-ways-deal li{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:#fff7f3;font:500 13.5px/1.4 var(--pp-sans);color:var(--pp-ink);text-align:left}
+.dt-ways-deal b{font-weight:700;color:var(--pp-navy)}
+.dt-ways-tag{flex:none;margin-top:1px;padding:4px 8px;border-radius:100px;background:var(--pp-navy);font:800 10px/1 var(--pp-sans);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+/* Steps: number over label at every width, so the row never overflows. */
+.dt-rail--deal{align-items:flex-start;gap:4px}
+.dt-rail--deal .dt-rs{flex:1;flex-direction:column;gap:6px;white-space:normal;text-align:center}
+.dt-rail--deal .dt-rs-line{flex:none;width:14px;min-width:0;margin-top:12px}
 
 /* step panels */
 .dt-panel{margin-top:16px;padding:0 12px}

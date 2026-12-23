@@ -11,6 +11,7 @@ import { muMobileError, normaliseMuMobile } from '@/lib/phone';
 import * as mock from './mock-backend';
 import { ApiError, classifyOtpError, registerPhone, sendOtp, sessionFromResult, userFromSession, verifyOtp, type Session } from './passprive-api';
 import { cleanCoupon, dropOffer, isPin, offerLive, type DropOffer } from './offer';
+import { sendLeadToSheet } from './leads-sheet';
 import { addLead, codeStatusAt, dropSettings, endOf, isValidCodeDigits, issuedCount, pinRedeem, recordVerifiedMember } from './store';
 
 export const useMock = process.env.DROPS_MOCK === '1';
@@ -233,7 +234,10 @@ export async function merchantInterest(b: MerchantInterestBody): Promise<Merchan
   const phone = String(b.phone ?? '').replace(/\D/g, '');
   if (business.length < 2 || name.length < 2 || muMobileError(phone)) return { ok: false, error: 'invalid' };
   try {
-    await addLead({ business, name, phone, type: b.type, town: String(b.town ?? '').trim() });
+    const lead = { business, name, phone, type: b.type, town: String(b.town ?? '').trim() };
+    await addLead(lead);
+    // The database row is the record; the sheet is the team's working copy, so a sheet failure is only logged.
+    await sendLeadToSheet(lead);
     return { ok: true };
   } catch (e) {
     console.error('[merchant/interest]', msg(e));
