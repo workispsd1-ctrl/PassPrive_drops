@@ -1,8 +1,8 @@
 // Browser-side calls to the page's API routes. Every UI component goes through these functions.
 import type {
-  CheckoutBody, CheckoutResponse, CodeCheckBody, CodeCheckResponse, CodeRedeemBody, CodeRedeemResponse, ConfirmBody, ConfirmResponse,
+  CheckoutBody, CheckoutResponse, ConfirmBody, ConfirmResponse, DropRegisterBody, DropRegisterResponse,
   MeResponse, MemberOtpRequestBody, MemberOtpRequestResponse, MemberOtpVerifyBody, MemberOtpVerifyResponse,
-  MerchantInterestBody, MerchantInterestResponse, MerchantStats, OtpRequestBody, OtpRequestResponse, OtpVerifyBody, OtpVerifyResponse,
+  MerchantInterestBody, MerchantInterestResponse, OtpRequestBody, OtpRequestResponse, OtpVerifyBody, OtpVerifyResponse,
   CodeStatusBody, CodeStatusResponse, PinRedeemBody, PinRedeemResponse,
   PlansResponse, RegisterBody, RegisterResponse,
 } from './api-types';
@@ -26,10 +26,7 @@ export const api = {
   verifyOtp: (b: OtpVerifyBody) => post<OtpVerifyBody, OtpVerifyResponse>('/api/drops/otp/verify', b),
   redeemWithPin: (b: PinRedeemBody) => post<PinRedeemBody, PinRedeemResponse>('/api/drops/redeem-pin', b),
   codeStatus: (b: CodeStatusBody) => post<CodeStatusBody, CodeStatusResponse>('/api/drops/status', b),
-  checkCode: (b: CodeCheckBody) => post<CodeCheckBody, CodeCheckResponse>('/api/merchant/codes/check', b),
-  redeemCode: (b: CodeRedeemBody) => post<CodeRedeemBody, CodeRedeemResponse>('/api/merchant/codes/redeem', b),
-  undoRedeem: (b: CodeRedeemBody) => post<CodeRedeemBody, CodeRedeemResponse>('/api/merchant/codes/undo', b),
-  merchantStats: () => get<MerchantStats | null>('/api/merchant/stats'),
+  registerDrop: (b: DropRegisterBody) => post<DropRegisterBody, DropRegisterResponse>('/api/drops/register', b),
   merchantInterest: (b: MerchantInterestBody) => post<MerchantInterestBody, MerchantInterestResponse>('/api/merchant/interest', b),
   // Founding membership (PassPrivé account + iVeri)
   plans: () => get<PlansResponse>('/api/membership/plans'),

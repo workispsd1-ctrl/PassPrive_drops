@@ -284,7 +284,7 @@ export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
               <span className="pp-serif">first.</span>
             </p>
             <a className="pp-btn" href="#drop">
-              Redeem Drop 01
+              Redeem a drop
               <svg className="pp-arrow" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="12" fill="#fff" />
                 <path d="M7.5 12h8.6M12.6 8.2l3.8 3.8-3.8 3.8" fill="none" stroke="#e24400" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />

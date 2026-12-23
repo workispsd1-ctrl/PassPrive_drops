@@ -2,12 +2,12 @@ import 'server-only';
 import { FIRST_DOOR, type DropDoor } from '@/lib/doors';
 import { dbConfigured, rpc } from './db';
 
-type Partner = Omit<DropDoor, 'no' | 'photo' | 'support'> & { id: string; support?: string };
+type Partner = Omit<DropDoor, 'no' | 'photo' | 'support'> & { support?: string };
 
 // The Privé Drops, in drop order. Only these restaurants are shown: to add, remove or reorder a drop, edit this list.
 // Photos and the small print under the headline come live from each restaurant's offers in the partner dashboard.
 const PARTNERS: Partner[] = [
-  { id: '2a77dd5b-e7c7-490c-a434-0262dda5f4cd', ...FIRST_DOOR },
+  { ...FIRST_DOOR },
   { id: '3620596c-d551-4311-ba1d-cc16de7717e0', name: 'Altimate Sushi', place: 'Grand Baie', head: ['Free mocktail', 'with your meal'], pill: ['1 meal', '1 mocktail'] },
   { id: '458129c0-dedf-4f30-9636-ec5137defc9b', name: 'A Sugar Affair', place: 'Ebène', head: ['10% off', 'cakes & savouries'], pill: null },
   { id: '217dd09d-0857-4cef-b7b9-9e6cef335796', name: 'Il Padrino', place: 'Flic en Flac', head: ['Up to 10% off', 'your final bill'], pill: null },
@@ -50,6 +50,7 @@ export async function dropDoors(): Promise<DropDoor[]> {
     const l = live.get(id);
     return {
       ...p,
+      id,
       no: String(i + 1).padStart(2, '0'),
       photo: l?.photo ?? null,
       // A hand-written line wins (Cyclone's three treats); otherwise the offer's own description.

@@ -2,10 +2,8 @@
 // Visible copy lives in the view files. Live facts (stock, dates, counts) come from the Drop tab of the Google Sheet.
 
 export const DROP = {
-  number: '01',
-  merchant: 'Cyclone',
   /** Printed prefix of every promo code for this drop; staff only type the 6 digits after it. */
-  codePrefix: 'CYCL',
+  codePrefix: 'DROP',
   /** Version tag stored with every consent record; bump it whenever the consent wording changes. */
   consentVersion: '2026-11-drop01-v1',
 } as const;
@@ -18,7 +16,7 @@ export function whatsappShareUrl(): string {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
-/** "CYCL 482 917" -> ["CYCL", "482", "917"] */
+/** "DROP 482 917" -> ["DROP", "482", "917"] */
 export function codeGroups(code: string): string[] {
   return code.trim().split(/\s+/);
 }

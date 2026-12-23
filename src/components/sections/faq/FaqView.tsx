@@ -1,12 +1,15 @@
 // Markup for <Faq>, converted from design/canvas/project/Faq.dc.html.
 // Pure view: all state and handlers come in through `m` (see Faq.tsx).
 import type { DropInfo } from '@/lib/api-types';
+import type { DropDoor } from '@/lib/doors';
 import { type CSSProperties, type Ref } from 'react';
 import { img } from '@/lib/images';
 
 export interface FaqModel {
   /** Live drop facts from the Google Sheet; null until loaded or when not set. */
   info: DropInfo | null;
+  /** The drop picked in the hero strip; the redeem question follows it. */
+  door: DropDoor;
   c0: string;
   o0: boolean;
   t0: () => void;
@@ -82,7 +85,7 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
                 {m.o1 && (
                   <div className="faq-a">
                     <p>
-                      A deal released to early members before the app launches, one at a time. Each drop has a set number of codes and an end date. When the codes are gone, so is the drop.
+                      A handpicked deal released to early members before the app launches, with new drops added over time. Each drop has a set number of codes and an end date. When the codes are gone, so is the drop.
                     </p>
                   </div>
                 )}
@@ -90,14 +93,14 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
               <div className={`faq-item ${m.c2}`}>
                 <h3 className="faq-q">
                   <button type="button" className="faq-btn" aria-expanded={m.o2} onClick={m.t2}>
-                    <span>How do I use my code at Cyclone?</span>
+                    <span>{`How do I use my code at ${m.door.name}?`}</span>
                     <i className="faq-ic" aria-hidden="true" />
                   </button>
                 </h3>
                 {m.o2 && (
                   <div className="faq-a">
                     <p>
-                      {"Order a Chicken Burger, a Pizza, or the Entrecôte, Saumon or Magret, show your code, and your server enters it. Your iced tea, thé artisanal or Mini Moelleux Choco is on the house"}
+                      {`${m.door.support.trim().replace(/([^.!?])$/, '$1.')} Show your code before you pay and your server enters it`}
                       {m.info?.maxPerTable ? `, up to ${m.info.maxPerTable} per table` : ''}
                       {". Dine-in only"}
                       {m.info?.endDate ? `, until ${m.info.endDate}` : ''}
@@ -116,7 +119,7 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
                 {m.o3 && (
                   <div className="faq-a">
                     <p>
-                      It is your membership, and it keeps the drop to one code per person. We use it to send your code and to tell you when the app is live. You can opt out anytime.
+                      It is your membership, and it keeps each drop to one deal per person at each restaurant. We use it to send your code and to tell you when the app is live. You can opt out anytime.
                     </p>
                   </div>
                 )}
@@ -139,14 +142,14 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
               <div className={`faq-item ${m.c5}`}>
                 <h3 className="faq-q">
                   <button type="button" className="faq-btn" aria-expanded={m.o5} onClick={m.t5}>
-                    <span>What if the app launches late?</span>
+                    <span>When does my 12-month membership start?</span>
                     <i className="faq-ic" aria-hidden="true" />
                   </button>
                 </h3>
                 {m.o5 && (
                   <div className="faq-a">
                     <p>
-                      {"Your 12 months only start on launch day, so a later launch never shortens your membership. If you'd rather not wait, contact PassPrivé support for a refund, processed back to the card you paid with."}
+                      {"Your 12 months begin on launch day, not the day you sign up, so even if our launch timeline shifts, you still get your full year. If you change your mind before launch, contact PassPrivé support for a refund processed back to the card you paid with."}
                     </p>
                   </div>
                 )}
@@ -165,6 +168,11 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
                 </svg>
               </a>
             </div>
+            <p className="faq-more">
+              {"Got more questions? We're happy to help at "}
+              <a className="pp-link" href="mailto:hello@passpriveadmin.com">hello@passpriveadmin.com</a>
+              .
+            </p>
           </div>
         </div>
       </div>

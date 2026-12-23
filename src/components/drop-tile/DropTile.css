@@ -9,7 +9,7 @@
 .dt-tabwrap::before{left:-7px;clip-path:polygon(100% 0,0 100%,100% 100%)}
 .dt-tabwrap::after{right:-7px;clip-path:polygon(0 0,0 100%,100% 100%)}
 .dt-tab{display:flex;flex-direction:column;align-items:center;gap:4px;width:60px;padding:13px 0 25px;color:var(--pp-navy);background:linear-gradient(180deg,#f7df95,#f9d25a 45%,#d9a93a);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 14px),0 100%);font:700 9.5px/1 var(--pp-sans);letter-spacing:.18em;text-transform:uppercase}
-.dt-tab b{font:italic 700 25px/1 var(--pp-serif);letter-spacing:0}
+.dt-tab-mark{width:20px;height:22px;fill:currentColor}
 
 /* media: the app's notched photo with the orange lip */
 .dt-media{position:relative;aspect-ratio:460/262;border-radius:22px;background:#d9d2c8;box-shadow:0 7px 0 var(--pp-lip)}
@@ -93,6 +93,8 @@
 .dt-field.is-err{background:#fef2f2;box-shadow:inset 0 0 0 2px #dc2626}
 .dt-prefix{flex:none;margin-left:8px;padding:0 12px;border-radius:10px;background:#fff1ec;font:700 16px/40px var(--pp-sans);color:var(--pp-ink)}
 .dt-input{flex:1;min-width:0;height:100%;padding:0 14px;border:0;border-radius:14px;background:transparent;font:700 20px/1 var(--pp-sans);letter-spacing:.05em;font-variant-numeric:tabular-nums;color:var(--pp-navy)}
+.dt-input--text{font:600 17px/1 var(--pp-sans);letter-spacing:0}
+.dt-field + .dt-label{margin-top:14px}
 .pp .dt-input:focus-visible{outline:none}
 .dt-input::placeholder{color:#b4adbd;font-weight:600}
 .dt-help{margin:8px 0 0;font:400 13px/1.45 var(--pp-sans);color:var(--pp-muted)}
@@ -179,6 +181,15 @@
 .dt-venue-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .dt-vs{display:flex;flex-direction:column;gap:7px;padding:11px 12px 12px;border-radius:14px;background:#fff7f3;font:600 13px/1.3 var(--pp-sans);color:var(--pp-navy)}
 .dt-vs b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pp-navy);font:800 11.5px/1 var(--pp-sans);color:#fff}
+.dt-ways-h{margin:16px 0 0;font:800 15px/1.3 var(--pp-sans);color:var(--pp-navy)}
+.dt-way-h{display:flex;align-items:center;gap:8px;margin:12px 0 0;font:700 13px/1.3 var(--pp-sans);color:var(--pp-navy);text-align:left}
+.dt-way-h span{flex:none;padding:4px 8px;border-radius:100px;background:var(--pp-navy);font:800 10px/1 var(--pp-sans);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.dt-way-h + .dt-venue-steps{margin-top:8px}
+.dt-way-h--venue{justify-content:center;margin-top:16px}
+.dt-way-h--pin{margin:0 0 10px}
+.dt-pin-steps{display:grid;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.dt-pin-steps li{display:flex;align-items:center;gap:8px;font:600 12.5px/1.35 var(--pp-sans);color:var(--pp-navy)}
+.dt-pin-steps b{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pp-orange);font:800 10.5px/1 var(--pp-sans);color:#fff}
 .dt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .dt-actions .dt-act-main{grid-column:1 / -1;height:54px}
 .dt-act{height:46px;padding:0 12px;font-size:14.5px;gap:7px}
@@ -244,7 +255,7 @@
   .dt-card{padding:8px 8px 16px;border-radius:28px}
   .dt-tabwrap{right:18px}
   .dt-tab{width:50px;padding:11px 0 22px;font-size:9px}
-  .dt-tab b{font-size:21px}
+  .dt-tab-mark{width:17px;height:19px}
   .dt-badge{height:26px;padding:0 9px 0 28px;font-size:12px}
   .dt-badge-coin{width:24px;height:23px}
   .dt-headwrap,.dt-body,.dt-panel{padding:0 8px}
@@ -270,7 +281,7 @@
 @container dt (max-width:335px){
   .dt-badge{height:24px;padding:0 8px 0 25px;font-size:11px}.dt-badge-coin{width:22px;height:21px}
   .dt-badge--aqua span{display:none}
-  .dt-tabwrap{right:14px}.dt-tab{width:44px}.dt-tab b{font-size:19px}
+  .dt-tabwrap{right:14px}.dt-tab{width:44px}.dt-tab-mark{width:15px;height:17px}
   .dt-actions{grid-template-columns:1fr}
 }
 

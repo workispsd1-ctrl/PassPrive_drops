@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
 import { useReveal } from '@/lib/useReveal';
 import { useDropInfo } from '@/lib/useDropInfo';
 import type { DropDoor } from '@/lib/doors';
+import { setSelectedDrop, useSelectedDrop } from '@/lib/selectedDrop';
 import { HeroView } from './HeroView';
 import './Hero.css';
 
@@ -17,11 +17,11 @@ const BACK_SWAGS = [1, 2, 3, 4, 5];
 export function Hero({ doors }: { doors: DropDoor[] }) {
   const rootRef = useReveal();
   const info = useDropInfo();
-  const [selected, setSelected] = useState(0);
+  const selected = useSelectedDrop();
 
   // Picking a drop swaps the deal tile; on small screens the tile is off screen, so bring it into view.
   const selectDoor = (i: number) => {
-    setSelected(i);
+    setSelectedDrop(i);
     document.getElementById('drop')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 

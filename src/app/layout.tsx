@@ -22,10 +22,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'PassPrivé Drops: early member deals in Mauritius',
   description:
-    "Mauritius' everyday savings app is almost here. Redeem Drop 01, a free treat with your meal at Cyclone, and become an early member.",
+    "Mauritius' everyday savings app is almost here. Redeem a Privé Drop, handpicked deals live now, and become an early member.",
   openGraph: {
     title: 'Skip the waitlist. Treat yourself.',
-    description: 'A free treat with your meal at Cyclone. Early members only. Redeem with your mobile number.',
+    description: 'Handpicked Christmas deals, live now. Early members only. Redeem with your mobile number.',
     siteName: 'PassPrivé',
     locale: 'en_MU',
     type: 'website',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Skip the waitlist. Treat yourself.',
-    description: 'A free treat with your meal at Cyclone. Early members only. Redeem with your mobile number.',
+    description: 'Handpicked Christmas deals, live now. Early members only. Redeem with your mobile number.',
   },
 };
 

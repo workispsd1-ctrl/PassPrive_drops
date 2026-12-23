@@ -84,6 +84,8 @@
 .hero-drops-h .pp-serif{font-size:22px;letter-spacing:0;background:linear-gradient(92deg,#ffc58c,#f9d25a 60%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
 .hero-howlink{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:15px;white-space:nowrap}
 .hero-howlink svg{width:15px;height:15px}
+.hero-drops-more{display:flex;align-items:center;gap:8px;margin:14px 0 0;font:600 14px/1.3 var(--pp-sans);letter-spacing:.01em;color:var(--pp-cream)}
+.hero-drops-more svg{flex:none;width:12px;height:12px;fill:var(--pp-gold)}
 
 /* advent doors */
 .hero-doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
@@ -106,7 +108,6 @@
 .hero-door-in{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit;background:#12402e;box-shadow:0 0 0 1.5px #f9d25a,0 0 36px rgba(249,210,90,.42),0 14px 26px rgba(0,0,0,.32);color:#fff;text-decoration:none}
 .hero-door-in img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transform-origin:62.6% 25.7%;transform:scale(-1.7,1.7);transition:transform .7s var(--pp-ease)}
 .hero-door-in::before{content:"";position:absolute;left:0;top:0;bottom:0;z-index:1;width:36%;background:linear-gradient(90deg,rgba(14,25,45,.42),rgba(14,25,45,0));pointer-events:none}
-.hero-door-tab{position:absolute;right:9px;top:0;z-index:2;width:28px;padding:6px 0 12px;background:var(--pp-grad-gold);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 6px),0 100%);font:italic 700 13px/1 var(--pp-serif);color:var(--pp-navy);text-align:center}
 .hero-door-name{display:none}
 .hero-door--live .hero-door-cap{display:inline-flex;align-items:center;gap:5px;background:var(--pp-orange-t);box-shadow:0 4px 10px rgba(0,0,0,.3);color:#fff}
 .hero-door--live .hero-door-cap::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
@@ -171,6 +172,7 @@
   .hero-coming{justify-content:center}
   .hero-drops-top{justify-content:center}
   .hero-drops-h{justify-content:center}
+  .hero-drops-more{justify-content:center}
   .hero-bb--gold{--len:70px;right:7%}
   .hero-bk--3,.hero-bk--5,.hero-bk--8,.hero-spark{display:none}
 }
@@ -178,6 +180,7 @@
   .hero-night{padding-bottom:44px;border-radius:0 0 32px 32px;box-shadow:0 22px 36px -24px rgba(14,25,45,.4)}
   .hero-ribbon{font-size:12px;gap:6px;height:34px}
   .hero-ribbon .pp-serif{font-size:13px}
+  .hero-ribbon-x{display:none}
   .hero-bar{height:56px;padding:0 16px}
   .hero-logo img{height:30px}
   .hero .hero-navcta{height:40px;padding:0 17px;font-size:14.5px}
@@ -202,6 +205,7 @@
   .hero-drops{margin-top:28px}
   .hero-drops-top{justify-content:flex-start;margin-bottom:14px}
   .hero-drops-h{justify-content:flex-start;font-size:21px}
+  .hero-drops-more{justify-content:flex-start;margin-top:12px;font-size:13px}
   .hero-drops-h .pp-serif{font-size:17.5px}
   .hero-doors{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .hero-door{aspect-ratio:80/112;border-radius:13px}
@@ -211,8 +215,7 @@
   .hero-door-in::before{width:70px}
   .hero-door-name{display:block;position:absolute;left:calc(52% + 16px);top:24px;font:800 21px/1 var(--pp-sans);letter-spacing:-.01em;color:#fff}
   .hero-door--live .hero-door-cap{left:calc(52% + 16px);bottom:22px;transform:none;padding:6px 10px;font-size:10px;letter-spacing:.08em}
-  .hero-door-tab{right:14px;width:30px;padding:7px 0 13px;font-size:15px}
-  .hero-door-no{left:8px;top:7px;font-size:17px}
+    .hero-door-no{left:8px;top:7px;font-size:17px}
   .hero-door-lock{width:32px;height:32px;margin:-16px 0 0 -16px}
   .hero-door-lock svg{width:13px;height:15px}
   .hero-door-leaf::before{width:10px;margin-left:-5px}

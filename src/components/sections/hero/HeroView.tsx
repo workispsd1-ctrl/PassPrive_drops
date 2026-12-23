@@ -105,9 +105,9 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
           </svg>
           <span className="pp-serif">Zwaye Nwel</span>
           <i aria-hidden="true">·</i>
-          <span>8 drops are live</span>
-          <i aria-hidden="true">·</i>
-          <span>early members only</span>
+          <span>Your first wave of drops is live</span>
+          <i className="hero-ribbon-x" aria-hidden="true">·</i>
+          <span className="hero-ribbon-x">early members only</span>
         </p>
         <div className="hero-bar">
           <a className="hero-logo" href="#top">
@@ -197,7 +197,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
               </h1>
               <p className="hero-sub">
                 <b>PassPrivé</b>
-                {" opens with Privé Drops: Christmas deals at 8 restaurants, for early members only."}
+                {" opens with Privé Drops: handpicked Christmas deals, live now for early members only."}
                 <span className="hero-sub-2">{" Pick a drop, redeem it and you're in."}</span>
               </p>
             </div>
@@ -241,7 +241,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                 <div className="hero-drops-top">
                   <h2 className="hero-drops-h">
                     <span>Privé Drops</span>
-                    <span className="pp-serif">Christmas, one drop at a time.</span>
+                    <span className="pp-serif">Handpicked for Christmas.</span>
                   </h2>
                   <a className="pp-link pp-link--dark hero-howlink" href="#how">
                     How it works
@@ -253,13 +253,12 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                 <ol className="hero-doors" aria-label="Privé Drops. Pick one to see it in the deal tile.">
                   {m.doors.map((d, i) => (
                     <li className={`hero-door hero-door--live${i === m.selected ? ' is-on' : ''}`} key={d.no}>
-                      <button type="button" className="hero-door-in" onClick={() => m.selectDoor(i)} aria-pressed={i === m.selected} aria-label={`Drop ${d.no}, live now: ${d.name}`}>
+                      <button type="button" className="hero-door-in" onClick={() => m.selectDoor(i)} aria-pressed={i === m.selected} aria-label={`${d.name}, live now`}>
                         {d.photo ? (
                           <img className="hero-door-photo" src={d.photo} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                         ) : (
                           <img src={img.dealLemonCooler.src} alt="" loading="lazy" decoding="async" />
                         )}
-                        <b className="hero-door-tab" aria-hidden="true">{d.no}</b>
                         <strong className="hero-door-name" aria-hidden="true">{d.name}</strong>
                         <span className="hero-door-cap" aria-hidden="true">Live now</span>
                       </button>
@@ -271,6 +270,12 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                     </li>
                   ))}
                 </ol>
+                <p className="hero-drops-more">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#hero-sp" />
+                  </svg>
+                  More drops coming soon
+                </p>
               </div>
             </div>
           </div>
@@ -393,7 +398,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                 </svg>
                 <span className="hero-minitag" role="img" aria-label="A gift tag with a code on it">
                   <small>Your code</small>
-                  CYCL 482 917
+                  DROP 482 917
                 </span>
               </div>
               <h3 className="hero-step-t">

@@ -1,3 +1,6 @@
+-- Base schema for the Privé Drops page. After this file, run 2026-12-23-merchant-redeem.sql
+-- (drop partners, staff redemption from the partner dashboard, guest accounts, drop_record_member).
+
 create table if not exists public.drop_settings (
   key text primary key,
   value text not null default '',
@@ -105,47 +108,6 @@ begin
   return query select s.key, s.value from public.drop_settings s;
 end $$;
 
-create or replace function public.drop_record_member(
-  p_secret text, p_drop text, p_phone text, p_mode text, p_consent_version text, p_open boolean, p_codes_total int
-) returns table (code text, redeemed_at timestamptz)
-language plpgsql security definer set search_path = public, pg_temp as $$
-declare
-  v_row public.drop_members;
-  v_issued int;
-  v_base text;
-  v_digits text;
-begin
-  perform public.drop_auth(p_secret);
-  if p_phone !~ '^\+2305\d{7}$' then raise exception 'Mauritian mobile numbers only' using errcode = '22023'; end if;
-  if p_mode not in ('claim', 'list') then raise exception 'bad mode' using errcode = '22023'; end if;
-
-  perform pg_advisory_xact_lock(hashtext('drop:' || p_drop));
-
-  insert into public.drop_members (drop_key, phone, mode, consent_version)
-  values (p_drop, p_phone, p_mode, nullif(p_consent_version, ''))
-  on conflict (drop_key, phone) do update
-    set verified_at = now(),
-        consent_version = coalesce(nullif(excluded.consent_version, ''), public.drop_members.consent_version)
-  returning * into v_row;
-
-  if p_mode = 'claim' and v_row.code is null and p_open then
-    select count(*) into v_issued from public.drop_members m where m.drop_key = p_drop and m.code is not null;
-    if coalesce(p_codes_total, 0) = 0 or v_issued < p_codes_total then
-      loop
-        v_base := lpad(floor(random() * 100000)::int::text, 5, '0');
-        v_digits := v_base || public.drop_luhn(v_base);
-        exit when not exists (select 1 from public.drop_members m where m.code = v_digits);
-      end loop;
-      update public.drop_members
-         set code = v_digits, code_issued_at = now(), mode = 'claim'
-       where id = v_row.id
-      returning * into v_row;
-    end if;
-  end if;
-
-  return query select case when p_mode = 'claim' then v_row.code end, v_row.redeemed_at;
-end $$;
-
 create or replace function public.drop_counts(p_secret text, p_drop text) returns table (issued int, members int)
 language plpgsql stable security definer set search_path = public, pg_temp as $$
 begin
@@ -160,35 +122,6 @@ language plpgsql stable security definer set search_path = public, pg_temp as $$
 begin
   perform public.drop_auth(p_secret);
   return query select m.id, m.phone, m.code, m.redeemed_at, m.pin_fails from public.drop_members m where m.code = p_code;
-end $$;
-
-create or replace function public.drop_set_redeemed(p_secret text, p_id uuid, p_at timestamptz, p_via text) returns void
-language plpgsql security definer set search_path = public, pg_temp as $$
-begin
-  perform public.drop_auth(p_secret);
-  if p_at is null then
-    update public.drop_members set redeemed_at = null, redeemed_via = null where id = p_id;
-  else
-    update public.drop_members
-       set redeemed_at = p_at, redeemed_via = case when p_via = 'pin' then 'pin' else 'staff' end, pin_fails = 0
-     where id = p_id;
-  end if;
-end $$;
-
-create or replace function public.drop_set_pin_fails(p_secret text, p_id uuid, p_fails int) returns void
-language plpgsql security definer set search_path = public, pg_temp as $$
-begin
-  perform public.drop_auth(p_secret);
-  update public.drop_members set pin_fails = greatest(0, p_fails) where id = p_id;
-end $$;
-
-create or replace function public.drop_redemptions(p_secret text, p_drop text)
-returns table (code text, redeemed_at timestamptz)
-language plpgsql stable security definer set search_path = public, pg_temp as $$
-begin
-  perform public.drop_auth(p_secret);
-  return query select m.code, m.redeemed_at from public.drop_members m
-    where m.drop_key = p_drop and m.redeemed_at is not null order by m.redeemed_at desc;
 end $$;
 
 create or replace function public.drop_add_lead(
@@ -265,12 +198,8 @@ declare f text;
 begin
   foreach f in array array[
     'drop_settings_get(text)',
-    'drop_record_member(text, text, text, text, text, boolean, int)',
     'drop_counts(text, text)',
     'drop_member_by_code(text, text)',
-    'drop_set_redeemed(text, uuid, timestamptz, text)',
-    'drop_set_pin_fails(text, uuid, int)',
-    'drop_redemptions(text, text)',
     'drop_add_lead(text, text, text, text, text, text)',
     'drop_upsert_order(text, text, text, text, text, numeric, text, text)',
     'drop_set_order_status(text, text, text)',

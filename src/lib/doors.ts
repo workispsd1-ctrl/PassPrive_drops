@@ -1,5 +1,7 @@
 /** One drop: a card in the Privé Drops strip and, when picked, the big deal tile. */
 export interface DropDoor {
+  /** The restaurant (restaurants.id). The guest's PIN is checked against this restaurant. */
+  id: string;
   /** "01", "02", ... */
   no: string;
   /** Short name printed on the card and the tile. */
@@ -18,6 +20,7 @@ export interface DropDoor {
 
 /** Drop 01, used where the live list is not available (preview pages, database down). */
 export const FIRST_DOOR: DropDoor = {
+  id: '2a77dd5b-e7c7-490c-a434-0262dda5f4cd',
   no: '01',
   name: 'Cyclone',
   place: 'Ebène',

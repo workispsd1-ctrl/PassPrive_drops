@@ -23,7 +23,7 @@ export default async function Home() {
       <Statement />
       <AppShow />
       <Partners />
-      <Faq />
+      <Faq doors={doors} />
       <Merchants />
     </main>
   );

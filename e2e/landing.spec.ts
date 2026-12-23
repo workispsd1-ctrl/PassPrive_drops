@@ -80,19 +80,11 @@ test('tier cards open the checkout, which asks for the member number before payi
   await expect(page.locator('.pp-ph')).toHaveCount(0);
 });
 
-test('merchant screen: valid, redeemed, already used, not found', async ({ page }) => {
+test('old merchant screen points staff to the partner dashboard', async ({ page }) => {
   await page.goto('/merchant/validate');
-  const input = page.getByLabel('Enter promo code');
-  await input.fill('482917');
-  await expect(page.locator('.val-result')).toContainText('Valid');
-  await page.getByRole('button', { name: 'Mark as redeemed' }).click();
-  await expect(page.locator('.val-result')).toContainText('Validated');
-  await page.getByRole('button', { name: /Undo/ }).click();
-  await expect(page.locator('.val-result')).toContainText('Valid');
-  await input.fill('111111');
-  await expect(page.locator('.val-result')).toContainText('Already used');
-  await input.fill('123456');
-  await expect(page.locator('.val-result')).toContainText('No such code');
+  await expect(page.getByRole('heading', { name: 'Validate codes in your dashboard' })).toBeVisible();
+  const res = await page.request.post('/api/merchant/codes/redeem', { data: { digits: '482917' } });
+  expect(res.status()).toBe(404);
 });
 
 test('no console errors on the landing page', async ({ page }) => {

@@ -36,16 +36,9 @@ export async function dropOffer(): Promise<DropOffer | null> {
   };
 }
 
-// The coupon code the merchant gives the guest at the table. Exact match, case-sensitive.
-// Temporary: the partner dashboard will generate these per offer; until then every venue uses this one.
-export const MERCHANT_COUPON = 'Launchdeal';
-export const COUPON_MAX = 32;
-
-export const cleanCoupon = (v: unknown) => String(v ?? '').trim().slice(0, COUPON_MAX);
-
-export function checkCoupon(coupon: string): 'ok' | 'wrong' {
-  return coupon === MERCHANT_COUPON ? 'ok' : 'wrong';
-}
+// The PIN the restaurant gives the guest at the table: one of its live offer PINs (4-6 digits).
+export const cleanCoupon = (v: unknown) => String(v ?? '').replace(/\s/g, '').slice(0, 6);
+export const isPin = (v: string) => /^\d{4,6}$/.test(v);
 
 export function offerLive(o: DropOffer | null, now = Date.now()): boolean {
   if (!o) return true;

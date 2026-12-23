@@ -16,22 +16,6 @@ export function endOf(endDate: string): Date | null {
   return new Date(`${endDate}T23:59:59+04:00`);
 }
 
-export interface Member {
-  id: string;
-  phone: string;
-  code: string;
-  redeemed_at: string;
-  pin_fails: number;
-}
-
-const toMember = (r: Record<string, unknown>): Member => ({
-  id: String(r.id),
-  phone: String(r.phone ?? ''),
-  code: String(r.code ?? ''),
-  redeemed_at: String(r.redeemed_at ?? ''),
-  pin_fails: Number(r.pin_fails) || 0,
-});
-
 export async function issuedCount(): Promise<{ issued: number; members: number }> {
   const rows = await rpc<{ issued: number; members: number }[]>('drop_counts', { p_drop: dropKey() });
   return { issued: rows[0]?.issued ?? 0, members: rows[0]?.members ?? 0 };
@@ -57,6 +41,7 @@ export async function recordVerifiedMember(
   mode: 'claim' | 'list',
   consentVersion: string,
   open: boolean,
+  userId: string | null,
 ): Promise<{ digits: string | null; redeemedAt: string | null }> {
   const settings = await dropSettings();
   const rows = await rpc<{ code: string | null; redeemed_at: string | null }[]>('drop_record_member', {
@@ -66,21 +51,29 @@ export async function recordVerifiedMember(
     p_consent_version: consentVersion,
     p_open: open,
     p_codes_total: Number(settings.codes_total) || 0,
+    p_user_id: userId,
   });
   return { digits: rows[0]?.code ?? null, redeemedAt: rows[0]?.redeemed_at ?? null };
 }
 
-export async function findByCode(digits: string): Promise<Member | null> {
-  const rows = await rpc<Record<string, unknown>[]>('drop_member_by_code', { p_code: digits });
-  return rows?.[0] ? toMember(rows[0]) : null;
+/** The guest's code at one restaurant (one deal per number per restaurant). */
+export async function codeStatusAt(digits: string, fullPhone: string, restaurantId: string) {
+  const rows = await rpc<{ found: boolean; redeemed_at: string | null }[]>('drop_code_status', {
+    p_code: digits, p_phone: fullPhone, p_restaurant: restaurantId,
+  });
+  return { found: !!rows?.[0]?.found, redeemedAt: rows?.[0]?.redeemed_at ?? null };
 }
 
-export async function setRedeemed(m: Member, at: string, via: 'staff' | 'pin' | '' = 'staff'): Promise<void> {
-  await rpc('drop_set_redeemed', { p_id: m.id, p_at: at || null, p_via: via || 'staff' });
-}
+export type PinResult = 'ok' | 'used' | 'not_found' | 'locked' | 'not_partner' | 'no_pin' | 'wrong';
 
-export async function setPinFails(m: Member, fails: number): Promise<void> {
-  await rpc('drop_set_pin_fails', { p_id: m.id, p_fails: fails });
+/** Redeem with the restaurant's PIN, in one locked database step (see drop_pin_redeem). */
+export async function pinRedeem(digits: string, fullPhone: string, restaurantId: string, pin: string, maxFails: number) {
+  const rows = await rpc<{ result: PinResult; tries_left: number; at: string | null }[]>('drop_pin_redeem', {
+    p_code: digits, p_phone: fullPhone, p_restaurant: restaurantId, p_pin: pin, p_max_fails: maxFails,
+  });
+  const r = rows?.[0];
+  if (!r) throw new Error('drop_pin_redeem returned nothing');
+  return { result: r.result, triesLeft: Number(r.tries_left) || 0, at: r.at };
 }
 
 export async function addLead(l: { business: string; name: string; phone: string; type: string | null; town: string }) {
@@ -122,17 +115,5 @@ export async function setOrderStatus(sessionId: string, status: string): Promise
     amount_mur: s(r.amount_mur),
     phone: s(r.phone),
     status: s(r.status),
-  };
-}
-
-export async function redemptionStats() {
-  const day = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'Indian/Mauritius' });
-  const today = day(new Date().toISOString());
-  const done = (await rpc<{ code: string; redeemed_at: string }[]>('drop_redemptions', { p_drop: dropKey() })) ?? [];
-  const todays = done.filter((m) => day(m.redeemed_at) === today);
-  return {
-    today: todays.length,
-    total: done.length,
-    recent: todays.slice(0, 5).map((m) => ({ at: m.redeemed_at, end: m.code.slice(-3) })),
   };
 }

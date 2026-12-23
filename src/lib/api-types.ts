@@ -27,50 +27,42 @@ export interface OtpVerifyBody {
 export type OtpVerifyResponse =
   | { ok: true; outcome: 'code'; code: string; validUntil: string | null; memberNo: number | null; redeemedAt: string | null }
   | { ok: true; outcome: 'listed' }
+  /** New number: no PassPrivé account yet. Ask for name and email, then POST /api/drops/register. */
+  | { ok: true; outcome: 'details' }
   | { ok: false; error: 'wrong_code'; triesLeft: number }
   | { ok: false; error: 'invalid_phone' | 'consent_required' | 'expired' | 'locked' | 'server_error' };
+
+/** POST /api/drops/register: creates the guest's PassPrivé account after a verified SMS code, then issues the code. */
+export interface DropRegisterBody {
+  fullName: string;
+  email: string;
+}
+export type DropRegisterResponse =
+  | { ok: true; outcome: 'code'; code: string; validUntil: string | null; memberNo: number | null; redeemedAt: string | null }
+  | { ok: true; outcome: 'listed' }
+  | { ok: false; error: 'invalid_name' | 'invalid_email' | 'email_taken' | 'expired' | 'server_error' };
 
 export interface PinRedeemBody {
   phone: string;
   code: string;
-  /** The coupon code the merchant gave the guest (for now always "Launchdeal", case-sensitive). */
+  /** The restaurant's PIN, as staff gave it to the guest. */
   pin: string;
+  /** The drop the guest picked (restaurant id): the PIN must be that restaurant's. */
+  restaurantId: string;
 }
 export type PinRedeemResponse =
   | { ok: true; at: string }
   | { ok: false; error: 'wrong_pin'; triesLeft: number }
-  | { ok: false; error: 'invalid' | 'not_found' | 'used' | 'expired' | 'locked' | 'not_enabled' | 'server_error' };
+  | { ok: false; error: 'invalid' | 'not_found' | 'used' | 'expired' | 'locked' | 'not_enabled' | 'not_partner' | 'server_error' };
 
-/** POST /api/drops/status: the guest's own code. Unknown, or not this number's code, = notfound. */
+/** POST /api/drops/status: the guest's own code at one restaurant. Unknown, or not this number's code, = notfound.
+ * One deal per number per restaurant: "used" means used at this restaurant; the code still works at the others. */
 export interface CodeStatusBody {
   phone: string;
   code: string;
+  restaurantId: string;
 }
 export type CodeStatusResponse = { status: 'valid' | 'used' | 'expired' | 'notfound' | 'error'; usedAt: string | null };
-
-/** POST /api/merchant/codes/check  (staff screen; protect with venue auth in production) */
-export interface CodeCheckBody {
-  /** The 6 digits after the drop's code prefix. */
-  digits: string;
-}
-export type CodeStatus = 'valid' | 'used' | 'notfound' | 'expired';
-export type CodeCheckResponse = { status: CodeStatus; usedAt: string | null };
-
-/** POST /api/merchant/codes/redeem and /api/merchant/codes/undo */
-export interface CodeRedeemBody {
-  digits: string;
-}
-export type CodeRedeemResponse = { ok: true; at: string } | { ok: false; error: 'not_valid' };
-
-/** GET /api/merchant/stats (staff screen) */
-export type MerchantStats = {
-  today: number;
-  total: number;
-  codesTotal: number | null;
-  endDate: string | null;
-  /** Today's latest redemptions, newest first; `end` is the code's last 3 digits. */
-  recent: { at: string; end: string }[];
-};
 
 /** POST /api/merchant/interest */
 export interface MerchantInterestBody {

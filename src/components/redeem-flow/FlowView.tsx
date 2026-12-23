@@ -83,7 +83,7 @@ export function FlowView() {
           <div className="flow-cap">
             <span className="flow-n">5</span>
             <div>
-              <p className="flow-t">Shows it at Cyclone</p>
+              <p className="flow-t">Shows it at the restaurant</p>
               <p className="flow-s">Big and high contrast, for staff.</p>
             </div>
             <span className="flow-arrow" aria-hidden="true">
@@ -109,7 +109,7 @@ export function FlowView() {
             <span className="flow-n flow-n--edge">Edge</span>
             <div>
               <p className="flow-t">All codes claimed</p>
-              <p className="flow-s">Sign-ups carry on for Drop 02.</p>
+              <p className="flow-s">Sign-ups carry on for the next drops.</p>
             </div>
           </div>
           <DropTile initialStep="soldout" />

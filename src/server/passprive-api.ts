@@ -110,6 +110,27 @@ export async function sessionFromResult(r: VerifyResult): Promise<Session | null
   return null;
 }
 
+/** The signed-in account behind a session: its id and the phone it was created with. */
+export async function userFromSession(s: Session): Promise<{ id: string; phone: string | null }> {
+  let res: Response;
+  try {
+    res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+      headers: { ...supabaseHeaders(), Authorization: `Bearer ${s.access_token}` },
+      signal: AbortSignal.timeout(10000),
+      cache: 'no-store',
+    });
+  } catch {
+    throw new ApiError('Network request failed', 503);
+  }
+  const d = ((await res.json().catch(() => null)) ?? {}) as Json;
+  const id = String(d.id ?? '');
+  if (!res.ok || !/^[0-9a-f-]{36}$/i.test(id)) throw new ApiError('Could not read the account.', res.ok ? 502 : res.status);
+  const meta = (d.user_metadata ?? {}) as Json;
+  const raw = String(meta.phone ?? d.phone ?? '').replace(/[^\d+]/g, '');
+  const phone = raw ? (raw.startsWith('+') ? raw : `+${raw}`) : null;
+  return { id, phone };
+}
+
 export async function refreshSession(refreshToken: string): Promise<Session> {
   const d = await post(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, { refresh_token: refreshToken }, supabaseHeaders());
   return toSession(d);
