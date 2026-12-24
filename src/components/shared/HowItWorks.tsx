@@ -12,9 +12,8 @@ import './HowItWorks.css';
 const SEEN_KEY = 'pp-drops-how-seen';
 const AUTO_OPEN_MS = 1200;
 
-export function HowItWorks({ merchant, label = 'How it works', className = '', autoOpen = false }: { merchant?: string; label?: string; className?: string; autoOpen?: boolean }) {
+export function HowItWorks({ label = 'How it works', className = '', autoOpen = false }: { merchant?: string; label?: string; className?: string; autoOpen?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const at = merchant || 'the restaurant';
   const markSeen = () => {
     try {
       localStorage.setItem(SEEN_KEY, '1');
@@ -87,14 +86,14 @@ export function HowItWorks({ merchant, label = 'How it works', className = '', a
                 Type the 6-digit code we text you. First time? Add your name and email and we create your PassPrivé account.
               </Step>
               <Step n={4} tone="gold" title="Ask the merchant for the PIN" icon={<IconStore />}>
-                Order as usual at {at}. Before you pay, the merchant gives you a 4-digit PIN.
+                Before you pay, the merchant gives you a 4-digit PIN.
               </Step>
               <Step n={5} tone="blue" title="Type the PIN" icon={<IconPin />}>
                 <span className="hiw-code">PIN • • • •</span>
                 Enter it on the deal and tap <b>Validate my offer</b>.
               </Step>
               <Step n={6} tone="green" title="Deal applied. Enjoy!" icon={<IconCheck />} last>
-                Your screen shows <b>Validated</b>. Show it to the staff and they apply the deal to your bill.
+                Your screen shows <b>Validated</b>. Show it to the merchant and they apply the deal to your bill.
               </Step>
             </ol>
 
@@ -102,7 +101,7 @@ export function HowItWorks({ merchant, label = 'How it works', className = '', a
               <li>
                 <IconOne />
                 <span>
-                  <b>One deal per number</b> at each restaurant
+                  <b>One deal a day</b> per number at each restaurant
                 </span>
               </li>
               <li>

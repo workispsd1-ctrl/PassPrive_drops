@@ -11,7 +11,7 @@ export function DropTerms({ doors }: { doors: DropDoor[] }) {
   const points = [
     ...doors.map((d) => `At ${d.name}, ${d.place}: ${end(d.support)} Dine-in only.`),
     `Valid${info?.endDate ? ` until ${info.endDate}` : ' while the drop is live'}, while codes last${info?.maxPerTable ? `, up to ${info.maxPerTable} per table` : ''}.`,
-    'One code per mobile number. It can be redeemed once at each drop restaurant. Show the code to staff before you pay. No cash alternative.',
+    'One sign-up per mobile number. It can be redeemed once a day at each drop restaurant, using the 4-digit PIN the merchant gives you before you pay. No cash alternative.',
     'Each deal applies only as described for that restaurant.',
   ];
   return (

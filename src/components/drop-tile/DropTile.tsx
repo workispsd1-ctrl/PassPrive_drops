@@ -23,7 +23,8 @@ const RESEND_SECONDS = 30;
 
 /**
  * The guest's code, remembered on this device for this drop, so coming back never restarts the flow.
- * One deal per number per restaurant: `used` maps restaurant id -> when it was redeemed there, so the same
+ * One deal per number per restaurant per day (Mauritius time): `used` maps restaurant id -> when it was last
+ * redeemed there; only a redemption today blocks that restaurant. So the same
  * code opens on "validated" at a restaurant already used and on the code at every other one.
  */
 type Ticket = { phone: string; code: string; used: Record<string, string> };
@@ -46,6 +47,11 @@ function saveTicket(t: Ticket | null) {
     // Private mode or storage full: the flow still works, it just isn't remembered.
   }
 }
+
+/** A date as YYYY-MM-DD in Mauritius, so "today" matches the server's one-deal-a-day rule. */
+const mauritiusDay = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Indian/Mauritius' }).format(d);
+/** Redeemed here today (Mauritius time)? Yesterday's redemption no longer blocks this restaurant's deal. */
+const usedToday = (iso: string | undefined) => !!iso && !Number.isNaN(Date.parse(iso)) && mauritiusDay(new Date(iso)) === mauritiusDay(new Date());
 
 const usedWhen = (iso: string | null) =>
   iso
@@ -140,7 +146,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
       setStep((s) => (s === 'deal' || s === 'code' || s === 'used' ? next : s));
     };
     const known = t.used[doorId];
-    if (known) {
+    if (usedToday(known)) {
       void Promise.resolve().then(() => open('used', known));
     } else {
       // Staff may have validated it here since: ask before showing the code again.
@@ -275,7 +281,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
   const submitPin = async () => {
     if (pinBusy) return;
     if (!pin.trim()) {
-      setPinErr('Enter the PIN the staff gave you.');
+      setPinErr('Enter the 4-digit PIN the merchant gave you.');
       pinRef.current?.focus({ preventScroll: true });
       return;
     }
@@ -296,7 +302,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
       }
       else if (res.error === 'locked') setPinErr('Too many wrong PINs. Email hello@passpriveadmin.com and we will unlock it.');
       else if (res.error === 'expired') setPinErr('This drop has ended, so the deal can no longer be redeemed.');
-      else if (res.error === 'not_enabled') setPinErr('PIN redemption is not available here today. Ask the staff or email hello@passpriveadmin.com.');
+      else if (res.error === 'not_enabled') setPinErr('PIN redemption is not available here today. Ask the merchant or email hello@passpriveadmin.com.');
       else if (res.error === 'not_partner') setPinErr(`${door.name} isn't taking part in this drop.`);
       else if (res.error === 'not_found') setPinErr("We couldn't find your sign-up. Tap Start over and verify your number again.");
       else setPinErr('Something went wrong on our side. Try again.');

@@ -7,14 +7,15 @@ import type {
   DropRegisterBody, DropRegisterResponse, OtpRequestBody, OtpRequestResponse, OtpVerifyBody, OtpVerifyResponse, PinRedeemBody, PinRedeemResponse,
 } from '@/lib/api-types';
 import { DROP } from '@/lib/drop';
-import { muMobileError } from '@/lib/phone';
+import { muMobileError, normaliseMuMobile } from '@/lib/phone';
 import { cleanCoupon } from './offer';
 
 /** The sample venue PIN for offline design work. */
 const MOCK_PIN = '1234';
 
 const SAMPLE_CODE_DIGITS = '482917';
-const redeemed = new Map<string, string>(); // `${digits}:${restaurantId}` -> ISO time (one deal per restaurant)
+const redeemed = new Map<string, string>(); // `${phone}:${digits}:${restaurantId}:${day}` -> ISO time (one deal per restaurant per day)
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Indian/Mauritius' }).format(new Date());
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -50,7 +51,7 @@ export async function redeemWithPin(b: PinRedeemBody): Promise<PinRedeemResponse
   if (muMobileError(b.phone) || !coupon) return { ok: false, error: 'invalid' };
   if (digits !== SAMPLE_CODE_DIGITS) return { ok: false, error: 'not_found' };
   if (coupon !== MOCK_PIN) return { ok: false, error: 'wrong_pin', triesLeft: 4 };
-  const key = `${digits}:${b.restaurantId}`;
+  const key = `${normaliseMuMobile(b.phone)}:${digits}:${b.restaurantId}:${today()}`;
   if (redeemed.has(key)) return { ok: false, error: 'used' };
   const at = new Date().toISOString();
   redeemed.set(key, at);
@@ -62,7 +63,7 @@ export async function codeStatus(b: CodeStatusBody): Promise<CodeStatusResponse>
   const digits = String(b.code ?? '').replace(/\D/g, '').slice(-6);
   if (muMobileError(b.phone)) return { status: 'notfound', usedAt: null };
   if (digits !== SAMPLE_CODE_DIGITS) return { status: 'notfound', usedAt: null };
-  const at = redeemed.get(`${digits}:${b.restaurantId}`);
+  const at = redeemed.get(`${normaliseMuMobile(b.phone)}:${digits}:${b.restaurantId}:${today()}`);
   return at ? { status: 'used', usedAt: at } : { status: 'valid', usedAt: null };
 }
 

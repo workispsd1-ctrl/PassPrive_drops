@@ -242,13 +242,13 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 Enter staff PIN
               </li>
             </ol>
-            <p className="dt-pin-hint">At {m.merchant}, ask the staff for the PIN and type it in. The deal is applied straight away.</p>
+            <p className="dt-pin-hint">At {m.merchant}, ask the merchant for the 4-digit PIN before you pay and type it in. The deal is applied straight away.</p>
             <div className="dt-hiw">
               <HowItWorks merchant={m.merchant} label="See how it works" />
             </div>
             <p className="dt-terms">
               {m.info?.endDate ? `Until ${m.info.endDate} · ` : ''}
-              {"Dine-in · one deal per number here · "}
+              {"Dine-in · one deal per number a day here · "}
               <Link className="dt-a" href="/terms">Terms</Link>
             </p>
           </div>
@@ -310,7 +310,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 <span data-err="phone">Check the number. Mauritius mobiles start with 5.</span>
               </p>
             )}
-            <p className="dt-help" id={m.ids.help}>We&apos;ll text a 6-digit code to check it&apos;s you. Mauritian mobiles only. One deal per number at each restaurant.</p>
+            <p className="dt-help" id={m.ids.help}>We&apos;ll text a 6-digit code to check it&apos;s you. Mauritian mobiles only. One deal per number a day at each restaurant.</p>
             <label className={`dt-consent ${m.consentClass}`} htmlFor={m.ids.agree}>
               {' '}
               <span className="dt-check">
@@ -357,7 +357,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
             </button>
             {m.howOpen && (
               <ul className="dt-how">
-                <li>To check it&apos;s you, keep it to one deal per number at each restaurant, and tell you about Drops and the launch.</li>
+                <li>To check it&apos;s you, keep it to one deal per number a day at each restaurant, and tell you about Drops and the launch.</li>
                 <li>{m.merchant} sees only your first name and the last two digits of your number.</li>
                 <li>
                   {"Kept until you opt out. Controller: PassPrivé. "}
@@ -426,7 +426,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
         {m.isDetails && (
           <form className="dt-panel" onSubmit={m.submitDetails} noValidate>
             <h4 className="dt-title">Last step: your PassPrivé account</h4>
-            <p className="dt-sub">Number verified. Add your name and email to create your account, then enter the PIN from the staff. Use the same number to sign in to the app at launch.</p>
+            <p className="dt-sub">Number verified. Add your name and email to create your account, then enter the PIN from the merchant. Use the same number to sign in to the app at launch.</p>
             <label className="dt-label" htmlFor={m.ids.name}>Full name</label>
             <div className="dt-field">
               <input className="dt-input dt-input--text" id={m.ids.name} type="text" autoComplete="name" placeholder="Your full name" value={m.fullName} onChange={m.setFullName} ref={nameRef} />
@@ -532,7 +532,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 {' '}
                 <span>You're verified.</span>
               </h4>
-              <p className="dt-gift-sub">Now ask the staff at {m.merchant} for the PIN.</p>
+              <p className="dt-gift-sub">Now ask the merchant at {m.merchant} for the PIN.</p>
               <div className="dt-wrapc" aria-hidden="true">
                 <div className="dt-wrapc-half dt-wrapc-l">
                   <svg>
@@ -593,7 +593,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 {m.merchant} · {m.offerLine}
                 <span>
                   {m.info?.endDate ? `Valid until ${m.info.endDate} · ` : ''}
-                  {"Dine-in · One deal here per number"}
+                  {"Dine-in · One deal a day here per number"}
                 </span>
               </p>
             </div>
@@ -604,10 +604,10 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
               <form className="dt-pin dt-pin--main" onSubmit={m.submitPin} noValidate>
                 <ol className="dt-pin-steps">
                   <li><b>1</b>Order as usual</li>
-                  <li><b>2</b>Ask the staff for the PIN</li>
+                  <li><b>2</b>Before you pay, ask the merchant for the 4-digit PIN</li>
                   <li><b>3</b>Type it here and tap Validate my offer</li>
                 </ol>
-                <label className="dt-pin-label" htmlFor={m.ids.pin}>PIN from the staff</label>
+                <label className="dt-pin-label" htmlFor={m.ids.pin}>PIN from the merchant</label>
                 <input
                   id={m.ids.pin}
                   ref={pinRef}
@@ -673,7 +673,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
             </div>
             <p className="dt-usednote" data-used="note">
               {m.usedWhen ? `Redeemed ${m.usedWhen}. ` : 'Already redeemed. '}
-              One deal per number here. Your number still works at the other drop restaurants: pick another drop above.
+              One deal per number a day here: come back tomorrow for another. Your number also works at the other drop restaurants today: pick another drop above.
             </p>
             <p className="dt-next">
               <svg viewBox="0 0 25.56 27.78" fill="#ff4e08" aria-hidden="true">

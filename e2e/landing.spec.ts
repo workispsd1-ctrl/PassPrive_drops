@@ -1,14 +1,37 @@
 import { expect, test } from '@playwright/test';
 
+// The How it works popup opens by itself on a first visit; every test but the popup's own starts as a returning visitor.
+test.beforeEach(async ({ page }, info) => {
+  if (!info.title.startsWith('How it works popup')) {
+    await page.addInitScript(() => localStorage.setItem('pp-drops-how-seen', '1'));
+  }
+});
+
+test('How it works popup opens once on a first visit, and from its button', async ({ page }) => {
+  await page.goto('/');
+  const pop = page.locator('dialog.hiw[open]');
+  await expect(pop).toBeVisible();
+  await expect(pop).toContainText('Ask the merchant for the PIN');
+  await expect(pop).toContainText('Before you pay, the merchant gives you a 4-digit PIN.');
+  await expect(pop).toContainText('One deal a day');
+  await pop.getByRole('button', { name: 'Got it' }).click();
+  await expect(pop).toHaveCount(0);
+  await page.reload();
+  await page.waitForTimeout(2000);
+  await expect(page.locator('dialog.hiw[open]')).toHaveCount(0);
+  await page.locator('.hiw-open--pill').click();
+  await expect(page.locator('dialog.hiw[open]')).toBeVisible();
+});
+
 test('first fold shows the offer and the primary action', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('The app lands soon.');
   const tile = page.locator('#drop');
-  await expect(tile).toContainText('Free mocktail');
+  await expect(tile).toContainText('Free treat');
   await expect(tile.getByRole('button', { name: /Redeem deal/ }).first()).toBeVisible();
 });
 
-test('redeem flow: Mauritian number, consent, SMS code, then the staff PIN', async ({ page }) => {
+test('redeem flow: Mauritian number, consent, SMS code, then the merchant PIN', async ({ page }) => {
   await page.goto('/');
   const tile = page.locator('#drop');
   await tile.getByRole('button', { name: /Redeem deal/ }).first().click();
@@ -24,8 +47,11 @@ test('redeem flow: Mauritian number, consent, SMS code, then the staff PIN', asy
   await tile.getByRole('button', { name: /Send my code/ }).click();
   await expect(tile).toContainText('Mauritius mobiles start with 5.');
 
-  await tile.getByLabel('Mobile number').fill('+230 5251 2345');
-  await expect(tile.getByLabel('Mobile number')).toHaveValue('5251 2345');
+  // A fresh number each run: the mock remembers today's redemptions, like the real one-deal-a-day rule.
+  const mid = String(Math.floor(Math.random() * 100000)).padStart(5, '0');
+  const num = `5${mid}45`;
+  await tile.getByLabel('Mobile number').fill(`+230 ${num.slice(0, 4)} ${num.slice(4)}`);
+  await expect(tile.getByLabel('Mobile number')).toHaveValue(`${num.slice(0, 4)} ${num.slice(4)}`);
   await tile.getByRole('button', { name: /Send my code/ }).click();
   await expect(tile).toContainText('Enter the 6-digit code');
   await expect(tile).toContainText('+230 5XXX XX45');
@@ -35,12 +61,12 @@ test('redeem flow: Mauritian number, consent, SMS code, then the staff PIN', asy
 
   await tile.getByLabel('6-digit code from the SMS').fill('482917');
   await expect(tile).toContainText("You're verified.");
-  await expect(tile).toContainText('PIN from the staff');
+  await expect(tile).toContainText('PIN from the merchant');
   await expect(tile.getByRole('button', { name: /Show at venue/ })).toHaveCount(0);
-  await tile.getByLabel('PIN from the staff').fill('9999');
+  await tile.getByLabel('PIN from the merchant').fill('9999');
   await tile.getByRole('button', { name: 'Validate my offer' }).click();
   await expect(tile).toContainText("That PIN isn't right.");
-  await tile.getByLabel('PIN from the staff').fill('1234');
+  await tile.getByLabel('PIN from the merchant').fill('1234');
   await tile.getByRole('button', { name: 'Validate my offer' }).click();
   await expect(tile).toContainText('Enjoy.');
 });

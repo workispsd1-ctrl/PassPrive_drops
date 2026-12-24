@@ -69,7 +69,7 @@ export function FlowView() {
             <span className="flow-n">4</span>
             <div>
               <p className="flow-t">Verified, PIN screen</p>
-              <p className="flow-s">Staff give the PIN, the guest types it.</p>
+              <p className="flow-s">The merchant gives the PIN, the guest types it.</p>
             </div>
             <span className="flow-arrow" aria-hidden="true">
               <svg viewBox="0 0 38 38">
@@ -84,7 +84,7 @@ export function FlowView() {
             <span className="flow-n">5</span>
             <div>
               <p className="flow-t">Deal validated</p>
-              <p className="flow-s">One deal per number at this restaurant.</p>
+              <p className="flow-s">One deal per number a day at this restaurant.</p>
             </div>
           </div>
           <DropTile initialStep="used" />
