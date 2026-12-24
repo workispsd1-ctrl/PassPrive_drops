@@ -1,5 +1,6 @@
 // Markup for <Hero>, converted from design/canvas/project/Hero.dc.html.
 // Pure view: all state and handlers come in through `m` (see Hero.tsx).
+import { HowItWorks } from '@/components/shared/HowItWorks';
 import type { DropInfo } from '@/lib/api-types';
 import type { DropDoor } from '@/lib/doors';
 import { Fragment, type CSSProperties, type Ref } from 'react';
@@ -243,12 +244,6 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                     <span>Privé Drops</span>
                     <span className="pp-serif">Handpicked for Christmas.</span>
                   </h2>
-                  <a className="pp-link pp-link--dark hero-howlink" href="#how">
-                    How it works
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M12 5v14M6 13l6 6 6-6" />
-                    </svg>
-                  </a>
                 </div>
                 <ol className="hero-doors" aria-label="Privé Drops. Pick one to see it in the deal tile.">
                   {m.doors.map((d, i) => (
@@ -276,6 +271,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                   </svg>
                   More drops coming soon
                 </p>
+                <HowItWorks merchant={m.doors[m.selected]?.name} label="How it works" className="hiw-open--pill" autoOpen />
               </div>
             </div>
           </div>
@@ -396,14 +392,14 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                 <svg className="hero-paper" aria-hidden="true">
                   <rect width="100%" height="100%" fill="url(#hero-paper)" />
                 </svg>
-                <span className="hero-minitag" role="img" aria-label="A gift tag with a code on it">
-                  <small>Your code</small>
-                  DROP 482 917
+                <span className="hero-minitag" role="img" aria-label="A tag with an SMS code on it">
+                  <small>SMS code</small>
+                  482 917
                 </span>
               </div>
               <h3 className="hero-step-t">
-                Get
-                <em>your code</em>
+                Verify
+                <em>your number</em>
               </h3>
             </li>
             <li className="hero-step" data-reveal="1" style={{ "--len": "61px", "--d": ".16s" } as CSSProperties}>
@@ -420,7 +416,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                 <img src={img.burgerMocktail.src} alt="A grilled burger with fries and a cold drink" loading="lazy" decoding="async" />
               </div>
               <h3 className="hero-step-t">
-                Show it,
+                Enter the PIN,
                 <em>enjoy it</em>
               </h3>
             </li>

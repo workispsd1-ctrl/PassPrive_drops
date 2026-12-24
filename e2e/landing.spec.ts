@@ -8,7 +8,7 @@ test('first fold shows the offer and the primary action', async ({ page }) => {
   await expect(tile.getByRole('button', { name: /Redeem deal/ }).first()).toBeVisible();
 });
 
-test('redeem flow: Mauritian number, consent, SMS code, promo code, merchant coupon code', async ({ page }) => {
+test('redeem flow: Mauritian number, consent, SMS code, then the staff PIN', async ({ page }) => {
   await page.goto('/');
   const tile = page.locator('#drop');
   await tile.getByRole('button', { name: /Redeem deal/ }).first().click();
@@ -34,17 +34,15 @@ test('redeem flow: Mauritian number, consent, SMS code, promo code, merchant cou
   await expect(tile).toContainText("That code doesn't match.");
 
   await tile.getByLabel('6-digit code from the SMS').fill('482917');
-  await expect(tile).toContainText("Here's your mocktail code.");
-  await expect(tile.locator('.dt-code[data-code="1"]')).toHaveText('COCO 482 917');
-
-  await tile.getByRole('button', { name: /Show at venue/ }).click();
-  await expect(tile.locator('.dt-venue-code')).toContainText('482 917');
-  await tile.getByLabel('Coupon code from the staff').fill('launchdeal');
+  await expect(tile).toContainText("You're verified.");
+  await expect(tile).toContainText('PIN from the staff');
+  await expect(tile.getByRole('button', { name: /Show at venue/ })).toHaveCount(0);
+  await tile.getByLabel('PIN from the staff').fill('9999');
   await tile.getByRole('button', { name: 'Validate my offer' }).click();
-  await expect(tile).toContainText("That coupon code isn't right.");
-  await tile.getByLabel('Coupon code from the staff').fill('Launchdeal');
+  await expect(tile).toContainText("That PIN isn't right.");
+  await tile.getByLabel('PIN from the staff').fill('1234');
   await tile.getByRole('button', { name: 'Validate my offer' }).click();
-  await expect(tile).toContainText('Validated at CocoChill. Enjoy.');
+  await expect(tile).toContainText('Enjoy.');
 });
 
 test('FAQ opens one answer at a time', async ({ page }) => {

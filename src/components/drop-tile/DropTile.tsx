@@ -12,15 +12,14 @@ import './DropTile.css';
 /**
  * The deal tile, which is also the whole redeem flow, in place ("the tile is the ticket"):
  * deal -> phone (Mauritian number + consent) -> otp (6-digit SMS code) -> details (new numbers: name + email,
- * which creates their PassPrivé account) -> code (promo code on a gold tag)
- * -> venue (big code to show staff, or type the venue's PIN). Side states: used, soldout, listed.
+ * which creates their PassPrivé account) -> code (verified: type the PIN the restaurant's staff give you).
+ * The code is never shown: it only ties the redemption to the verified number. Side states: used, soldout, listed.
  */
-export type DropStep = 'deal' | 'phone' | 'otp' | 'details' | 'code' | 'venue' | 'used' | 'soldout' | 'listed';
+export type DropStep = 'deal' | 'phone' | 'otp' | 'details' | 'code' | 'used' | 'soldout' | 'listed';
 
 /** Shown in previews that start on a later step (no real code has been issued there). */
 const SAMPLE_CODE = `${DROP.codePrefix} 482 917`;
 const RESEND_SECONDS = 30;
-const STATUS_POLL_MS = 5000;
 
 /**
  * The guest's code, remembered on this device for this drop, so coming back never restarts the flow.
@@ -138,7 +137,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
       setUsedAt(at);
       setPinValue('');
       setPinErr('');
-      setStep((s) => (s === 'deal' || s === 'code' || s === 'venue' || s === 'used' ? next : s));
+      setStep((s) => (s === 'deal' || s === 'code' || s === 'used' ? next : s));
     };
     const known = t.used[doorId];
     if (known) {
@@ -160,29 +159,6 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     };
   }, [initialStep, markUsed, doorId]);
 
-  // While the code is on screen, watch for staff validating it on their side, so the guest's screen
-  // flips to "validated" and the coupon field goes away instead of asking to redeem a used code.
-  const watching = (step === 'code' || step === 'venue') && digits.length === 8 && code !== SAMPLE_CODE;
-  useEffect(() => {
-    if (!watching) return;
-    let live = true;
-    const check = () => {
-      if (document.visibilityState !== 'visible') return;
-      api.codeStatus({ phone: digits, code, restaurantId: doorId }).then(
-        (r) => {
-          if (live && r.status === 'used') markUsed(digits, code, r.usedAt, doorId);
-        },
-        () => {},
-      );
-    };
-    const timer = setInterval(check, STATUS_POLL_MS);
-    document.addEventListener('visibilitychange', check);
-    return () => {
-      live = false;
-      clearInterval(timer);
-      document.removeEventListener('visibilitychange', check);
-    };
-  }, [watching, digits, code, markUsed, doorId]);
 
   const goPhone = (list: boolean) => {
     setWaitlist(list);
@@ -252,6 +228,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     const t = loadTicket();
     saveTicket({ phone: digits, code: res.code, used: t && t.code === res.code ? t.used : {} });
     setStep('code');
+    focusNext.current = 'pin';
     // Already redeemed at this restaurant with this number? The status check flips the tile to "validated".
     api.codeStatus({ phone: digits, code: res.code, restaurantId: door.id }).then(
       (r) => r.status === 'used' && markUsed(digits, res.code, r.usedAt, door.id),
@@ -317,11 +294,11 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
         markUsed(digits, code, s?.usedAt ?? null, door.id);
         return;
       }
-      else if (res.error === 'locked') setPinErr('Too many wrong PINs. Ask the staff to enter your code instead.');
-      else if (res.error === 'expired') setPinErr('This drop has ended, so the code can no longer be used.');
-      else if (res.error === 'not_enabled') setPinErr('PIN validation is not available here today. Show your code to the staff.');
-      else if (res.error === 'not_partner') setPinErr(`This code can't be used with a PIN at ${door.name}. Show your code to the staff.`);
-      else if (res.error === 'not_found') setPinErr("We couldn't find this code. Show it to the staff instead.");
+      else if (res.error === 'locked') setPinErr('Too many wrong PINs. Email hello@passpriveadmin.com and we will unlock it.');
+      else if (res.error === 'expired') setPinErr('This drop has ended, so the deal can no longer be redeemed.');
+      else if (res.error === 'not_enabled') setPinErr('PIN redemption is not available here today. Ask the staff or email hello@passpriveadmin.com.');
+      else if (res.error === 'not_partner') setPinErr(`${door.name} isn't taking part in this drop.`);
+      else if (res.error === 'not_found') setPinErr("We couldn't find your sign-up. Tap Start over and verify your number again.");
       else setPinErr('Something went wrong on our side. Try again.');
       focusNext.current = 'pin';
     } catch {
@@ -357,9 +334,9 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     directionsHref: directionsUrl(door),
     shareHref: whatsappShareUrl(),
 
-    isDeal: is('deal'), isPhone: is('phone'), isOtp: is('otp'), isDetails: is('details'), isCode: is('code'), isVenue: is('venue'),
+    isDeal: is('deal'), isPhone: is('phone'), isOtp: is('otp'), isDetails: is('details'), isCode: is('code'),
     isUsed: is('used'), isOut: is('soldout'), isListed: is('listed'),
-    showTab: !is('venue'),
+    showTab: true,
     isLive: !(is('soldout') || is('listed')),
     showPhoto: is('deal') || inFlow || is('soldout') || is('used') || is('listed'),
     showFlowRail: inFlow,
@@ -368,7 +345,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     headClass: is('deal') || is('soldout') ? '' : 'dt-head--compact',
     r1: is('phone') ? 'is-on' : 'is-done',
     r2: is('phone') ? '' : is('otp') || is('details') ? 'is-on' : 'is-done',
-    r3: is('code') || is('venue') ? 'is-on' : '',
+    r3: is('code') ? 'is-on' : '',
 
     phone: formatMuMobile(digits),
     masked: maskMuMobile(digits),
@@ -387,7 +364,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     resendWait: secs > 0,
     resendReady: secs <= 0,
     secsLabel: `0:${secs < 10 ? '0' : ''}${secs}`,
-    verifyLabel: checking ? 'Checking…' : 'Reveal my code',
+    verifyLabel: checking ? 'Checking…' : 'Verify my number',
 
     copied,
     notCopied: !copied,
@@ -409,7 +386,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     fullName,
     email,
     detailsErr,
-    detailsLabel: detailsBusy ? 'Creating your account…' : 'Create account & reveal code',
+    detailsLabel: detailsBusy ? 'Creating your account…' : 'Create account & continue',
     setFullName: (e: ChangeEvent<HTMLInputElement>) => {
       setFullName(e.target.value.slice(0, 80));
       setDetailsErr('');
@@ -485,12 +462,6 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
       setCopied(true);
       clearTimeout(copyTimer.current);
       copyTimer.current = setTimeout(() => setCopied(false), 2200);
-    },
-    showVenue: () => setStep('venue'),
-    closeVenue: () => {
-      setPinValue('');
-      setPinErr('');
-      setStep('code');
     },
     startOver: () => {
       setStep('deal');

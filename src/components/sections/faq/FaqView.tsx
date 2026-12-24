@@ -93,14 +93,14 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
               <div className={`faq-item ${m.c2}`}>
                 <h3 className="faq-q">
                   <button type="button" className="faq-btn" aria-expanded={m.o2} onClick={m.t2}>
-                    <span>{`How do I use my code at ${m.door.name}?`}</span>
+                    <span>{`How do I redeem my deal at ${m.door.name}?`}</span>
                     <i className="faq-ic" aria-hidden="true" />
                   </button>
                 </h3>
                 {m.o2 && (
                   <div className="faq-a">
                     <p>
-                      {`${m.door.support.trim().replace(/([^.!?])$/, '$1.')} Show your code before you pay and your server enters it`}
+                      {`${m.door.support.trim().replace(/([^.!?])$/, '$1.')} Verify your number here, then ask the staff for the PIN before you pay and type it in`}
                       {m.info?.maxPerTable ? `, up to ${m.info.maxPerTable} per table` : ''}
                       {". Dine-in only"}
                       {m.info?.endDate ? `, until ${m.info.endDate}` : ''}
@@ -119,7 +119,7 @@ export function FaqView({ m, rootRef }: { m: FaqModel; rootRef: Ref<HTMLElement>
                 {m.o3 && (
                   <div className="faq-a">
                     <p>
-                      It is your membership, and it keeps each drop to one deal per person at each restaurant. We use it to send your code and to tell you when the app is live. You can opt out anytime.
+                      It is your membership, and it keeps each drop to one deal per person at each restaurant. We use it to verify you and to tell you when the app is live. You can opt out anytime.
                     </p>
                   </div>
                 )}

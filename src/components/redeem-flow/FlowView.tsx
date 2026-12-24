@@ -68,8 +68,8 @@ export function FlowView() {
           <div className="flow-cap">
             <span className="flow-n">4</span>
             <div>
-              <p className="flow-t">Promo code revealed</p>
-              <p className="flow-s">Unwrapped on a gold gift tag.</p>
+              <p className="flow-t">Verified, PIN screen</p>
+              <p className="flow-s">Staff give the PIN, the guest types it.</p>
             </div>
             <span className="flow-arrow" aria-hidden="true">
               <svg viewBox="0 0 38 38">
@@ -83,23 +83,8 @@ export function FlowView() {
           <div className="flow-cap">
             <span className="flow-n">5</span>
             <div>
-              <p className="flow-t">Shows it at the restaurant</p>
-              <p className="flow-s">Big and high contrast, for staff.</p>
-            </div>
-            <span className="flow-arrow" aria-hidden="true">
-              <svg viewBox="0 0 38 38">
-                <path d="M12 19h14M21 14l5 5-5 5" />
-              </svg>
-            </span>
-          </div>
-          <DropTile initialStep="venue" />
-        </div>
-        <div className="flow-col">
-          <div className="flow-cap">
-            <span className="flow-n">6</span>
-            <div>
-              <p className="flow-t">Merchant validates</p>
-              <p className="flow-s">The guest's screen flips to used.</p>
+              <p className="flow-t">Deal validated</p>
+              <p className="flow-s">One deal per number at this restaurant.</p>
             </div>
           </div>
           <DropTile initialStep="used" />

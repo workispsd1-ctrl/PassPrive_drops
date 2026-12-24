@@ -3,6 +3,7 @@
 import type { DropInfo } from '@/lib/api-types';
 import type { DropDoor } from '@/lib/doors';
 import { Fragment, type CSSProperties, type ChangeEventHandler, type FormEventHandler, type ReactNode, type Ref } from 'react';
+import { HowItWorks } from '@/components/shared/HowItWorks';
 import Link from 'next/link';
 import { img } from '@/lib/images';
 
@@ -83,10 +84,7 @@ export interface DropTileModel {
   copy: () => void;
   notCopied: boolean;
   copied: boolean;
-  showVenue: () => void;
   startOver: () => void;
-  isVenue: boolean;
-  closeVenue: () => void;
   isUsed: boolean;
   tellMe: () => void;
   isListed: boolean;
@@ -222,7 +220,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
               </svg>
             </button>
             <p className="dt-micro">Under a minute. Your mobile number, plus name and email the first time.</p>
-            <ol className="dt-rail dt-rail--deal" aria-label="How to get your code">
+            <ol className="dt-rail dt-rail--deal" aria-label="How to redeem">
               <li className="dt-rs">
                 <b className="dt-rs-n">
                   <span>1</span>
@@ -241,20 +239,13 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 <b className="dt-rs-n">
                   <span>3</span>
                 </b>
-                Get your code
+                Enter staff PIN
               </li>
             </ol>
-            <p className="dt-ways-h dt-ways-h--deal">At {m.merchant}, either:</p>
-            <ul className="dt-ways-deal" aria-label="Two ways to redeem">
-              <li>
-                <span className="dt-ways-tag">Option 1</span>
-                <span><b>Show your code.</b> Staff enter it.</span>
-              </li>
-              <li>
-                <span className="dt-ways-tag">Option 2</span>
-                <span><b>Staff give you a PIN.</b> Type it under your code.</span>
-              </li>
-            </ul>
+            <p className="dt-pin-hint">At {m.merchant}, ask the staff for the PIN and type it in. The deal is applied straight away.</p>
+            <div className="dt-hiw">
+              <HowItWorks merchant={m.merchant} label="See how it works" />
+            </div>
             <p className="dt-terms">
               {m.info?.endDate ? `Until ${m.info.endDate} · ` : ''}
               {"Dine-in · one deal per number here · "}
@@ -435,7 +426,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
         {m.isDetails && (
           <form className="dt-panel" onSubmit={m.submitDetails} noValidate>
             <h4 className="dt-title">Last step: your PassPrivé account</h4>
-            <p className="dt-sub">Number verified. Add your name and email to create your account, then your code appears. Use the same number to sign in to the app at launch.</p>
+            <p className="dt-sub">Number verified. Add your name and email to create your account, then enter the PIN from the staff. Use the same number to sign in to the app at launch.</p>
             <label className="dt-label" htmlFor={m.ids.name}>Full name</label>
             <div className="dt-field">
               <input className="dt-input dt-input--text" id={m.ids.name} type="text" autoComplete="name" placeholder="Your full name" value={m.fullName} onChange={m.setFullName} ref={nameRef} />
@@ -539,44 +530,9 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
               <h4 className="dt-gift-title">
                 <span className="pp-serif">Alavot.</span>
                 {' '}
-                <span>Here's your code.</span>
+                <span>You're verified.</span>
               </h4>
-              <div className="dt-tagwrap">
-                <svg className="dt-tag-string" viewBox="0 0 60 66" fill="none" aria-hidden="true">
-                  <path d="M54 62C34 62 28 40 16 30C6 22 0 12 6 0" stroke="#f9d25a" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
-                {' '}
-                <button type="button" className="dt-tag" onClick={m.copy} aria-label={`Copy your code, ${m.code}`}>
-                  {' '}
-                  <span className="dt-code" data-code="1">
-                    {m.codeGroups.map((group, g) => (
-                      <Fragment key={g}>
-                        {g > 0 && ' '}
-                        {group.split('').map((ch, i) => (
-                          <span className="dt-ch" key={i}>{ch}</span>
-                        ))}
-                      </Fragment>
-                    ))}
-                  </span>
-                  {m.notCopied && (
-                    <span className="dt-tag-hint">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <rect x="9" y="9" width="11" height="11" rx="2.5" />
-                        <path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15" />
-                      </svg>
-                      Tap to copy
-                    </span>
-                  )}
-                  {m.copied && (
-                    <span className="dt-tag-hint" role="status">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M5 12.5l4.5 4.5L19 7.5" />
-                      </svg>
-                      Copied
-                    </span>
-                  )}
-                </button>
-              </div>
+              <p className="dt-gift-sub">Now ask the staff at {m.merchant} for the PIN.</p>
               <div className="dt-wrapc" aria-hidden="true">
                 <div className="dt-wrapc-half dt-wrapc-l">
                   <svg>
@@ -645,45 +601,38 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
               <span className="dt-status">Not used yet</span>
             </div>
             <div className="dt-body">
-              <p className="dt-ways-h">Two ways to redeem at {m.merchant}</p>
-              <p className="dt-way-h"><span>Option 1</span>Staff enter your code</p>
-              <ol className="dt-venue-steps" aria-label="Option 1: staff enter your code">
-                <li className="dt-vs">
-                  <b>1</b>
-                  Order as usual
-                </li>
-                <li className="dt-vs">
-                  <b>2</b>
-                  Tap Show at venue
-                </li>
-                <li className="dt-vs">
-                  <b>3</b>
-                  Staff enter your code. The deal is applied.
-                </li>
-              </ol>
-              <p className="dt-way-h"><span>Option 2</span>Staff give you a PIN</p>
-              <ol className="dt-venue-steps" aria-label="Option 2: staff give you a PIN">
-                <li className="dt-vs">
-                  <b>1</b>
-                  Ask staff for the PIN
-                </li>
-                <li className="dt-vs">
-                  <b>2</b>
-                  Tap Show at venue
-                </li>
-                <li className="dt-vs">
-                  <b>3</b>
-                  Type it under your promo code. The deal is applied.
-                </li>
-              </ol>
+              <form className="dt-pin dt-pin--main" onSubmit={m.submitPin} noValidate>
+                <ol className="dt-pin-steps">
+                  <li><b>1</b>Order as usual</li>
+                  <li><b>2</b>Ask the staff for the PIN</li>
+                  <li><b>3</b>Type it here and tap Validate my offer</li>
+                </ol>
+                <label className="dt-pin-label" htmlFor={m.ids.pin}>PIN from the staff</label>
+                <input
+                  id={m.ids.pin}
+                  ref={pinRef}
+                  className={`dt-pin-input ${m.pinErr ? 'is-err' : ''}`}
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  autoComplete="off"
+                  maxLength={6}
+                  placeholder="Enter PIN"
+                  value={m.pin}
+                  onChange={m.setPin}
+                  aria-invalid={m.pinErr ? true : undefined}
+                />
+                {m.pinErr && (
+                  <p className="dt-err" role="alert">
+                    <span data-err="pin">{m.pinErr}</span>
+                  </p>
+                )}
+                <button type="submit" className="pp-btn dt-btn-full">{m.pinLabel}</button>
+              </form>
+              <div className="dt-hiw">
+                <HowItWorks merchant={m.merchant} label="See the full guide" />
+              </div>
               <div className="dt-actions">
-                <button type="button" className="pp-btn dt-act-main" onClick={m.showVenue}>
-                  Show at venue
-                  <svg className="dt-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#dt-arr" />
-                  </svg>
-                </button>
-                {' '}
                 <a className="pp-btn pp-btn--line dt-act" href={m.directionsHref} target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
@@ -699,7 +648,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                   Share on WhatsApp
                 </a>
               </div>
-              <p className="dt-note">Each friend needs their own code.</p>
+              <p className="dt-note">Each friend verifies their own number.</p>
               <p className="dt-bridge" style={{ marginBottom: "0" } as CSSProperties}>
                 <img src={img.coin.src} alt="" loading="lazy" decoding="async" />
                 <span>
@@ -711,61 +660,6 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
             </div>
           </>
         )}
-        {m.isVenue && (
-          <div className="dt-venue">
-            <div className="dt-venue-top">
-              <img className="dt-venue-logo" src={img.logo.src} alt="PassPrivé" loading="lazy" decoding="async" />
-              <button type="button" className="dt-close" aria-label="Close" onClick={m.closeVenue}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-              </button>
-            </div>
-            <p className="dt-venue-deal">
-              <b>{m.merchant}</b>
-              {m.offerLine}
-            </p>
-            <p className="dt-way-h dt-way-h--venue"><span>Option 1</span>Show this code to staff</p>
-            <div className="dt-venue-code" data-code="venue">
-              <span>{m.codeGroups[0]}</span>
-              <span>{m.codeGroups.slice(1).join(' ')}</span>
-            </div>
-            <div className="dt-venue-row">
-              <span>{m.info?.endDate ? `Valid until ${m.info.endDate}` : 'One deal here per number'}</span>
-              <span className="dt-status">Not used yet</span>
-            </div>
-            <form className="dt-pin" onSubmit={m.submitPin} noValidate>
-              <p className="dt-way-h dt-way-h--pin"><span>Option 2</span>Staff gave you a PIN?</p>
-              <ol className="dt-pin-steps">
-                <li><b>1</b>Ask the staff for the PIN</li>
-                <li><b>2</b>Type it below</li>
-                <li><b>3</b>Tap Validate my offer. The deal is applied.</li>
-              </ol>
-              <label className="dt-pin-label" htmlFor={m.ids.pin}>PIN from the staff</label>
-              <input
-                id={m.ids.pin}
-                ref={pinRef}
-                className={`dt-pin-input ${m.pinErr ? 'is-err' : ''}`}
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                autoComplete="off"
-                maxLength={6}
-                placeholder="Enter PIN"
-                value={m.pin}
-                onChange={m.setPin}
-                aria-invalid={m.pinErr ? true : undefined}
-              />
-              {m.pinErr && (
-                <p className="dt-err" role="alert">
-                  <span data-err="pin">{m.pinErr}</span>
-                </p>
-              )}
-              <button type="submit" className="pp-btn dt-btn-full">{m.pinLabel}</button>
-            </form>
-            <button type="button" className="pp-btn pp-btn--line dt-btn-full" onClick={m.closeVenue}>Close</button>
-          </div>
-        )}
         {m.isUsed && (
           <div className="dt-panel">
             <h4 className="dt-title">Validated at {m.merchant}. Enjoy.</h4>
@@ -775,11 +669,11 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                   <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
               </span>
-              <span className="dt-code">{m.code}</span>
+              <span className="dt-code dt-code--phone">{m.masked}</span>
             </div>
             <p className="dt-usednote" data-used="note">
               {m.usedWhen ? `Redeemed ${m.usedWhen}. ` : 'Already redeemed. '}
-              One deal per number here. Your code still works at the other drop restaurants: pick another drop above.
+              One deal per number here. Your number still works at the other drop restaurants: pick another drop above.
             </p>
             <p className="dt-next">
               <svg viewBox="0 0 25.56 27.78" fill="#ff4e08" aria-hidden="true">
