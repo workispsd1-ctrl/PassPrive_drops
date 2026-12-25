@@ -604,7 +604,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
               <form className="dt-pin dt-pin--main" onSubmit={m.submitPin} noValidate>
                 <ol className="dt-pin-steps">
                   <li><b>1</b>Order as usual</li>
-                  <li><b>2</b>Before you pay, ask the merchant for the 4-digit PIN</li>
+                  <li><b>2</b>Before you order, ask the merchant for the 4-digit PIN</li>
                   <li><b>3</b>Type it here and tap Validate my offer</li>
                 </ol>
                 <label className="dt-pin-label" htmlFor={m.ids.pin}>PIN from the merchant</label>

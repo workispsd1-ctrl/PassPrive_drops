@@ -86,7 +86,7 @@ export function HowItWorks({ label = 'How it works', className = '', autoOpen = 
                 Type the 6-digit code we text you. First time? Add your name and email and we create your PassPrivé account.
               </Step>
               <Step n={4} tone="gold" title="Ask the merchant for the PIN" icon={<IconStore />}>
-                Before you pay, the merchant gives you a 4-digit PIN.
+                Before you order, the merchant gives you a 4-digit PIN.
               </Step>
               <Step n={5} tone="blue" title="Type the PIN" icon={<IconPin />}>
                 <span className="hiw-code">PIN • • • •</span>
