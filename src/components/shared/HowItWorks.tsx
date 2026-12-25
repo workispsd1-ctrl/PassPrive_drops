@@ -101,7 +101,7 @@ export function HowItWorks({ label = 'How it works', className = '', autoOpen = 
               <li>
                 <IconOne />
                 <span>
-                  <b>One deal a day</b> per number at each restaurant
+                  <b>One deal a day</b> per member at each restaurant
                 </span>
               </li>
               <li>

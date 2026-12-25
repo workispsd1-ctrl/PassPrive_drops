@@ -593,7 +593,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 {m.merchant} · {m.offerLine}
                 <span>
                   {m.info?.endDate ? `Valid until ${m.info.endDate} · ` : ''}
-                  {"Dine-in · One deal a day here per number"}
+                  {"Dine-in · One deal a day here per member"}
                 </span>
               </p>
             </div>
