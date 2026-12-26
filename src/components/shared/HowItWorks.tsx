@@ -83,7 +83,7 @@ export function HowItWorks({ label = 'How it works', className = '', autoOpen = 
                 Your Mauritius number, starting with 5.
               </Step>
               <Step n={3} tone="blue" title="Verify by SMS" icon={<IconSms />}>
-                Type the 6-digit code we text you. First time? Add your name and email and we create your PassPrivé account.
+                Type the 6-digit code we text you. 
               </Step>
               <Step n={4} tone="gold" title="Ask the merchant for the PIN" icon={<IconStore />}>
                 Before you order, the merchant gives you a 4-digit PIN.
