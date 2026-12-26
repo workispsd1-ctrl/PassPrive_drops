@@ -384,7 +384,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
           <form className="dt-panel" onSubmit={m.verify}>
             <h4 className="dt-title">Enter the 6-digit code</h4>
             <p className="dt-sub">
-              Sent by SMS to {m.masked} ·
+              Sent by SMS to <span data-clarity-mask="true">{m.masked}</span> ·
               {' '}
               <button type="button" className="dt-linkbtn" style={{ margin: "0", minHeight: "0", fontSize: "14px" } as CSSProperties} onClick={m.changeNumber}>Change number</button>
             </p>
@@ -669,7 +669,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                   <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
               </span>
-              <span className="dt-code dt-code--phone">{m.masked}</span>
+              <span className="dt-code dt-code--phone" data-clarity-mask="true">{m.masked}</span>
             </div>
             <p className="dt-usednote" data-used="note">
               {m.usedWhen ? `Redeemed ${m.usedWhen}. ` : 'Already redeemed. '}

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { DM_Sans, Libre_Baskerville } from 'next/font/google';
 import { SITE_URL } from '@/lib/drop';
 import '@/styles/base.css';
@@ -41,10 +42,22 @@ export const viewport: Viewport = {
   themeColor: '#0e192d',
 };
 
+/** Microsoft Clarity project "PassPrivé - Deals Page". Only on the live site, so local and preview
+ *  visits don't land in the analytics. Clarity masks what guests type in inputs by default. */
+const CLARITY_ID = 'zy2lzm6e02';
+const loadClarity = process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview';
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${dmSans.variable} ${libreBaskerville.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {loadClarity && (
+          <Script id="ms-clarity" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}
+          </Script>
+        )}
+      </body>
     </html>
   );
 }
