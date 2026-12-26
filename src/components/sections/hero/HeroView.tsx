@@ -198,7 +198,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
               </h1>
               <p className="hero-sub">
                 <b>PassPrivé</b>
-                {" opens with Privé Drops: handpicked Christmas deals, live now for early members only."}
+                {" opens with Privé Drops: handpicked Holiday/Festive , live now for early members only."}
                 <span className="hero-sub-2">{" Pick a drop, redeem it and you're in."}</span>
               </p>
             </div>
