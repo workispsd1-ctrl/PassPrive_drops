@@ -1,49 +1,20 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import './HowItWorks.css';
 
 /**
  * "How it works" infographic: a link that opens a popup with the whole redeem journey.
  * Bottom sheet on phones, centred card on wider screens. Uses <dialog>, so focus, Esc and the
- * backdrop are handled by the browser.
- * With `autoOpen`, it also opens by itself on a visitor's first visit (once per browser).
+ * backdrop are handled by the browser. It opens only when the visitor clicks the link.
  */
-const SEEN_KEY = 'pp-drops-how-seen';
-const AUTO_OPEN_MS = 1200;
-
-export function HowItWorks({ label = 'How it works', className = '', autoOpen = false }: { merchant?: string; label?: string; className?: string; autoOpen?: boolean }) {
+export function HowItWorks({ label = 'How it works', className = '' }: { merchant?: string; label?: string; className?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const markSeen = () => {
-    try {
-      localStorage.setItem(SEEN_KEY, '1');
-    } catch {}
-  };
   const close = () => ref.current?.close();
-
-  useEffect(() => {
-    if (!autoOpen) return;
-    let seen = false;
-    try {
-      seen = localStorage.getItem(SEEN_KEY) === '1';
-    } catch {}
-    if (seen) return;
-    const t = setTimeout(() => {
-      const d = ref.current;
-      // Never on top of another open popup.
-      if (!d || d.open || document.querySelector('dialog[open]')) return;
-      d.showModal();
-      markSeen();
-    }, AUTO_OPEN_MS);
-    return () => clearTimeout(t);
-  }, [autoOpen]);
 
   return (
     <>
-      <button type="button" className={`hiw-open ${className}`} onClick={() => {
-          ref.current?.showModal();
-          markSeen();
-        }}
+      <button type="button" className={`hiw-open ${className}`} onClick={() => ref.current?.showModal()}
         aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9.2" />

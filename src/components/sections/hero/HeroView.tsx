@@ -271,7 +271,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                   </svg>
                   More drops coming soon
                 </p>
-                <HowItWorks merchant={m.doors[m.selected]?.name} label="How it works" className="hiw-open--pill" autoOpen />
+                <HowItWorks merchant={m.doors[m.selected]?.name} label="How it works" className="hiw-open--pill" />
               </div>
             </div>
           </div>
