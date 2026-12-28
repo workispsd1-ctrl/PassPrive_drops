@@ -242,7 +242,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                 <div className="hero-drops-top">
                   <h2 className="hero-drops-h">
                     <span>Privé Drops</span>
-                    <span className="pp-serif">Handpicked for Christmas.</span>
+                    <span className="pp-serif">Handpicked for Holidays.</span>
                   </h2>
                 </div>
                 <ol className="hero-doors" aria-label="Privé Drops. Pick one to see it in the deal tile.">
