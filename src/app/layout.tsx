@@ -43,10 +43,14 @@ export const viewport: Viewport = {
   themeColor: '#0e192d',
 };
 
-/** Microsoft Clarity project "PassPrivé - Deals Page". Only on the live site, so local and preview
- *  visits don't land in the analytics. Clarity masks what guests type in inputs by default. */
+/** Third-party analytics load only on the live site, so local and preview visits don't land in them. */
+const loadTrackers = process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview';
+
+/** Microsoft Clarity project "PassPrivé - Deals Page". Clarity masks what guests type in inputs by default. */
 const CLARITY_ID = 'zy2lzm6e02';
-const loadClarity = process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview';
+
+/** Google Tag Manager container for the deals page. It carries the GA4 property, so don't add a separate GA4 tag. */
+const GTM_ID = 'GTM-MCQDV49M';
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
@@ -54,7 +58,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body>
         {children}
         <Analytics />
-        {loadClarity && (
+        {loadTrackers && (
+          <Script id="gtm" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+          </Script>
+        )}
+        {loadTrackers && (
           <Script id="ms-clarity" strategy="afterInteractive">
             {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}
           </Script>
