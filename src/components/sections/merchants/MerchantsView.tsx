@@ -4,12 +4,16 @@ import type { DropInfo } from '@/lib/api-types';
 import { Fragment, type CSSProperties, type ChangeEventHandler, type FormEventHandler, type Ref } from 'react';
 import Link from 'next/link';
 import { img } from '@/lib/images';
+import { LazyImg } from '@/components/shared/LazyImg';
 
 export interface MerchantsModel {
   /** Live drop facts from the Google Sheet; null until loaded or when not set. */
   info: DropInfo | null;
   fxSwags: readonly unknown[];
   showForm: boolean;
+  /** Phones: the form is open (it starts behind the "Express your interest" button). */
+  open: boolean;
+  openForm: () => void;
   submit: FormEventHandler<HTMLFormElement>;
   bizCls: string;
   biz: string;
@@ -98,7 +102,7 @@ export function MerchantsView({ m, rootRef }: { m: MerchantsModel; rootRef: Ref<
               </p>
               <figure className="mer-fig">
                 <div className="mer-photo">
-                  <img src={img.gardenTable.src} alt="A garden restaurant table with prawns served in a pineapple, salads and two iced teas" loading="lazy" decoding="async" />
+                  <LazyImg src={img.gardenTable.src} alt="A garden restaurant table with prawns served in a pineapple, salads and two iced teas" loading="lazy" decoding="async" />
                 </div>
                 <div className="mer-stats">
                   {m.info?.partners && <span className="pp-stat">{`${m.info.partners} partners`}</span>}
@@ -109,7 +113,16 @@ export function MerchantsView({ m, rootRef }: { m: MerchantsModel; rootRef: Ref<
                 </div>
               </figure>
             </div>
-            <div className="mer-card" data-reveal="1" style={{ "--d": ".1s" } as CSSProperties}>
+            <div className={`mer-card${m.open ? ' is-open' : ''}`} data-reveal="1" style={{ "--d": ".1s" } as CSSProperties}>
+              {m.showForm && !m.open && (
+                <div className="mer-teaser">
+                  <p className="mer-ft">Express your interest</p>
+                  <p className="mer-fs">Five quick answers. We call you back.</p>
+                  <button type="button" className="pp-btn pp-btn--blue pp-btn--full" onClick={m.openForm}>
+                    {"I'm interested"}
+                  </button>
+                </div>
+              )}
               {m.showForm && (
                 <form onSubmit={m.submit} noValidate>
                   <h3 className="mer-ft">Express your interest</h3>
@@ -219,14 +232,17 @@ export function MerchantsView({ m, rootRef }: { m: MerchantsModel; rootRef: Ref<
         <div className="pp-wrap mer-foot-in">
           <div className="mer-foot-top">
             <a href="#top" aria-label="PassPrivé, back to the top">
-              <img className="mer-logo" src={img.logoWhite.src} alt="PassPrivé" loading="lazy" decoding="async" />
+              <LazyImg className="mer-logo" src={img.logoWhite.src} alt="PassPrivé" loading="lazy" decoding="async" />
+            </a>
+            <a className="mer-top" href="#top">
+              Back to top
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </a>
             <ul className="mer-nav">
               <li>
                 <a href="#drop">Drops</a>
-              </li>
-              <li>
-                <a href="#membership">Membership</a>
               </li>
               <li>
                 <a href="#app">The app</a>

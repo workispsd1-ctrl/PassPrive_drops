@@ -1,2 +1,17 @@
 /* Page shell */
 .main-root{display:block;background:#fff}
+
+/* Below-the-fold sections skip layout and paint until they near the screen: the first frame on a phone
+   only lays out the hero. The intrinsic sizes are each section's real height (phone, then desktop), so
+   the scrollbar and #anchors stay put; "auto" keeps the measured height once a section has rendered. */
+.main-root > .stm-root,.main-root > .app-root,.main-root > .faq-root,.main-root > .mer-root{content-visibility:auto}
+.main-root > .stm-root{contain-intrinsic-size:auto 454px}
+.main-root > .app-root{contain-intrinsic-size:auto 1133px}
+.main-root > .faq-root{contain-intrinsic-size:auto 908px}
+.main-root > .mer-root{contain-intrinsic-size:auto 1117px}
+@media (min-width:1121px){
+  .main-root > .stm-root{contain-intrinsic-size:auto 625px}
+  .main-root > .app-root{contain-intrinsic-size:auto 1331px}
+  .main-root > .faq-root{contain-intrinsic-size:auto 958px}
+  .main-root > .mer-root{contain-intrinsic-size:auto 1306px}
+}

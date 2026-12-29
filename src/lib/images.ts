@@ -9,14 +9,14 @@ import appBookingDetails from '@/assets/images/app-booking-details.webp';
 import appDealsMode from '@/assets/images/app-deals-mode.webp';
 import appHome from '@/assets/images/app-home.webp';
 import appUseCashback from '@/assets/images/app-use-cashback.webp';
-import eventSunsetGathering from '@/assets/images/event-sunset-gathering.jpg';
-import leMorneAerial from '@/assets/images/le-morne-aerial.jpg';
-import stringLightsSunset from '@/assets/images/string-lights-sunset.jpg';
-import watermelonCoconut from '@/assets/images/watermelon-coconut.jpg';
-import sharedTable from '@/assets/images/shared-table.jpg';
-import dealLemonCooler from '@/assets/images/deal-lemon-cooler.jpg';
-import burgerMocktail from '@/assets/images/burger-mocktail.jpg';
-import gardenTable from '@/assets/images/garden-table.jpg';
+import eventSunsetGathering from '@/assets/images/event-sunset-gathering.webp';
+import leMorneAerial from '@/assets/images/le-morne-aerial.webp';
+import stringLightsSunset from '@/assets/images/string-lights-sunset.webp';
+import watermelonCoconut from '@/assets/images/watermelon-coconut.webp';
+import sharedTable from '@/assets/images/shared-table.webp';
+import dealLemonCooler from '@/assets/images/deal-lemon-cooler.webp';
+import burgerMocktail from '@/assets/images/burger-mocktail.webp';
+import gardenTable from '@/assets/images/garden-table.webp';
 
 export const img = {
   coin,

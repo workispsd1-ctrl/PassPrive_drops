@@ -110,3 +110,28 @@
 }
 .mer-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(169,180,194,.5)}
 .mer-legal a:hover{color:#fff}
+/* phones: a short teaser card; the full form opens on tap */
+.mer-teaser{display:none}
+@container mer (max-width:560px){
+.mer-card:not(.is-open) .mer-teaser{display:block}
+.mer-card:not(.is-open) form{display:none}
+.mer-teaser .pp-btn{margin-top:18px}
+.mer-photo{aspect-ratio:16/8}
+.mer-grid{gap:36px}
+}
+/* ---------- phone footer: logo and back-to-top, one greeting line, three link buttons, quiet legal ---------- */
+.mer-top{display:none}
+@container mer (max-width:560px){
+.mer-foot-in{display:flex;flex-direction:column;padding-block:36px calc(env(safe-area-inset-bottom) + 24px)}
+.mer-foot-top{display:contents}
+.mer-foot-top > a:first-child{order:1}
+.mer-logo{height:32px}
+.mer-top{order:2;display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin-top:-38px;margin-left:auto;height:36px;padding:0 12px;border-radius:100px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font:600 13px/1 var(--pp-sans);color:#fff;text-decoration:none}
+.mer-top svg{width:15px;height:15px}
+.mer-sign{order:3;margin-top:26px;font-size:22px;line-height:1.25}
+.mer-kick{display:none}
+.mer-nav{order:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.mer-nav a{justify-content:center;width:100%;min-height:46px;padding:0 6px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:14px;text-align:center;opacity:1}
+.mer-legal{order:5;margin-top:24px;padding-top:18px;gap:8px;font-size:12.5px}
+.mer-legal p + p{font-size:11.5px;opacity:.7}
+}

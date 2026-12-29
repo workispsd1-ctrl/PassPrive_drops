@@ -109,6 +109,7 @@
 .hero-door-in img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transform-origin:62.6% 25.7%;transform:scale(-1.7,1.7);transition:transform .7s var(--pp-ease)}
 .hero-door-in::before{content:"";position:absolute;left:0;top:0;bottom:0;z-index:1;width:36%;background:linear-gradient(90deg,rgba(14,25,45,.42),rgba(14,25,45,0));pointer-events:none}
 .hero-door-name{display:none}
+.hero-door-place,.hero-door-deal,.hero-drops-watch{display:none}
 .hero-door--live .hero-door-cap{display:inline-flex;align-items:center;gap:5px;background:var(--pp-orange-t);box-shadow:0 4px 10px rgba(0,0,0,.3);color:#fff}
 .hero-door--live .hero-door-cap::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
 
@@ -168,11 +169,16 @@
   .hero-h1{align-items:center;font-size:clamp(44px,6.6cqi,60px)}
   .hero-sub{margin-left:auto;margin-right:auto}
   .hero-tilecol{order:2;width:100%;max-width:520px;justify-self:center}
-  .hero-extras{order:3;width:100%;max-width:640px;margin-top:8px;justify-self:center;text-align:center}
+  .hero-extras{order:4;width:100%;max-width:640px;margin-top:8px;justify-self:center;text-align:center}
+  /* the drops come before the tile, as a swipe row, so picking one changes the tile on the first screen */
+  .hero-drops{order:2;width:100%;max-width:640px;margin-top:0;justify-self:center;scroll-margin-top:12px}
+  .hero-tilecol{order:3}
+  .hero-drops-top{flex-wrap:nowrap;align-items:center;justify-content:space-between;margin:0 0 12px}
+  .hero-drops-h{flex-direction:column;align-items:flex-start;gap:0;font-size:20px;line-height:1.15}
+  .hero-drops-h .pp-serif{font-size:16px}
+  .hero-drops-watch{display:inline-flex;flex:none;align-items:center;gap:7px;height:36px;margin:0 -6px 0 0;padding:0 6px;border:0;background:none;font:700 14.5px/1 var(--pp-sans);color:var(--pp-gold);cursor:pointer}
+  .hero-drops-watch svg{width:20px;height:20px;padding:5px 4px 5px 6px;border-radius:50%;background:var(--pp-gold);fill:#0e192d;box-sizing:content-box}
   .hero-coming{justify-content:center}
-  .hero-drops-top{justify-content:center}
-  .hero-drops-h{justify-content:center}
-  .hero-drops-more{justify-content:center}
   .hero-bb--gold{--len:70px;right:7%}
   .hero-bk--3,.hero-bk--5,.hero-bk--8,.hero-spark{display:none}
 }
@@ -187,11 +193,12 @@
   .hero-gl{--gl-n:2;--gl-sag:14px}
   .hero-gl .hero-bulb{width:8px;height:12px;margin-left:-4px}
   .hero-gl--back,.hero-bb{display:none}
-  .hero-grid{row-gap:22px;padding-top:44px}
+  .hero-grid{row-gap:16px;padding-top:20px}
   .hero-copy{text-align:left}
-  .hero .hero-flag{font-size:12.5px;gap:8px;padding:6px 11px 6px 9px}
+  /* phones: headline, then straight to the drops; the chip and the paragraph wait for the stories */
+  .hero .hero-flag,.hero-sub{display:none}
   .hero-flag img{width:22px;height:15px}
-  .hero-h1{align-items:flex-start;margin-top:14px;font-size:clamp(27px,8.9cqi,38px)}
+  .hero-h1{align-items:flex-start;margin-top:0;font-size:clamp(26px,8cqi,34px)}
   .hero-h1-a{line-height:1.2}
   .hero-h1-b{line-height:1.25}
   .hero-sub{margin:10px 0 0;font-size:15.5px;line-height:1.5}
@@ -202,25 +209,6 @@
   .hero-extras{margin-top:10px;text-align:left}
   .hero-coming{justify-content:flex-start}
   .hero-coming li{height:36px;font-size:13.5px;padding:0 12px 0 10px;gap:6px}
-  .hero-drops{margin-top:28px}
-  .hero-drops-top{justify-content:flex-start;margin-bottom:14px}
-  .hero-drops-h{justify-content:flex-start;font-size:21px}
-  .hero-drops-more{justify-content:flex-start;margin-top:12px;font-size:13px}
-  .hero-drops-h .pp-serif{font-size:17.5px}
-  .hero-doors{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  .hero-door{aspect-ratio:80/112;border-radius:13px}
-  .hero-door--live{grid-column:1 / -1;aspect-ratio:auto;height:104px}
-  .hero-door--live .hero-door-leaf{width:104px;right:auto}
-  .hero-door-in img{right:auto;width:52%;transform-origin:50% 50%;transform:scaleX(-1);object-position:50% 36%}
-  .hero-door-in::before{width:70px}
-  .hero-door-name{display:block;position:absolute;left:calc(52% + 16px);top:24px;font:800 21px/1 var(--pp-sans);letter-spacing:-.01em;color:#fff}
-  .hero-door--live .hero-door-cap{left:calc(52% + 16px);bottom:22px;transform:none;padding:6px 10px;font-size:10px;letter-spacing:.08em}
-    .hero-door-no{left:8px;top:7px;font-size:17px}
-  .hero-door-lock{width:32px;height:32px;margin:-16px 0 0 -16px}
-  .hero-door-lock svg{width:13px;height:15px}
-  .hero-door-leaf::before{width:10px;margin-left:-5px}
-  .hero-door-leaf::after{height:10px;margin-top:-5px}
-  .hero-door-cap{bottom:7px;padding:4px 6px;font-size:8.5px;letter-spacing:.03em}
   .hero-pt{top:calc(var(--y) * .5);scale:.8}
   .hero-how{margin-top:-32px;padding:76px 0 60px}
   .hero-steps{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -240,8 +228,6 @@
   .hero-ribbon svg{display:none}
   .hero-frame{padding:3px}
   .hero .hero-flag{font-size:11.5px}
-  .hero-door-name{top:36px;font-size:19px}
-  .hero-door--live .hero-door-cap{bottom:15px}
 }
 
 @media (hover:hover){
@@ -284,8 +270,47 @@
 .hero .hero-door-in:focus-visible{outline:2px solid var(--pp-gold);outline-offset:3px}
 @container hero (min-width:561px){.hero .hero-door-in:hover img.hero-door-photo{transform:scale(1.06)}}
 @container hero (max-width:560px){
-  .hero .hero-doors{gap:8px;margin:-10px -10px 0;padding:10px 10px 18px}
-  .hero .hero-door--live{flex:0 0 min(250px,74%);height:104px}
-  .hero .hero-door-in::after{display:none}
-  .hero .hero-door-name{left:calc(52% + 14px);right:10px;top:20px;bottom:auto;font-size:17px;line-height:1.15;text-shadow:none}
+  .hero-drops-h .pp-serif{display:none}
+  .hero-drops-top{margin-bottom:8px}
+}
+/* phones and tablets: the row sits above the tile; compact cards with area, name and offer, edge to edge */
+@container hero (max-width:1120px){
+  .hero .hero-doors{gap:10px;scroll-padding-inline:var(--pp-gut);margin:-6px calc(-1 * var(--pp-gut)) 0;padding:6px var(--pp-gut) 12px}
+  .hero .hero-door{flex:0 0 150px;height:108px;aspect-ratio:auto;border-radius:16px;perspective:none;scroll-margin-left:var(--pp-gut)}
+  .hero .hero-door-leaf,.hero .hero-door-cap,.hero .hero-drops-more,.hero .hero-drops .hiw-open--pill{display:none}
+  .hero .hero-door-in{box-shadow:0 0 0 1px rgba(249,210,90,.4),0 10px 20px rgba(0,0,0,.3)}
+  .hero .hero-door-in::before{display:none}
+  .hero .hero-door-in::after{height:72%;background:linear-gradient(180deg,rgba(10,18,32,0),rgba(10,18,32,.9))}
+  .hero .hero-door-in img,.hero .hero-door-in img.hero-door-photo{inset:0;right:0;width:100%;height:100%;transform:none;object-position:50% 40%}
+  .hero .hero-door-name,.hero .hero-door-place,.hero .hero-door-deal{display:block;position:absolute;z-index:2;left:11px;right:10px;top:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+  .hero .hero-door-place{top:9px;right:auto;bottom:auto;max-width:calc(100% - 20px);padding:4px 8px;border-radius:100px;background:rgba(10,18,32,.62);font:600 10.5px/1 var(--pp-sans);color:#fff;text-shadow:none}
+  .hero .hero-door-name{bottom:28px;font:800 16px/1.15 var(--pp-sans);letter-spacing:-.01em;color:#fff}
+  .hero .hero-door-deal{bottom:10px;font:600 12px/1.2 var(--pp-sans);color:var(--pp-gold-l)}
+  /* not watched yet: a turning story ring, like the apps people already tap through */
+  .hero .hero-door:not(.is-seen)::before{content:"";position:absolute;inset:-3px;z-index:0;border-radius:19px;background:conic-gradient(from 210deg,#ff4e08,#f9d25a,#ffa582,#1d68ff,#ff4e08)}
+  .hero .hero-door:not(.is-seen) .hero-door-in{box-shadow:0 0 0 2px #0e192d,0 10px 20px rgba(0,0,0,.3)}
+  .hero .hero-door.is-seen .hero-door-in img{filter:saturate(.75) brightness(.78)}
+  .hero .hero-door.is-on .hero-door-in{box-shadow:0 0 0 2.5px #f9d25a,0 0 22px rgba(249,210,90,.45),0 10px 20px rgba(0,0,0,.3)}
+}
+
+/* sticky Redeem bar (phones and tablets), outside the hero container so it is fixed to the screen */
+.hero-sticky{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:900;display:none;align-items:center;gap:10px;max-width:520px;margin:0 auto;padding:7px 7px 7px 7px;border-radius:22px;background:rgba(14,25,45,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(249,210,90,.35),0 14px 34px rgba(0,0,0,.35);color:#fff;transform:translateY(130%);transition:transform .35s var(--pp-ease)}
+.hero-sticky.is-on{transform:none}
+.hero-sticky img{flex:none;width:46px;height:46px;border-radius:14px;object-fit:cover}
+.hero-sticky p{flex:1;min-width:0;margin:0;line-height:1.2}
+.hero-sticky b,.hero-sticky span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hero-sticky b{font:800 15.5px/1.2 var(--pp-sans)}
+.hero-sticky span{font:600 13px/1.3 var(--pp-sans);color:var(--pp-gold-l)}
+.hero-sticky .pp-btn{flex:none;height:46px;padding:0 22px;font-size:16px}
+@media (max-width:1120px){.hero-sticky{display:flex}}
+/* phones: the app tour further down covers "Coming with the app"; the 1-2-3 band becomes a tight checklist */
+@container hero (max-width:560px){
+  .hero-extras{display:none}
+  .hero .hero-how{padding:60px 0 36px}
+  .hero .hero-steps{gap:8px}
+  .hero .hero-step{gap:12px;padding:6px 12px 6px 6px;border-radius:20px}
+  .hero .hero-step-img{width:84px;height:66px;border-radius:16px 6px 16px 6px}
+  .hero .hero-step-t{font-size:18px}
+  .hero .hero-step-t em{font-size:17px}
+  .hero .hero-step-b{width:32px;margin:0 -2px 0 2px}
 }

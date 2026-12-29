@@ -2,16 +2,18 @@
 // Pure view: the logic lives in AppShow.tsx.
 import { type CSSProperties, type Ref } from 'react';
 import { img } from '@/lib/images';
+import { AppTour } from './AppTour';
+import { LazyImg } from '@/components/shared/LazyImg';
 
 export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
   return (
     <section className="pp app-root" id="app" aria-labelledby="app-h" ref={rootRef}>
       <div className="app-panel pp-on-dark">
         <div className="pp-wrap app-head" data-reveal="1">
-          <p className="pp-chip pp-chip--dark">Inside the app</p>
+          <p className="pp-chip pp-chip--dark">Coming with the app</p>
           <h2 className="pp-h2 pp-h2--dark" id="app-h" style={{ marginTop: "20px" } as CSSProperties}>
-            And that's just
-            <span className="pp-serif pp-tg pp-tg--dawn">the first drop.</span>
+            Drops are just
+            <span className="pp-serif pp-tg pp-tg--dawn">the start.</span>
           </h2>
           <p className="app-loop">
             <span className="pp-cat pp-cat--dark">
@@ -54,6 +56,9 @@ export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
               Repeat
             </span>
           </p>
+        </div>
+        <div className="pp-wrap">
+          <AppTour />
         </div>
         <div className="app-scene">
           <div className="app-bg" aria-hidden="true">
@@ -113,7 +118,7 @@ export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
             <figure className="app-ph app-ph--c" data-reveal="1" style={{ "--d": ".05s" } as CSSProperties}>
               <div className="app-par app-box">
                 <div className="app-dev">
-                  <img src={img.appBillSummary.src} alt="The app's bill summary: 25 Privé Credits earned on a MUR 5,000 bill, with a Proceed to pay button" loading="lazy" decoding="async" />
+                  <LazyImg src={img.appBillSummary.src} alt="The app's bill summary: 25 Privé Credits earned on a MUR 5,000 bill, with a Proceed to pay button" loading="lazy" decoding="async" />
                 </div>
                 <figcaption className="app-cap">Pay the bill in app</figcaption>
               </div>
@@ -121,7 +126,7 @@ export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
             <figure className="app-ph app-ph--l1" data-reveal="1" style={{ "--d": ".14s" } as CSSProperties}>
               <div className="app-par app-box">
                 <div className="app-dev">
-                  <img src={img.appDealsMode.src} alt="Deals Mode in the app: a restaurant card with a flat 20% off deal" loading="lazy" decoding="async" />
+                  <LazyImg src={img.appDealsMode.src} alt="Deals Mode in the app: a restaurant card with a flat 20% off deal" loading="lazy" decoding="async" />
                 </div>
                 <figcaption className="app-cap">Reveal deals near you</figcaption>
               </div>
@@ -129,7 +134,7 @@ export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
             <figure className="app-ph app-ph--r1" data-reveal="1" style={{ "--d": ".14s" } as CSSProperties}>
               <div className="app-par app-box">
                 <div className="app-dev">
-                  <img src={img.appBookingDetails.src} alt="Booking a table in the app: Monday, 6:00 PM, three guests, with a Book Now button" loading="lazy" decoding="async" />
+                  <LazyImg src={img.appBookingDetails.src} alt="Booking a table in the app: Monday, 6:00 PM, three guests, with a Book Now button" loading="lazy" decoding="async" />
                 </div>
                 <figcaption className="app-cap">Book tables, skip the call</figcaption>
               </div>
@@ -137,7 +142,7 @@ export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
             <figure className="app-ph app-ph--r2" data-reveal="1" style={{ "--d": ".23s" } as CSSProperties}>
               <div className="app-par app-box">
                 <div className="app-dev">
-                  <img src={img.appUseCashback.src} alt="The Use Cashback list in the app: a merchant card with cashback badges" loading="lazy" decoding="async" />
+                  <LazyImg src={img.appUseCashback.src} alt="The Use Cashback list in the app: a merchant card with cashback badges" loading="lazy" decoding="async" />
                 </div>
                 <figcaption className="app-cap">Cashback on every bill</figcaption>
               </div>
@@ -145,7 +150,7 @@ export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
             <figure className="app-ph app-ph--l2" data-reveal="1" style={{ "--d": ".23s" } as CSSProperties}>
               <div className="app-par app-box">
                 <div className="app-dev">
-                  <img src={img.appHome.src} alt="The app's home screen with tabs for dining, shopping and wellness" loading="lazy" decoding="async" />
+                  <LazyImg src={img.appHome.src} alt="The app's home screen with tabs for dining, shopping and wellness" loading="lazy" decoding="async" />
                 </div>
                 <figcaption className="app-cap">Dining, shopping, wellness</figcaption>
               </div>
@@ -204,7 +209,7 @@ export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
                     <i />
                   </span>
                   {' '}
-                  <img className="app-rc-coin" src={img.coin.src} alt="" loading="lazy" decoding="async" />
+                  <LazyImg className="app-rc-coin" src={img.coin.src} alt="" loading="lazy" decoding="async" />
                 </div>
                 <figcaption className="app-cap">Snap a receipt, get cashback</figcaption>
               </div>
@@ -215,7 +220,7 @@ export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
                   <span className="app-tk-in">
                     {' '}
                     <span className="app-tk-pic">
-                      <img className="app-tk-ph" src={img.eventSunsetGathering.src} alt="Friends in silhouette under palms and a string of lights at sunset by the sea" loading="lazy" decoding="async" />
+                      <LazyImg className="app-tk-ph" src={img.eventSunsetGathering.src} alt="Friends in silhouette under palms and a string of lights at sunset by the sea" loading="lazy" decoding="async" />
                     </span>
                     {' '}
                     <span className="app-tk-stub" aria-hidden="true">
@@ -241,7 +246,7 @@ export function AppShowView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
             </figure>
             <div className="app-coin" data-reveal="1" style={{ "--d": ".44s" } as CSSProperties}>
               <div className="app-par">
-                <img src={img.coin.src} alt="" loading="lazy" decoding="async" />
+                <LazyImg src={img.coin.src} alt="" loading="lazy" decoding="async" />
                 {' '}
                 <span className="pp-stat">
                   {"1 credit "}

@@ -6,6 +6,8 @@ import type { DropDoor } from '@/lib/doors';
 import { Fragment, type CSSProperties, type Ref } from 'react';
 import { img } from '@/lib/images';
 import { DropTile } from '@/components/drop-tile/DropTile';
+import { sized } from '@/lib/imageUrl';
+import { LazyImg } from '@/components/shared/LazyImg';
 
 export interface HeroModel {
   /** Live drop facts from the Google Sheet; null until loaded or when not set. */
@@ -15,6 +17,10 @@ export interface HeroModel {
   /** Index of the drop shown in the deal tile. */
   selected: number;
   selectDoor: (index: number) => void;
+  /** Drops already watched in the stories viewer on this device. */
+  seen: Set<string>;
+  /** Open the stories viewer on the first unseen drop. */
+  watchAll: () => void;
   backSwags: readonly unknown[];
   frontSwags: Array<{
     c1: string;
@@ -116,7 +122,6 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
           </a>
           <nav className="hero-nav" aria-label="Main">
             <a href="#drop">Drops</a>
-            <a href="#membership">Membership</a>
             <a href="#app">The app</a>
             <a href="#merchants">For merchants</a>
           </nav>
@@ -189,7 +194,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
           <div className="hero-left">
             <div className="hero-copy">
               <p className="pp-chip hero-flag">
-                <img src={img.flagMauritius.src} alt="" decoding="async" />
+                <img src={img.flagMauritius.src} alt="" loading="lazy" decoding="async" />
                 The #1 everyday savings app of Mauritius
               </p>
               <h1 className="hero-h1">
@@ -238,41 +243,49 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                   Events
                 </li>
               </ul>
-              <div className="hero-drops" id="drops">
-                <div className="hero-drops-top">
-                  <h2 className="hero-drops-h">
-                    <span>Privé Drops</span>
-                    <span className="pp-serif">Handpicked for Holidays.</span>
-                  </h2>
-                </div>
-                <ol className="hero-doors" aria-label="Privé Drops. Pick one to see it in the deal tile.">
-                  {m.doors.map((d, i) => (
-                    <li className={`hero-door hero-door--live${i === m.selected ? ' is-on' : ''}`} key={d.no}>
-                      <button type="button" className="hero-door-in" onClick={() => m.selectDoor(i)} aria-pressed={i === m.selected} aria-label={`${d.name}, live now`}>
-                        {d.photo ? (
-                          <img className="hero-door-photo" src={d.photo} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-                        ) : (
-                          <img src={img.dealLemonCooler.src} alt="" loading="lazy" decoding="async" />
-                        )}
-                        <strong className="hero-door-name" aria-hidden="true">{d.name}</strong>
-                        <span className="hero-door-cap" aria-hidden="true">Live now</span>
-                      </button>
-                      <div className="hero-door-leaf" aria-hidden="true">
-                        <svg className="hero-paper">
-                          <rect width="100%" height="100%" fill="url(#hero-paper)" />
-                        </svg>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                <p className="hero-drops-more">
+            </div>
+            <div className="hero-drops" id="drops">
+              <div className="hero-drops-top">
+                <h2 className="hero-drops-h">
+                  <span>Privé Drops</span>
+                  <span className="pp-serif">Handpicked for Holidays.</span>
+                </h2>
+                <button type="button" className="hero-drops-watch" onClick={m.watchAll}>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#hero-sp" />
+                    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
                   </svg>
-                  More drops coming soon
-                </p>
-                <HowItWorks merchant={m.doors[m.selected]?.name} label="How it works" className="hiw-open--pill" />
+                  {m.doors.every((d) => m.seen.has(d.id)) ? 'Watch again' : `Watch all ${m.doors.length}`}
+                </button>
               </div>
+              <ol className="hero-doors" aria-label="Privé Drops. Pick one to see it in the deal tile.">
+                {m.doors.map((d, i) => (
+                  <li className={`hero-door hero-door--live${i === m.selected ? ' is-on' : ''}${m.seen.has(d.id) ? ' is-seen' : ''}`} key={d.no}>
+                    <button type="button" className="hero-door-in" onClick={() => m.selectDoor(i)} aria-pressed={i === m.selected} aria-label={`${d.name}, ${d.place}: ${d.head[0]}. Live now`}>
+                      {d.photo ? (
+                        <LazyImg idle className="hero-door-photo" src={sized(d.photo, 280, 62)} alt="" decoding="async" referrerPolicy="no-referrer" />
+                      ) : (
+                        <img src={img.dealLemonCooler.src} alt="" loading="lazy" decoding="async" />
+                      )}
+                      <strong className="hero-door-name" aria-hidden="true">{d.name}</strong>
+                      <span className="hero-door-place" aria-hidden="true">{d.place}</span>
+                      <span className="hero-door-deal" aria-hidden="true">{d.head[0]}</span>
+                      <span className="hero-door-cap" aria-hidden="true">Live now</span>
+                    </button>
+                    <div className="hero-door-leaf" aria-hidden="true">
+                      <svg className="hero-paper">
+                        <rect width="100%" height="100%" fill="url(#hero-paper)" />
+                      </svg>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="hero-drops-more">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#hero-sp" />
+                </svg>
+                More drops coming soon
+              </p>
+              <HowItWorks merchant={m.doors[m.selected]?.name} label="How it works" className="hiw-open--pill" />
             </div>
           </div>
           <div className="hero-tilecol" id="drop">
@@ -371,7 +384,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                 <b>1</b>
               </span>
               <div className="hero-step-img hero-step-img--1">
-                <img src={img.dealLemonCooler.src} alt="An iced lemon cooler with a lemon wheel" loading="lazy" decoding="async" />
+                <LazyImg src={img.dealLemonCooler.src} alt="An iced lemon cooler with a lemon wheel" loading="lazy" decoding="async" />
               </div>
               <h3 className="hero-step-t">
                 Redeem
@@ -413,7 +426,7 @@ export function HeroView({ m, rootRef }: { m: HeroModel; rootRef: Ref<HTMLElemen
                 <b>3</b>
               </span>
               <div className="hero-step-img hero-step-img--3">
-                <img src={img.burgerMocktail.src} alt="A grilled burger with fries and a cold drink" loading="lazy" decoding="async" />
+                <LazyImg src={img.burgerMocktail.src} alt="A grilled burger with fries and a cold drink" loading="lazy" decoding="async" />
               </div>
               <h3 className="hero-step-t">
                 Enter the PIN,

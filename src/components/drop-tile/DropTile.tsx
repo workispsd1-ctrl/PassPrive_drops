@@ -5,8 +5,11 @@ import { api } from '@/lib/api';
 import { DROP, codeGroups, whatsappShareUrl } from '@/lib/drop';
 import { FIRST_DOOR, directionsUrl, type DropDoor } from '@/lib/doors';
 import { useDropInfo } from '@/lib/useDropInfo';
+import { REDEEM_EVENT } from '@/lib/redeemIntent';
+import { track } from '@/lib/track';
 import { formatMuMobile, maskMuMobile, muMobileError, normaliseMuMobile, type MuMobileError } from '@/lib/phone';
 import { DropTileView, type DropTileModel } from './DropTileView';
+import { RedeemSheet, usePhoneScreen } from './RedeemSheet';
 import './DropTile.css';
 
 /**
@@ -173,6 +176,17 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     focusNext.current = 'phone';
   };
 
+  // "Redeem this deal" in the stories viewer: start the flow here, but only from the deal itself
+  // (a guest who already has a code, or a sold-out drop, stays where they are).
+  const closed = !!info?.closed;
+  useEffect(() => {
+    const onRedeem = () => {
+      if (step === 'deal' && !closed) goPhone(false);
+    };
+    window.addEventListener(REDEEM_EVENT, onRedeem);
+    return () => window.removeEventListener(REDEEM_EVENT, onRedeem);
+  });
+
   const sendOtp = async (): Promise<boolean> => {
     setBusy(true);
     setApiError('');
@@ -180,6 +194,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
       const res = await api.requestOtp({ phone: digits, consent: agreed, consentVersion: DROP.consentVersion, mode: waitlist ? 'list' : 'claim' });
       if (res.ok) {
         setSecs(res.resendAfterSec);
+        track('drop_otp_sent', { drop: door.name });
         return true;
       }
       if (res.error === 'invalid_phone') setErrPhone('start');
@@ -202,6 +217,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     try {
       const res = await api.verifyOtp({ phone: digits, otp: value, consent: agreed, consentVersion: DROP.consentVersion, mode: waitlist ? 'list' : 'claim' });
       if (res.ok) {
+        track('drop_otp_verified', { drop: door.name, next: res.outcome });
         if (res.outcome === 'details') {
           setDetailsErr('');
           setStep('details');
@@ -258,6 +274,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     try {
       const res = await api.registerDrop({ fullName: fullName.trim(), email: email.trim() });
       if (res.ok) {
+        track('drop_details_done', { drop: door.name });
         showIssued(res);
         return;
       }
@@ -290,6 +307,7 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     try {
       const res = await api.redeemWithPin({ phone: digits, code, pin: pin.trim(), restaurantId: door.id });
       if (res.ok) {
+        track('drop_pin_validated', { drop: door.name });
         markUsed(digits, code, res.at, door.id);
         return;
       }
@@ -324,6 +342,26 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
   }));
 
   const offerLine = door.head.filter(Boolean).join(' ');
+
+  const phoneScreen = usePhoneScreen();
+  const sheet = phoneScreen && initialStep === 'deal' && inFlow;
+  // Back button or X: return to the deal. The number and tick stay, so Redeem picks up where they left.
+  const closeSheet = () => {
+    track('drop_redeem_close', { drop: door.name, at: step });
+    setStep('deal');
+    setApiError('');
+    setOtpValue('');
+    setOtpErrText('');
+  };
+  // Verified inside the sheet: bring the tile (now the code) to the top of the screen.
+  const wasSheet = useRef(false);
+  useEffect(() => {
+    if (wasSheet.current && !sheet && (step === 'code' || step === 'listed' || step === 'used')) {
+      const el = document.getElementById('drop');
+      if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 60);
+    }
+    wasSheet.current = sheet;
+  }, [sheet, step]);
 
   const m: DropTileModel = {
     merchant: door.name,
@@ -489,5 +527,21 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     },
   };
 
+  // Phones: the number, SMS and details steps open as a full-screen sheet; the tile behind keeps the deal.
+  if (sheet) {
+    const behind: DropTileModel = {
+      ...m,
+      isDeal: true, isPhone: false, isOtp: false, isDetails: false,
+      showFlowRail: false, mediaClass: '', stripClass: '', headClass: '',
+    };
+    return (
+      <>
+        <DropTileView m={behind} phoneRef={null} otpRef={null} pinRef={null} nameRef={null} />
+        <RedeemSheet door={door} offerLine={offerLine} stage={is('phone') ? 1 : 2} onClose={closeSheet}>
+          <DropTileView m={m} phoneRef={phoneRef} otpRef={otpRef} pinRef={pinRef} nameRef={nameRef} />
+        </RedeemSheet>
+      </>
+    );
+  }
   return <DropTileView m={m} phoneRef={phoneRef} otpRef={otpRef} pinRef={pinRef} nameRef={nameRef} />;
 }

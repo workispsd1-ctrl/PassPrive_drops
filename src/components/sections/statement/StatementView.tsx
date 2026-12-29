@@ -2,6 +2,8 @@
 // Pure view: the logic lives in Statement.tsx.
 import { type CSSProperties, type Ref } from 'react';
 import { img } from '@/lib/images';
+import { StatementCard } from './StatementCard';
+import { LazyImg } from '@/components/shared/LazyImg';
 
 export function StatementView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
   return (
@@ -33,12 +35,13 @@ export function StatementView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
         <use href="#fx-sp" />
       </svg>
       <div className="pp-wrap stm-in">
+        <StatementCard />
         <h2 className="stm-h">
           <span className="stm-l">
             <span className="stm-w" data-w="1">Mauritius</span>
             {' '}
             <span className="stm-pic stm-pic--a" data-w="1">
-              <img src={img.leMorneAerial.src} alt="Le Morne and its turquoise lagoon from the air" loading="lazy" decoding="async" />
+              <LazyImg src={img.leMorneAerial.src} alt="Le Morne and its turquoise lagoon from the air" loading="lazy" decoding="async" />
             </span>
             {' '}
             <span className="stm-nb">
@@ -47,7 +50,7 @@ export function StatementView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
               <span className="stm-w" data-w="1">out.</span>
               {' '}
               <span className="stm-pic stm-pic--b" data-w="1">
-                <img src={img.sharedTable.src} alt="A table of shared plates seen from above" loading="lazy" decoding="async" />
+                <LazyImg src={img.sharedTable.src} alt="A table of shared plates seen from above" loading="lazy" decoding="async" />
               </span>
             </span>
           </span>
@@ -56,7 +59,7 @@ export function StatementView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
             <span className="stm-w" data-w="1">PassPrivé</span>
             {' '}
             <span className="stm-coin" data-w="1">
-              <img src={img.coin.src} alt="A Privé Credits coin" loading="lazy" decoding="async" />
+              <LazyImg src={img.coin.src} alt="A Privé Credits coin" loading="lazy" decoding="async" />
             </span>
             {' '}
             <span className="stm-nb">
@@ -70,7 +73,7 @@ export function StatementView({ rootRef }: { rootRef: Ref<HTMLElement> }) {
         </h2>
         <div className="stm-foot">
           <span className="pp-stat">
-            <img src={img.coin.src} alt="" loading="lazy" decoding="async" />
+            <LazyImg src={img.coin.src} alt="" loading="lazy" decoding="async" />
             {"1 credit "}
             <b>=</b>
             {" MUR 1"}

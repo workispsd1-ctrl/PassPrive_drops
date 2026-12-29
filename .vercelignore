@@ -1,0 +1,9 @@
+# Local-only files never uploaded by `vercel deploy` (secrets come from the Vercel project's env vars).
+.env*
+!.env.example
+node_modules
+.next
+test-results
+playwright-report
+*.pem
+*.tsbuildinfo

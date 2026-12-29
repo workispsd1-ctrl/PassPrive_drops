@@ -48,3 +48,5 @@
 .faq-end{padding:18px;justify-content:flex-start}
 .faq-end .pp-btn{width:100%}
 }
+/* phones: the questions come straight after the heading */
+@container faq (max-width:560px){.faq-fig{display:none}}

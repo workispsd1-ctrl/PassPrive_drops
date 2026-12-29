@@ -6,6 +6,7 @@ import { Fragment, type CSSProperties, type ChangeEventHandler, type FormEventHa
 import { HowItWorks } from '@/components/shared/HowItWorks';
 import Link from 'next/link';
 import { img } from '@/lib/images';
+import { local, localSet, sized } from '@/lib/imageUrl';
 
 export interface DropTileModel {
   /** Live drop facts from the Google Sheet; null until loaded or when not set. */
@@ -115,7 +116,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
           <path id="dt-pet" d="M0 0C-1.2-7-2.5-12-8-18C-15-25.5-15-37-6.5-41C-2.5-42.8 2.5-42.8 6.5-41C15-37 15-25.5 8-18C2.5-12 1.2-7 0 0Z" />
         </defs>
       </svg>
-      <div className="dt-card">
+      <div className={`dt-card${m.isDeal ? ' dt-card--deal' : ''}${m.isCode ? ' dt-card--code' : ''}`}>
         {m.showTab && (
           <div className="dt-tabwrap">
             <div className="dt-tab">
@@ -131,7 +132,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
             <div className={`dt-media ${m.mediaClass}`}>
               <div className="dt-photo-wrap">
                 {m.door.photo ? (
-                  <img className="dt-photo dt-photo--venue" key={m.door.no} src={m.door.photo} alt={`At ${m.door.name}`} decoding="async" referrerPolicy="no-referrer" />
+                  <img className="dt-photo dt-photo--venue" key={m.door.no} src={local(m.door.photo, 640)} srcSet={localSet(m.door.photo, [480, 640])} sizes="(max-width: 560px) 88vw, 560px" alt={`At ${m.door.name}`} fetchPriority="high" decoding="async" referrerPolicy="no-referrer" />
                 ) : (
                   <img className="dt-photo" src={img.dealLemonCooler.src} alt="A tall iced tea with a lemon wheel, beside a sandwich on a turquoise table" fetchPriority="high" decoding="async" />
                 )}
@@ -365,19 +366,21 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 </li>
               </ul>
             )}
-            <button type="submit" className="pp-btn dt-btn-full" disabled={m.busy}>
-              {m.sendLabel}
-              <svg className="dt-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#dt-arr" />
-              </svg>
-            </button>
-            <p className="dt-safe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="5" y="11" width="14" height="9" rx="2.5" />
-                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-              </svg>
-              No spam. We never sell your number.
-            </p>
+            <div className="dt-submit">
+              <button type="submit" className="pp-btn dt-btn-full" disabled={m.busy}>
+                {m.sendLabel}
+                <svg className="dt-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#dt-arr" />
+                </svg>
+              </button>
+              <p className="dt-safe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="9" rx="2.5" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+                No spam. We never sell your number.
+              </p>
+            </div>
           </form>
         )}
         {m.isOtp && (
@@ -418,9 +421,11 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 <button type="button" className="dt-linkbtn" style={{ margin: "0", minHeight: "0" } as CSSProperties} onClick={m.resend}>Resend code</button>
               </p>
             )}
-            <button type="submit" className="pp-btn dt-btn-full">
-              {m.verifyLabel}
-            </button>
+            <div className="dt-submit">
+              <button type="submit" className="pp-btn dt-btn-full">
+                {m.verifyLabel}
+              </button>
+            </div>
           </form>
         )}
         {m.isDetails && (
@@ -444,19 +449,21 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 <span data-err="details">{m.detailsErr}</span>
               </p>
             )}
-            <button type="submit" className="pp-btn dt-btn-full">
-              {m.detailsLabel}
-              <svg className="dt-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#dt-arr" />
-              </svg>
-            </button>
-            <p className="dt-safe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="5" y="11" width="14" height="9" rx="2.5" />
-                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-              </svg>
-              Only PassPrivé sees your email. Restaurants never do.
-            </p>
+            <div className="dt-submit">
+              <button type="submit" className="pp-btn dt-btn-full">
+                {m.detailsLabel}
+                <svg className="dt-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#dt-arr" />
+                </svg>
+              </button>
+              <p className="dt-safe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="9" rx="2.5" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+                Only PassPrivé sees your email. Restaurants never do.
+              </p>
+            </div>
           </form>
         )}
         {m.isCode && (
@@ -588,7 +595,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
               </li>
             </ol>
             <div className="dt-sum">
-              <img className="dt-sum-thumb" src={m.door.photo ?? img.dealLemonCooler.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+              <img className="dt-sum-thumb" src={m.door.photo ? sized(m.door.photo, 160) : img.dealLemonCooler.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
               <p className="dt-sum-text" style={{ margin: "0" } as CSSProperties}>
                 {m.merchant} · {m.offerLine}
                 <span>
@@ -604,7 +611,7 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
               <form className="dt-pin dt-pin--main" onSubmit={m.submitPin} noValidate>
                 <ol className="dt-pin-steps">
                   <li><b>1</b>Order as usual</li>
-                  <li><b>2</b>Before you order, ask the merchant for the 4-digit PIN</li>
+                  <li><b>2</b>Before you pay, ask the merchant for the 4-digit PIN</li>
                   <li><b>3</b>Type it here and tap Validate my offer</li>
                 </ol>
                 <label className="dt-pin-label" htmlFor={m.ids.pin}>PIN from the merchant</label>
@@ -627,10 +634,12 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                     <span data-err="pin">{m.pinErr}</span>
                   </p>
                 )}
-                <button type="submit" className="pp-btn dt-btn-full">{m.pinLabel}</button>
+                <div className="dt-submit">
+                  <button type="submit" className="pp-btn dt-btn-full">{m.pinLabel}</button>
+                </div>
               </form>
               <div className="dt-hiw">
-                <HowItWorks merchant={m.merchant} label="See the full guide" />
+                <HowItWorks merchant={m.merchant} label="See the full guide" cta="close" />
               </div>
               <div className="dt-actions">
                 <a className="pp-btn pp-btn--line dt-act" href={m.directionsHref} target="_blank" rel="noopener noreferrer">
@@ -649,13 +658,6 @@ export function DropTileView({ m, phoneRef, otpRef, pinRef, nameRef }: { m: Drop
                 </a>
               </div>
               <p className="dt-note">Each friend verifies their own number.</p>
-              <p className="dt-bridge" style={{ marginBottom: "0" } as CSSProperties}>
-                <img src={img.coin.src} alt="" loading="lazy" decoding="async" />
-                <span>
-                  {"Founding members save 50%. "}
-                  <a className="dt-a" href="#membership">See founding prices</a>
-                </span>
-              </p>
               <button type="button" className="dt-restart" onClick={m.startOver}>Start over</button>
             </div>
           </>

@@ -331,3 +331,35 @@
 
 /* Validated screen shows the verified number, not a code: no strike-through. */
 .dt-usedtag .dt-code--phone{text-decoration:none;font-size:clamp(17px,5cqi,22px);letter-spacing:.02em;color:var(--pp-navy);opacity:1}
+/* phone-width deal card: photo, name and area, offer, two lines, one button. The how-to lives behind "See how it works". */
+@container dt (max-width:420px){
+  .dt-card--deal .dt-tabwrap,.dt-card--deal .dt-notch--badges,.dt-card--deal .dt-notch--cta,
+  .dt-card--deal .dt-micro,.dt-card--deal .dt-rail--deal,.dt-card--deal .dt-pin-hint{display:none}
+  .dt-card--deal{padding-bottom:12px}
+  .dt-card--deal .dt-media{aspect-ratio:16/6.5;box-shadow:0 5px 0 var(--pp-lip)}
+  .dt-card--deal .dt-strip{min-height:46px;margin-top:12px;padding:7px 14px}
+  .dt-card--deal .dt-strip-name{font-size:20px}
+  .dt-card--deal .dt-facts{display:none}
+  .dt-card--deal .dt-headwrap{margin-top:10px}
+  .dt-card--deal .dt-head{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .dt-card--deal .dt-head-1{font-size:clamp(26px,8.4cqi,32px)}
+  .dt-card--deal .dt-head-2{margin-top:0;font-size:clamp(20px,6.4cqi,25px)}
+  .dt-card--deal .dt-support{display:-webkit-box;margin-top:6px;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:14.5px;line-height:1.4}
+  .dt-card--deal .dt-go{height:54px;margin-top:14px}
+  .dt-card--deal .dt-hiw{display:flex;justify-content:center;margin-top:8px}
+  .dt-card--deal .dt-terms{margin-top:6px;padding-top:0;border-top:0;font-size:12px}
+}
+
+/* Phone ticket (verified, waiting for the PIN): short banner, no repeated rail, PIN box near the top. */
+@container dt (max-width:420px){
+  .dt-card--code .dt-tabwrap,.dt-card--code .dt-rail--flow{display:none}
+  .dt-card--code .dt-gift{padding:14px 12px 18px}
+  .dt-card--code .dt-eyebrow{padding:5px 12px 5px 9px;font-size:12px}
+  .dt-card--code .dt-gift-title{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px;margin-top:8px}
+  .dt-card--code .dt-gift-title .pp-serif{font-size:28px}
+  .dt-card--code .dt-gift-sub{margin-top:4px;font-size:13.5px}
+  .dt-card--code .dt-sum{margin-top:12px}
+  .dt-card--code .dt-meta{margin-top:8px}
+  .dt-card--code .dt-pin{margin-top:12px;padding:12px}
+  .dt-card--code .dt-pin-steps{gap:4px;margin-bottom:10px}
+}

@@ -5,6 +5,7 @@ import { api } from '@/lib/api';
 import { formatMuMobile, muMobileError, normaliseMuMobile } from '@/lib/phone';
 import { useReveal } from '@/lib/useReveal';
 import { useDropInfo } from '@/lib/useDropInfo';
+import { track } from '@/lib/track';
 import { MerchantsView, type MerchantsModel } from './MerchantsView';
 import './Merchants.css';
 
@@ -35,6 +36,8 @@ export function Merchants() {
   });
   const t = [0, 1, 2, 3, 4].map(typeProps);
 
+  // Phones: the form waits behind one button, so diners scrolling past aren't faced with five fields.
+  const [open, setOpen] = useState(false);
   const info = useDropInfo();
   const m: MerchantsModel = {
     info,
@@ -42,6 +45,12 @@ export function Merchants() {
     biz, person, town,
     phone: formatMuMobile(digits),
     showForm: !done,
+    open,
+    openForm: () => {
+      setOpen(true);
+      track('merchant_form_open');
+      setTimeout(() => document.getElementById('mer-biz')?.focus(), 60);
+    },
     sending,
     sendErr,
     done,

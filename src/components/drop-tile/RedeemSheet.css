@@ -1,0 +1,44 @@
+/* Phone redeem sheet: number -> SMS code -> details, full screen, above the keyboard. */
+.rs{position:fixed;inset:0 0 auto;z-index:90;display:flex;flex-direction:column;height:100dvh;background:#fff;animation:rsIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rsIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+
+.rs-head{flex:none;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(180deg,#fff4ee,#fff);border-bottom:1px solid #f1e6e0}
+.rs-deal{display:flex;align-items:center;gap:12px}
+.rs-thumb{flex:none;width:44px;height:44px;border-radius:12px;object-fit:cover;background:#f6e3d8;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #ff6a2b}
+.rs-deal-t{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.rs-deal-t b{font:800 16px/1.2 var(--pp-sans);color:var(--pp-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-deal-t span{font:600 13px/1.25 var(--pp-sans);color:#d33f00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-x{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:var(--pp-navy);box-shadow:0 2px 10px rgba(30,20,60,.12);cursor:pointer}
+.rs-x svg{width:18px;height:18px}
+
+.rs-prog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.rs-prog li{position:relative;padding-top:10px;font:600 11.5px/1.2 var(--pp-sans);color:#9a8f8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-prog li::before{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:4px;background:#eee4df}
+.rs-prog li.is-done::before{background:#ffb08c}
+.rs-prog li.is-on{color:var(--pp-navy)}
+.rs-prog li.is-on::before{background:linear-gradient(90deg,#ff4e08,#3a33b0)}
+
+.rs-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* The tile inside the sheet: no card, no photo, no rail; the header above carries the deal. */
+.rs .dt-card{border:0;border-radius:0;background:none;box-shadow:none;padding:0;margin:0;outline:0}
+.rs .dt-card::before,.rs .dt-card::after{display:none}
+.rs .dt-tabwrap,.rs .dt-media,.rs .dt-strip,.rs .dt-headwrap,.rs .dt-rail{display:none}
+.rs .dt{display:flex;flex-direction:column;min-height:100%}
+.rs .dt-card{flex:1;display:flex;flex-direction:column}
+.rs .dt-panel{flex:1;display:flex;flex-direction:column;margin:0;padding:20px 18px 0}
+.rs .dt-title{font-size:24px}
+.rs .dt-label{margin-top:16px}
+.rs .dt-field{height:60px}
+.rs .dt-input{font-size:22px}
+.rs .dt-consent{margin-top:16px}
+.rs .dt-consent-text{font-size:12.5px;line-height:1.45}
+.rs .dt-how{font-size:13px}
+/* The main button rides at the bottom of the sheet, just above the keyboard. */
+.rs .dt-submit{position:sticky;bottom:0;z-index:2;margin-top:auto;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 14px)}
+.rs .dt-submit .dt-btn-full{margin-top:0}
+.rs .dt-safe{margin-top:9px}
+.rs .dt-panel > .dt-linkbtn{align-self:flex-start}
+.rs .dt-panel > :first-child{margin-top:0}
+
+@media (prefers-reduced-motion: reduce){.rs{animation:none}}

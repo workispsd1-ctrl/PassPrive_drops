@@ -165,3 +165,39 @@
 .app-cta{flex-direction:column;gap:16px;width:100%;max-width:420px;padding:0;background:none;box-shadow:none}
 .app-cta .pp-btn{width:100%}
 }
+
+/* ---------- phones: the app loop as a tour (AppTour.tsx); the five-phone stage stays on bigger screens ---------- */
+.app-tour{display:none}
+@container app (max-width:700px){
+.app-panel{padding-block:48px 52px}
+.app-loop,.app-row,.app-scene > .app-bg{display:none}
+.app-scene{margin-top:8px}
+.app-tour{display:block;margin-top:22px}
+.app-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.app-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:9px 8px 12px;border:0;border-radius:14px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font:700 14px/1.1 var(--pp-sans);color:rgba(255,255,255,.62);text-align:left;cursor:pointer;transition:background-color .25s ease,color .25s ease,box-shadow .25s ease}
+.app-tab-n{font:700 10.5px/1 var(--pp-sans);letter-spacing:.08em;color:rgba(255,255,255,.4)}
+.app-tab.is-on{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(249,210,90,.55);color:#fff}
+.app-tab.is-on .app-tab-n{color:var(--pp-gold)}
+.app-tab-bar{position:absolute;left:8px;right:8px;bottom:6px;height:3px;overflow:hidden;border-radius:3px;background:rgba(255,255,255,.14)}
+.app-tab-bar i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff4e08,#f9d25a)}
+.app-tab.is-done .app-tab-bar i,.app-tab.is-on .app-tab-bar i:not(.is-run){width:100%}
+.app-tab-bar i.is-run{animation:appFill linear forwards}
+.app-tour-stage{position:relative;display:flex;justify-content:center;margin-top:18px;padding:8px 0 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.app-tour-glow{position:absolute;left:50%;top:46%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,rgba(255,110,40,.34),rgba(29,104,255,.16) 52%,transparent 70%);filter:blur(6px);pointer-events:none}
+.app-tour-dev{position:relative;width:min(236px,64vw);height:min(330px,46svh);overflow:hidden;border-radius:34px 34px 0 0;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent);background:#0b1222;box-shadow:0 0 0 7px #0b1222,0 0 0 8.5px rgba(255,255,255,.16),0 30px 60px rgba(0,0,0,.55)}
+.app-tour-dev img{position:absolute;left:0;top:0;display:block;width:100%;height:auto;opacity:0;transform:translateX(14%) scale(.96);transition:opacity .45s var(--pp-ease),transform .55s var(--pp-ease)}
+.app-tour-dev img.is-on{opacity:1;transform:none}
+.app-tour-copy{min-height:96px;margin-top:18px;text-align:center;animation:appCopy .45s var(--pp-ease)}
+.app-tour-copy h3{margin:0;font:800 22px/1.15 var(--pp-sans);letter-spacing:-.015em;color:#fff}
+.app-tour-copy p{max-width:340px;margin:6px auto 0;font:400 14.5px/1.45 var(--pp-sans);color:rgba(255,255,255,.75);text-wrap:balance}
+.app-tour-hint{margin:6px 0 0;font:500 12px/1.3 var(--pp-sans);text-align:center;color:rgba(255,255,255,.42)}
+.app-sats{--k:.5px;margin-top:30px}
+.app-sat{padding:14px 6px 12px}
+.app-sat .app-box{gap:10px}
+.app-sat .app-cap{font-size:13.5px}
+/* "1 credit = MUR 1" is already in the statement above and in the tour: no third time */
+.app-coin{display:none}
+.app-foot{margin-top:30px}
+}
+@keyframes appFill{from{width:0}to{width:100%}}
+@keyframes appCopy{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
