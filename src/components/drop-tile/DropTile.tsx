@@ -5,7 +5,7 @@ import { api } from '@/lib/api';
 import { DROP, codeGroups, whatsappShareUrl } from '@/lib/drop';
 import { FIRST_DOOR, directionsUrl, type DropDoor } from '@/lib/doors';
 import { useDropInfo } from '@/lib/useDropInfo';
-import { REDEEM_EVENT } from '@/lib/redeemIntent';
+import { REDEEM_EVENT, type RedeemDetail } from '@/lib/redeemIntent';
 import { track } from '@/lib/track';
 import { formatMuMobile, maskMuMobile, muMobileError, normaliseMuMobile, type MuMobileError } from '@/lib/phone';
 import { DropTileView, type DropTileModel } from './DropTileView';
@@ -108,12 +108,17 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
   }, [step, secs]);
 
   // Move focus into the step that just opened (not on first render, so the page never jumps).
-  const focusNext = useRef<'phone' | 'otp' | 'pin' | 'name' | null>(null);
+  const focusNext = useRef<'phone' | 'agree' | 'otp' | 'pin' | 'name' | null>(null);
   useEffect(() => {
     const which = focusNext.current;
     if (!which) return;
     focusNext.current = null;
-    const el = which === 'phone' ? phoneRef.current : which === 'otp' ? otpRef.current : which === 'name' ? nameRef.current : pinRef.current;
+    const el =
+      which === 'phone' ? phoneRef.current
+      : which === 'agree' ? document.getElementById(`${uid}-agree`)
+      : which === 'otp' ? otpRef.current
+      : which === 'name' ? nameRef.current
+      : pinRef.current;
     const t = setTimeout(() => el?.focus({ preventScroll: true }), 80);
     return () => clearTimeout(t);
   });
@@ -176,12 +181,20 @@ export function DropTile({ initialStep = 'deal', door = FIRST_DOOR }: DropTilePr
     focusNext.current = 'phone';
   };
 
-  // "Redeem this deal" in the stories viewer: start the flow here, but only from the deal itself
-  // (a guest who already has a code, or a sold-out drop, stays where they are).
+  // "Redeem" from the stories, the FAQ or the floating number box: start the flow here, but only from the deal
+  // itself (a guest who already has a code, or a sold-out drop, stays where they are). A number typed in the box
+  // comes through filled in; focus then goes to the consent box, the one thing left before the SMS is sent.
   const closed = !!info?.closed;
   useEffect(() => {
-    const onRedeem = () => {
-      if (step === 'deal' && !closed) goPhone(false);
+    const onRedeem = (e: Event) => {
+      if (step !== 'deal' || closed) return;
+      const phone = normaliseMuMobile((e as CustomEvent<RedeemDetail>).detail?.phone ?? '');
+      goPhone(false);
+      if (phone) {
+        setDigits(phone);
+        setErrPhone(muMobileError(phone));
+        focusNext.current = 'agree';
+      }
     };
     window.addEventListener(REDEEM_EVENT, onRedeem);
     return () => window.removeEventListener(REDEEM_EVENT, onRedeem);

@@ -1,8 +1,13 @@
 'use client';
 
-/** Fired when something outside the deal tile (the stories viewer) asks it to start the redeem flow. */
+/** Fired when something outside the deal tile (stories, FAQ, the number box) asks it to start the redeem flow. */
 export const REDEEM_EVENT = 'pp:redeem';
 
-export function requestRedeem() {
-  window.dispatchEvent(new Event(REDEEM_EVENT));
+export interface RedeemDetail {
+  /** 8-digit Mauritius mobile typed in the floating number box: the phone step opens with it filled in. */
+  phone?: string;
+}
+
+export function requestRedeem(detail: RedeemDetail = {}) {
+  window.dispatchEvent(new CustomEvent<RedeemDetail>(REDEEM_EVENT, { detail }));
 }

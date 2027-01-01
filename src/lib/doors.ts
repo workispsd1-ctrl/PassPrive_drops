@@ -16,6 +16,8 @@ export interface DropDoor {
   pill: [string, string] | null;
   /** The restaurant's cover photo from the partner dashboard, or null for the stock photo. */
   photo: string | null;
+  /** Codes left at this restaurant, for the "X left" badge on its card. Unset (or 0) hides the badge. */
+  left?: number | null;
 }
 
 /** Drop 01, used where the live list is not available (preview pages, database down). */

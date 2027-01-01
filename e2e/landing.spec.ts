@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }, info) => {
 test('How it works opens from its button, walks through three cards and closes', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('dialog.hiw[open]')).toHaveCount(0);
-  // The hero pill on desktop, the tile's "See how it works" on phones.
+  // "See how it works" on the deal card.
   await page.getByRole('button', { name: /how it works/i }).first().click();
   const pop = page.locator('dialog.hiw[open]');
   await expect(pop).toBeVisible();
@@ -25,20 +25,37 @@ test('How it works opens from its button, walks through three cards and closes',
 
 test('first fold shows the offer and the primary action', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('The app lands soon.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText("Mauritius's #1 savings app.");
   const tile = page.locator('#drop');
   await expect(tile).toContainText('Free treat');
-  await expect(tile.getByRole('button', { name: /Redeem deal/ }).first()).toBeVisible();
+  // The primary action is the floating number box, not a button on the card.
+  await expect(page.getByRole('button', { name: /Redeem free/ })).toBeVisible();
+});
+
+test('number box: checks the number, then opens the phone step with it filled in', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const box = page.locator('form.nbx');
+  await box.getByRole('button', { name: /Redeem free/ }).click();
+  await expect(box).toContainText('Enter an 8-digit Mauritius mobile number starting with 5.');
+  await box.getByLabel('Mobile number').fill('52512345');
+  await expect(box.getByLabel('Mobile number')).toHaveValue('5251 2345');
+  await box.getByRole('button', { name: /Redeem free/ }).click();
+  const flow = isMobile ? page.getByRole('dialog', { name: /^Redeem / }) : page.locator('#drop');
+  await expect(flow).toContainText('Your number is your membership');
+  await expect(flow.getByLabel('Mobile number')).toHaveValue('5251 2345');
+  await expect(flow.getByRole('checkbox')).toBeFocused();
 });
 
 test('redeem flow: Mauritian number, consent, SMS code, then the merchant PIN', async ({ page, isMobile }) => {
   await page.goto('/');
   const tile = page.locator('#drop');
-  await tile.getByRole('button', { name: /Redeem deal/ }).first().click();
+  await page.locator('form.nbx').getByLabel('Mobile number').fill('52512345');
+  await page.getByRole('button', { name: /Redeem free/ }).click();
   // Phones take the number, SMS and details steps in a full-screen sheet; larger screens stay in the tile.
   const flow = isMobile ? page.getByRole('dialog', { name: /^Redeem / }) : tile;
   await expect(flow).toContainText('Your number is your membership');
 
+  await flow.getByLabel('Mobile number').fill('');
   await flow.getByRole('button', { name: /Send my code/ }).click();
   await expect(flow).toContainText('Mobile numbers have 8 digits.');
   await expect(flow).toContainText('Tick the box to become an early member');

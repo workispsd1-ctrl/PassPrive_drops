@@ -1,7 +1,7 @@
 /* Styles for <Statement>, from design/canvas/project/Statement.dc.html. Shared tokens and primitives live in src/styles/base.css. */
 /* Statement: the one rest on the page. White ground, two very large lines, pictures inside the sentence. */
 .stm-root{container:stm / inline-size;position:relative;overflow:hidden;background:#fff}
-.stm-in{position:relative;padding-block:clamp(84px,calc(8.4cqi + 52px),176px)}
+.stm-in{position:relative;padding-block:clamp(24px,calc(2.4cqi + 12px),56px) clamp(84px,calc(8.4cqi + 52px),176px)}
 .stm-h{margin:0;font:800 clamp(40px,calc(5.05cqi + 14px),88px)/1.12 var(--pp-sans);letter-spacing:-.032em;color:var(--pp-navy)}
 .stm-l{display:block}
 .stm-l + .stm-l{margin-top:.1em}
@@ -41,7 +41,7 @@
 .stm-hide-s{display:none}
 }
 /* phones: less dead space above the app panel */
-@container stm (max-width:560px){.stm-in{padding-block:36px 44px}}
+@container stm (max-width:560px){.stm-in{padding-block:4px 44px}}
 /* ---------- phones: one card (StatementCard.tsx) in place of the very large sentence ---------- */
 .stm-card{display:none}
 @container stm (max-width:560px){

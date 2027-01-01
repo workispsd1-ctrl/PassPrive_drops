@@ -10,16 +10,11 @@ import { track } from '@/lib/track';
 import { DropStories } from '@/components/stories/DropStories';
 import { useState } from 'react';
 import { HeroView } from './HeroView';
-import { StickyRedeem } from './StickyRedeem';
+import { NumberBox } from './NumberBox';
 import './Hero.css';
 
-// Fairy-light colour pattern for the two garlands (front swags alternate a and b).
-const A = { c1: '', c2: 'hero-c-peach', c3: 'hero-c-pale', c4: 'hero-c-orange', c5: '', c6: 'hero-c-blue' };
-const B = { c1: 'hero-c-orange', c2: '', c3: 'hero-c-blue', c4: 'hero-c-pale', c5: 'hero-c-peach', c6: '' };
-const FRONT_SWAGS = [A, B, A, B, A, B];
-const BACK_SWAGS = [1, 2, 3, 4, 5];
 
-/** First fold: announcement ribbon, header, hero copy, the deal tile, the Privé Drops strip and the 1-2-3 band. */
+/** First fold: pre-launch band, header, hero copy, the deal card, the Privé Drops row, then the 1-2-3 band. */
 export function Hero({ doors }: { doors: DropDoor[] }) {
   const rootRef = useReveal();
   const info = useDropInfo();
@@ -68,9 +63,9 @@ export function Hero({ doors }: { doors: DropDoor[] }) {
     <>
       <HeroView
         rootRef={rootRef}
-        m={{ frontSwags: FRONT_SWAGS, backSwags: BACK_SWAGS, info, doors, selected, selectDoor, seen, watchAll }}
+        m={{ info, doors, selected, selectDoor, seen, watchAll }}
       />
-      <StickyRedeem door={doors[selected]} />
+      <NumberBox drops={doors.length} />
       {story !== null && <DropStories doors={doors} start={story} onClose={closeStories} onRedeem={redeemFromStory} />}
     </>
   );
